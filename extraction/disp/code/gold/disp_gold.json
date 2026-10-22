@@ -1,0 +1,98 @@
+{
+ "D01": {
+  "dispute_forum": "القضاء",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "غير مذكور",
+  "court_city": "الرياض",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "محسوم"
+ },
+ "D02": {
+  "dispute_forum": "القضاء",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "غير مذكور",
+  "court_city": "بريدة",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "محسوم"
+ },
+ "D03": {
+  "dispute_forum": "غير مذكور",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "15 يومًا",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "غير مذكور"
+ },
+ "D04": {
+  "dispute_forum": "القضاء والتحكيم",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "7 أيام",
+  "court_city": "بريدة",
+  "arbitration_institution": "المركز السعودي للتحكيم التجاري",
+  "forum_selection": "بدائل غير محسومة"
+ },
+ "D05": {
+  "dispute_forum": "القضاء والتحكيم",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "30 يومًا",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "المركز السعودي للتحكيم التجاري",
+  "forum_selection": "بدائل غير محسومة"
+ },
+ "D06": {
+  "dispute_forum": "القضاء",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "10 أيام",
+  "court_city": "الرياض",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "محسوم"
+ },
+ "D07": {
+  "dispute_forum": "القضاء",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "7 أيام",
+  "court_city": "بريدة",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "محسوم"
+ },
+ "D08": {
+  "dispute_forum": "القضاء أو التحكيم باتفاق لاحق",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "15 يومًا",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "مشروط باتفاق لاحق"
+ },
+ "D09": {
+  "dispute_forum": "القضاء",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "غير مذكور",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "محسوم"
+ },
+ "D10": {
+  "dispute_forum": "القضاء أو التحكيم",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "30 يوم عمل",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "بدائل غير محسومة"
+ },
+ "D13": {
+  "dispute_forum": "غير مذكور",
+  "amicable_resolution": "غير مذكور",
+  "amicable_deadline": "غير مذكور",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "غير مذكور"
+ },
+ "T09": {
+  "dispute_forum": "القضاء والتحكيم",
+  "amicable_resolution": "نعم",
+  "amicable_deadline": "14 يوم عمل",
+  "court_city": "غير مذكور",
+  "arbitration_institution": "غير مذكور",
+  "forum_selection": "بدائل غير محسومة"
+ }
+}

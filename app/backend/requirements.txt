@@ -1,0 +1,25 @@
+# Python 3.13. Install: pip install -r requirements.txt
+# Extraction: any version change can change the extracted text; re-run the regression check after updating
+pymupdf==1.28.2
+fonttools==4.66.0
+wordfreq==3.1.1
+
+# Server
+fastapi==0.141.1
+uvicorn==0.54.0
+python-multipart==0.0.32
+
+# OCR for scanned contracts (Azure Document Intelligence)
+azure-ai-documentintelligence==1.0.2
+pypdf==6.19.0
+python-dotenv==1.2.3
+
+# Translation (Azure AI Translator REST API)
+requests==2.34.2
+
+# Classifier (same versions as verify_model.py on the development machine)
+torch==2.14.1
+transformers==5.20.1
+
+# Category extraction: extraction/common/llm.py calls the OpenAI API through requests when the openai package is
+# not installed, so no extra package is needed here.

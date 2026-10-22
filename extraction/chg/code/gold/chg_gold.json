@@ -1,0 +1,74 @@
+{
+ "D02": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": null,
+  "amendment": "باتفاق مكتوب من الطرفين",
+  "expected_risks": "R02",
+  "ملاحظات": null
+ },
+ "D03": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": "السعر",
+  "amendment": "باتفاق مكتوب من الطرفين",
+  "expected_risks": "R02",
+  "ملاحظات": null
+ },
+ "D05": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": "السعر;المدة",
+  "amendment": "باتفاق مكتوب من الطرفين",
+  "expected_risks": "R02",
+  "ملاحظات": null
+ },
+ "D06": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "غير مذكور",
+  "change_effect": null,
+  "amendment": "باتفاق مكتوب من الطرفين",
+  "expected_risks": "R02;R03",
+  "ملاحظات": null
+ },
+ "D08": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": "السعر",
+  "amendment": "غير مذكور",
+  "expected_risks": "R02",
+  "ملاحظات": null
+ },
+ "D09": {
+  "revision_limit": "عدد محدد",
+  "revision_count": 2,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": "السعر",
+  "amendment": "غير مذكور",
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D11": {
+  "revision_limit": "عدد محدد",
+  "revision_count": 2,
+  "extra_work": "خارج الأجر الأصلي (بمقابل أو باتفاق جديد أو مستثنى)",
+  "change_effect": null,
+  "amendment": "غير مذكور",
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "T09": {
+  "revision_limit": "غير مذكور",
+  "revision_count": null,
+  "extra_work": "غير مذكور",
+  "change_effect": null,
+  "amendment": "باتفاق مكتوب من الطرفين",
+  "expected_risks": "R02;R03",
+  "ملاحظات": null
+ }
+}

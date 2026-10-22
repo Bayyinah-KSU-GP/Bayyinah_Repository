@@ -1,0 +1,61 @@
+"""يبني الـ JSON schema وتعليمات النموذج (البرومت) للدفع من spec.py.
+
+نفس منطق تجربة v2 بالضبط، بس باستخدام الأدوات المشتركة. الـ schema نفسه ما تغيّر في v2.1 و v2.2، تغيّرت ملاحظات في التعليمات فقط.
+"""
+from __future__ import annotations
+
+from extraction.common.schema_utils import field_schema, list_of, object_schema, question_line, value_schema
+from extraction.pay.code.spec import NOTES, RULES_TXT, SPEC
+
+SCHEMA_NAME = "pay_v2"
+PROMPT_VERSION = "pay-v2.2"  # v2.1: ثلاث ملاحظات (الخدمات الإضافية، المهلة مقابل الحد الأقصى، المصاريف). v2.2: ملاحظتا رقم الحساب والخصم عند الإنهاء
+
+# الأسئلة العامة (حقل واحد لكل عقد) وأسئلة كل دفعة
+GENERAL = [s for s in SPEC if not s[0].startswith("inst.") and s[0] != "other_terms"]
+INSTALLMENT = [s for s in SPEC if s[0].startswith("inst.") and s[0] != "inst.clause"]
+
+
+def _value(key: str, kind: str, options):
+    # late_effects قائمة خيارات حتى لو نوعها مكتوب «اختيار متعدد»
+    if key == "late_effects":
+        return {"type": "array", "items": {"type": "string", "enum": options}}
+    return value_schema(kind, options)
+
+
+def build_schema() -> dict:
+    props = {}
+    for k, q, t, o in GENERAL:
+        fs = field_schema(t, o)
+        fs["properties"]["value"] = _value(k, t, o)
+        props[k] = fs
+    inst_props = {"clause": {"type": "string"}, "evidence": {"type": "string"}}
+    for k, q, t, o in INSTALLMENT:
+        inst_props[k.split(".")[1]] = _value(k, t, o)
+    props["installments"] = list_of(inst_props)
+    props["other_terms"] = list_of({"text": {"type": "string"}, "clause": {"type": "string"}})
+    return object_schema(props)
+
+
+def build_system() -> str:
+    return (
+        RULES_TXT
+        + "\nالأسئلة العامة (لكل واحد value و evidence و clause):\n"
+        + "\n".join(question_line(k, q, o, NOTES.get(k, "")) for k, q, t, o in GENERAL)
+        + "\n\nلكل دفعة في installments:\n"
+        + "\n".join(question_line(k, q, o, NOTES.get(k, "")) for k, q, t, o in INSTALLMENT)
+        + "\n- clause و evidence: رقم البند والعبارة اللي فيها الدفعة.\n\nother_terms: "
+        + NOTES.get("other_terms", "أي شرط دفع ثاني مع رقم بنده.")
+    )
+
+
+SCHEMA = build_schema()
+SYSTEM = build_system()
+USER_PREFIX = "بنود الدفع:\n<<<\n"
+USER_SUFFIX = "\n>>>"
+
+
+if __name__ == "__main__":  # يطبع prompt.md: python -m extraction.pay.code.schema > extraction/pay/code/prompt.md
+    print(f"# تعليمات النموذج للدفع ({PROMPT_VERSION})\n")
+    print("> هذا الملف للقراءة فقط ويتولّد من spec.py و schema.py. أي تعديل يصير في spec.py ثم:")
+    print("> `python -m extraction.pay.code.schema > extraction/pay/code/prompt.md`\n")
+    print("```text\n" + SYSTEM + "\n```")

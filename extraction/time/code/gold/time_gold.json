@@ -1,0 +1,128 @@
+{
+ "D01": {
+  "start": "تاريخ محدد",
+  "delivery": "غير مذكور",
+  "delivery_count": "غير واضح",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": "R01;R02",
+  "ملاحظات": null
+ },
+ "D02": {
+  "start": "مربوط بحدث (التوقيع، الدفعة الأولى، استلام المدخلات…)",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "تسليم واحد",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D03": {
+  "start": "تاريخ محدد",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "أكثر من تسليم أو مراحل",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D04": {
+  "start": "تاريخ محدد",
+  "delivery": "غير مذكور",
+  "delivery_count": "غير واضح",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": "R01;R02",
+  "ملاحظات": null
+ },
+ "D05": {
+  "start": "تاريخ محدد",
+  "delivery": "مدة بالأيام أو الأسابيع أو الأشهر",
+  "delivery_count": "أكثر من تسليم أو مراحل",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D06": {
+  "start": "مربوط بحدث (التوقيع، الدفعة الأولى، استلام المدخلات…)",
+  "delivery": "غير مذكور",
+  "delivery_count": "غير واضح",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": "R01;R02",
+  "ملاحظات": null
+ },
+ "D07": {
+  "start": "تاريخ محدد",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "تسليم واحد",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D08": {
+  "start": "مربوط بحدث (التوقيع، الدفعة الأولى، استلام المدخلات…)",
+  "delivery": "غير مذكور",
+  "delivery_count": "تسليم واحد",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": "R01",
+  "ملاحظات": null
+ },
+ "D09": {
+  "start": "تاريخ محدد",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "تسليم واحد",
+  "term": "لا",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D10": {
+  "start": "مربوط بحدث (التوقيع، الدفعة الأولى، استلام المدخلات…)",
+  "delivery": "مدة بالأيام أو الأسابيع أو الأشهر",
+  "delivery_count": "تسليم واحد",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D11": {
+  "start": "تاريخ محدد",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "تسليم واحد",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D12": {
+  "start": "تاريخ محدد",
+  "delivery": "تاريخ محدد",
+  "delivery_count": "تسليم واحد",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": null,
+  "ملاحظات": null
+ },
+ "D13": {
+  "start": "تاريخ محدد",
+  "delivery": "مدة بالأيام أو الأسابيع أو الأشهر",
+  "delivery_count": "أكثر من تسليم أو مراحل",
+  "term": "نعم",
+  "client_delay_extends": null,
+  "expected_risks": "R02",
+  "ملاحظات": null
+ },
+ "T09": {
+  "start": "غير مذكور",
+  "delivery": "مدة بالأيام أو الأسابيع أو الأشهر",
+  "delivery_count": "تسليم واحد",
+  "term": "لا",
+  "client_delay_extends": "مدة العقد",
+  "expected_risks": "R03",
+  "ملاحظات": null
+ }
+}

@@ -1,0 +1,30 @@
+# Keys: kept on each machine only
+.env
+
+# Locked test set: not stored in the repository
+saudi_test_*
+*test_gold*
+*Test_Final*
+data/test/
+
+# Model weights: too large for GitHub, kept in the Kaggle notebook output
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+models/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Application
+reference_fonts/
+node_modules/
+dist/
+.cache/

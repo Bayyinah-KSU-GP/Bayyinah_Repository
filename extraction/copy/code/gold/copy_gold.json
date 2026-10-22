@@ -1,0 +1,114 @@
+{
+ "D01": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "D02": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "نعم"
+ },
+ "D03": {
+  "copy_count": 2,
+  "copy_distribution": "غير مذكور",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "نعم",
+  "signature_requirement": "غير مذكور"
+ },
+ "D04": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "نعم"
+ },
+ "D05": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "نعم",
+  "signature_requirement": "غير مذكور"
+ },
+ "D06": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "نعم"
+ },
+ "D07": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "نعم"
+ },
+ "D08": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "ورقية أو إلكترونية",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "نعم",
+  "signature_requirement": "غير مذكور"
+ },
+ "D09": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "D10": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "العربية",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "T09": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "العربية",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "C-T01": {
+  "copy_count": 2,
+  "copy_distribution": "غير مذكور",
+  "copy_format": "غير مذكور",
+  "copy_language": "العربية ولغة أخرى",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "C-T02": {
+  "copy_count": 2,
+  "copy_distribution": "نسخة لكل طرف",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "غير مذكور"
+ },
+ "C-T03": {
+  "copy_count": 2,
+  "copy_distribution": "غير مذكور",
+  "copy_format": "غير مذكور",
+  "copy_language": "غير مذكور",
+  "electronic_signature": "غير مذكور",
+  "signature_requirement": "نعم"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "plan": "A",
+ "config": {
+  "DATA_PATH": "/kaggle/input/datasets/afnanabdullah122/bayyinah-data/bayyinah_train_v2_split.csv",
+  "OUT_DIR": "/kaggle/working/planA",
+  "MODEL_NAME": "nlpaueb/legal-bert-base-uncased",
+  "CATS": [
+   "SCOPE",
+   "PAY",
+   "TIME",
+   "CHG",
+   "END",
+   "CLIENT",
+   "REL",
+   "CONF",
+   "IP",
+   "LIAB",
+   "DISP",
+   "LAW",
+   "COPY"
+  ],
+  "MAX_LEN": 512,
+  "BATCH_SIZE": 16,
+  "LRS": [
+   2e-05,
+   3e-05,
+   5e-05
+  ],
+  "MAX_EPOCHS": 5,
+  "PATIENCE": 2,
+  "SELECT_METRIC": "micro_f1",
+  "POS_WEIGHT_CAP": 10.0,
+  "WEIGHT_DECAY": 0.01,
+  "WARMUP": 0.1,
+  "SEED": 42,
+  "THRESHOLDS": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8
+  ]
+ },
+ "smoke_test": false,
+ "best_lr": 5e-05,
+ "lr_results": [
+  {
+   "lr": 2e-05,
+   "best_epoch": 5,
+   "val_micro_f1": 0.884
+  },
+  {
+   "lr": 3e-05,
+   "best_epoch": 4,
+   "val_micro_f1": 0.9006
+  },
+  {
+   "lr": 5e-05,
+   "best_epoch": 5,
+   "val_micro_f1": 0.9284
+  }
+ ],
+ "ledgar_val_at_0.5": {
+  "threshold": 0.5,
+  "micro_precision": 0.9023,
+  "micro_recall": 0.9562,
+  "micro_f1": 0.9284,
+  "macro_f1": 0.9319,
+  "exact_match": 0.8578,
+  "n": 211
+ },
+ "threshold": 0.65,
+ "saudi_val": {
+  "threshold": 0.65,
+  "micro_precision": 0.7632,
+  "micro_recall": 0.67,
+  "micro_f1": 0.7135,
+  "macro_f1": 0.6989,
+  "exact_match": 0.5811,
+  "n": 265
+ }
+}

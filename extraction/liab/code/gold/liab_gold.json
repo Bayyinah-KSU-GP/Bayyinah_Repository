@@ -1,0 +1,232 @@
+{
+ "D01-005": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "نعم",
+  "penalty_value": "غير مذكور"
+ },
+ "D01-010": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "نعم",
+  "penalty_value": "غير مذكور"
+ },
+ "D02-023": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D03-008": {
+  "warranty": "نعم",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D04-008": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D04-018": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D05-003": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "نعم",
+  "cap": "نعم",
+  "exclusion": "لا",
+  "penalty_value": "500 ريال عن كل يوم، بحد أقصى 10% من قيمة العقد"
+ },
+ "D05-006": {
+  "warranty": "نعم",
+  "defect_repair": "نعم",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D05-016": {
+  "warranty": "نعم",
+  "defect_repair": "نعم",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D08-004": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D08-007": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "نعم",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-014": {
+  "warranty": "نعم",
+  "defect_repair": "نعم",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-021": {
+  "warranty": "لا",
+  "defect_repair": "نعم",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-028": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "نعم",
+  "cap": "نعم",
+  "exclusion": "لا",
+  "penalty_value": "وفق الشروط الخاصة، وبحد أقصى 10% من قيمة العقد"
+ },
+ "D10-029": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-033": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-041": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D10-051": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D13-015": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D13-016": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D13-017": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "نعم",
+  "compensation": "نعم",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ },
+ "D13-020": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "نعم",
+  "penalty_value": "غير مذكور"
+ },
+ "D13-021": {
+  "warranty": "لا",
+  "defect_repair": "لا",
+  "liable_party": "لا",
+  "compensation": "لا",
+  "penalty": "لا",
+  "cap": "لا",
+  "exclusion": "لا",
+  "penalty_value": "غير مذكور"
+ }
+}
