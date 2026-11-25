@@ -2,7 +2,7 @@
 
   unclear     the clause contains an expression from the reviewed list of vague or discretionary wording
               (review/vague_expressions.json), shown with why it needs clarifying and a question to ask the client
-  ambiguous   Model A (ambiguity.py, Hybrid: Legal-BERT or its own lexicon) judged the clause AMBIGUOUS, with its
+  ambiguous   the ambiguity model (ambiguity.py, Hybrid: Legal-BERT or its own lexicon) judged the clause AMBIGUOUS, with its
               probability, the matched lexicon phrases and the ambiguity types
   concerning  a risk or warning was found in the clause by the category rules (from the analysis)
 
