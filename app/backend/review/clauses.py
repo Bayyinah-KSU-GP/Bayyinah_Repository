@@ -2,6 +2,8 @@
 
   unclear     the clause contains an expression from the reviewed list of vague or discretionary wording
               (review/vague_expressions.json), shown with why it needs clarifying and a question to ask the client
+  ambiguous   Model A (ambiguity.py, Hybrid: Legal-BERT or its own lexicon) judged the clause AMBIGUOUS, with its
+              probability, the matched lexicon phrases and the ambiguity types
   concerning  a risk or warning was found in the clause by the category rules (from the analysis)
 
 Shown only when BAYYINAH_REVIEW_UNCLEAR is on in .env (see enabled()); the interface has no switch for it.
@@ -36,12 +38,16 @@ def build(units: list[dict], analysis: list[dict] | None) -> dict:
     clauses = []
     for u in units:
         uid = u["unit_id"]
-        if uid not in unclear and uid not in concerning:
+        amb = u.get("ambiguity")
+        model_flag = bool(amb and amb.get("label") == "AMBIGUOUS")
+        if uid not in unclear and uid not in concerning and not model_flag:
             continue
         clauses.append({
             "unit_id": uid, "title": u.get("title") or "", "subtitle": u.get("subtitle") or "", "text": u.get("text") or "",
             "unclear": [{k: m[k] for k in ("text", "start", "end", "kind_name", "why", "question")}
                         for m in unclear.get(uid, [])],
             "concerning": concerning.get(uid, []),
+            "ambiguity": ({k: amb[k] for k in ("label", "p_ambiguous", "by_model", "by_lexicon", "spans", "types")}
+                          if amb else None),
         })
     return {"list_version": vague.load()["version"], "clauses": clauses}
