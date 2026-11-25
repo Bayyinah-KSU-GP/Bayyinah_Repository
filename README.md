@@ -65,7 +65,7 @@ Contract (PDF, TXT or pasted text)
 
 ## Launch
 
-**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_planB`, see [`classifier/`](classifier/)), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
+**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_planB`, see [`classifier/`](classifier/)), the ambiguity model folder (`ambiguity_model`, from the team's Google Drive, see [`app/backend/README.md`](app/backend/README.md)), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
 
 **1. Server** (from `app/backend`):
 
