@@ -1,4 +1,4 @@
-"""Ambiguity detection with Model A (final version, modelA_final).
+"""Ambiguity detection with the ambiguity model (final version).
 
 Two models, both Legal-BERT (nlpaueb/legal-bert-base-uncased) on the English text of each unit:
 
@@ -10,12 +10,12 @@ Two models, both Legal-BERT (nlpaueb/legal-bert-base-uncased) on the English tex
      from the matched lexicon phrases when there are any, otherwise the most probable of TEMP/DISC/STD/INC
      (REF had no training examples). This rule was chosen by cross-validation on the ambiguous clauses.
 
-The lexicon and its matching are exactly those used when Model A was evaluated, so the running Hybrid is the
+The lexicon and its matching are exactly those used when the ambiguity model was evaluated, so the running Hybrid is the
 evaluated one. It is separate from review/vague_expressions.json, which still provides the "why" and "question"
 shown for unclear wording.
 
-.env: BAYYINAH_AMBIGUITY_DIR = path to the modelA_final folder (kept outside the repository), containing
-modelA_detection_seed2026/, modelA_detection_seed7/, modelA_detection_seed42/, modelA_type/ and
+.env: BAYYINAH_AMBIGUITY_DIR = path to the ambiguity_model folder (kept outside the repository), containing
+detection_seed2026/, detection_seed7/, detection_seed42/, type_model/ and
 detection_thresholds.json. The lexicon file lexicon_original.txt sits next to this module.
 """
 
@@ -93,8 +93,8 @@ def model_dir() -> Path | None:
 def configured() -> bool:
     d = model_dir()
     return bool(d and (d / "detection_thresholds.json").exists()
-                and all((d / f"modelA_detection_seed{s}" / "config.json").exists() for s in SEEDS)
-                and (d / "modelA_type" / "config.json").exists())
+                and all((d / f"detection_seed{s}" / "config.json").exists() for s in SEEDS)
+                and (d / "type_model" / "config.json").exists())
 
 
 class Model:
@@ -106,11 +106,11 @@ class Model:
         self.torch = torch
         info = json.loads((folder / "detection_thresholds.json").read_text(encoding="utf-8"))
         self.threshold = float(info["ensemble_threshold"])
-        self.description = "Model A, Legal-BERT x3 + type model"
-        self.tokenizer = AutoTokenizer.from_pretrained(folder / f"modelA_detection_seed{SEEDS[0]}")
+        self.description = "Ambiguity model, Legal-BERT x3 + type model"
+        self.tokenizer = AutoTokenizer.from_pretrained(folder / f"detection_seed{SEEDS[0]}")
         load = lambda d: AutoModelForSequenceClassification.from_pretrained(folder / d).eval()  # noqa: E731
-        self.detectors = [load(f"modelA_detection_seed{s}") for s in SEEDS]
-        self.type_model = load("modelA_type")
+        self.detectors = [load(f"detection_seed{s}") for s in SEEDS]
+        self.type_model = load("type_model")
         self.lexicon = load_lexicon()
 
     def _logits(self, model, texts: list[str]):

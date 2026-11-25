@@ -45,7 +45,7 @@ fonts.copy_from_system()
 async def lifespan(_app):
     if classify.configured():             # load the model once when the server starts
         classify.get_model()
-    if ambiguity.configured():            # Model A (ambiguity), also loaded once
+    if ambiguity.configured():            # ambiguity model, also loaded once
         ambiguity.get_model()
     yield
 
@@ -207,7 +207,7 @@ def _extract(contract: dict):
 
 
 def _ambiguity(units: list) -> dict:
-    """Adds ambiguity (label, probability, lexicon spans, types) to each translated unit (Model A, Hybrid).
+    """Adds ambiguity (label, probability, lexicon spans, types) to each translated unit (ambiguity model, Hybrid).
     Analysis still returns without it."""
     if not ambiguity.configured():
         result = {"status": "not_configured"}
