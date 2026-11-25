@@ -30,6 +30,7 @@ import ocr_azure     # noqa: E402
 import postprocess   # noqa: E402
 import translate     # noqa: E402
 import classify      # noqa: E402
+import ambiguity     # noqa: E402
 import findings      # noqa: E402
 from review import clauses as review_clauses  # noqa: E402
 
@@ -44,6 +45,8 @@ fonts.copy_from_system()
 async def lifespan(_app):
     if classify.configured():             # load the model once when the server starts
         classify.get_model()
+    if ambiguity.configured():            # Model A (ambiguity), also loaded once
+        ambiguity.get_model()
     yield
 
 
@@ -66,6 +69,7 @@ def health():
         "ocr_configured": bool(os.getenv("AZURE_DI_ENDPOINT") and os.getenv("AZURE_DI_KEY")),
         "translation_configured": translate.configured(),
         "classifier_configured": classify.configured(),
+        "ambiguity_configured": ambiguity.configured(),
         "extraction_configured": findings.extraction_configured(),
         "fonts": f"{len(fonts.REQUIRED) - len(fonts.missing())}/{len(fonts.REQUIRED)}",
     }
@@ -143,6 +147,7 @@ def analyze(
         parties = pool.submit(_parties, contract["clauses"], contract["input_type"])
         contract["translation"] = _translate(contract["units"])
         contract["classification"] = _classify(contract["units"])
+        contract["ambiguity"] = _ambiguity(contract["units"])
         if contract["classification"]["status"] == "ok":
             findings.reconcile_categories(contract["units"])
         contract["missing"] = (findings.missing_categories(contract["units"])
@@ -199,6 +204,24 @@ def _extract(contract: dict):
     except Exception:
         log.exception("extraction failed")
         return {"status": "failed"}, None
+
+
+def _ambiguity(units: list) -> dict:
+    """Adds ambiguity (label, probability, lexicon spans, types) to each translated unit (Model A, Hybrid).
+    Analysis still returns without it."""
+    if not ambiguity.configured():
+        result = {"status": "not_configured"}
+    elif not any(u.get("text_en") for u in units):
+        result = {"status": "no_translation"}
+    else:
+        try:
+            result = {"status": "ok", **ambiguity.detect_units(units)}
+        except Exception:
+            log.exception("ambiguity detection failed")
+            result = {"status": "failed"}
+    for u in units:
+        u.setdefault("ambiguity", None)
+    return result
 
 
 def _classify(units: list) -> dict:
