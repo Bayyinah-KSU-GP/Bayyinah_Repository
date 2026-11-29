@@ -46,26 +46,47 @@ def test_hybrid_label_and_types():
     info = ambiguity.detect_units(units, model)
     by_lexicon, by_model, clear, untranslated = (u["ambiguity"] for u in units)
     assert by_lexicon["label"] == "AMBIGUOUS" and by_lexicon["by_lexicon"] and not by_lexicon["by_model"]
-    assert [t["type"] for t in by_lexicon["types"]] == ["TEMP"]          # type from the lexicon phrase
+    assert [t["type"] for t in by_lexicon["types"]] == ["TEMP"]
     assert by_lexicon["spans"][0]["text"] == "خلال مدة معقولة"
     assert by_model["label"] == "AMBIGUOUS" and by_model["by_model"] and by_model["spans"] == []
-    assert [t["type"] for t in by_model["types"]] == ["INC"]             # top-1 of the first four, REF never chosen
+    assert [t["type"] for t in by_model["types"]] == ["INC"]
     assert clear["label"] == "CLEAR" and clear["types"] == []
     assert untranslated is None
-    assert model.typed == ["The client pays a fee to be agreed."]       # type model only where the lexicon gave no type
+    assert model.typed == ["The client pays a fee to be agreed."]
     assert info["checked"] == 3 and info["ambiguous"] == 2
 
 
-def test_review_lists_ambiguous_clauses():
-    units = [{"unit_id": "C002.1", "title": "الدفع", "text": "يسدد العميل المبلغ.",
-              "ambiguity": {"label": "AMBIGUOUS", "p_ambiguous": 0.8, "by_model": True, "by_lexicon": False,
-                            "spans": [], "types": [{"type": "INC", "name": "معلومة ناقصة"}]}},
-             {"unit_id": "C003.1", "title": "عام", "text": "يحرر العقد من نسختين.",
-              "ambiguity": {"label": "CLEAR", "p_ambiguous": 0.02, "by_model": False, "by_lexicon": False,
-                            "spans": [], "types": []}}]
+def test_review_ignores_model_only_ambiguity():
+    units = [
+        {
+            "unit_id": "C002.1",
+            "title": "الدفع",
+            "text": "يسدد العميل المبلغ.",
+            "ambiguity": {
+                "label": "AMBIGUOUS",
+                "p_ambiguous": 0.8,
+                "by_model": True,
+                "by_lexicon": False,
+                "spans": [],
+                "types": [{"type": "INC", "name": "معلومة ناقصة"}]
+            }
+        },
+        {
+            "unit_id": "C003.1",
+            "title": "عام",
+            "text": "يحرر العقد من نسختين.",
+            "ambiguity": {
+                "label": "CLEAR",
+                "p_ambiguous": 0.02,
+                "by_model": False,
+                "by_lexicon": False,
+                "spans": [],
+                "types": []
+            }
+        }
+    ]
     out = clauses.build(units, None)
-    assert [c["unit_id"] for c in out["clauses"]] == ["C002.1"]
-    assert out["clauses"][0]["ambiguity"]["types"][0]["type"] == "INC" and out["clauses"][0]["unclear"] == []
+    assert out["clauses"] == []
 
 
 def test_not_configured_without_model_dir(monkeypatch):
