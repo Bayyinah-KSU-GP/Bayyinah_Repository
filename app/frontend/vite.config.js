@@ -12,6 +12,7 @@ export default defineConfig({
     proxy: {
       '/analyze': { target: API, changeOrigin: true },
       '/health': { target: API, changeOrigin: true },
+      '/pdf': { target: API, changeOrigin: true },
     },
   },
 })

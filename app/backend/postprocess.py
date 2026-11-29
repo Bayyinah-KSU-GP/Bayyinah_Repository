@@ -23,12 +23,16 @@ import re
 MIN_ARABIC_LETTERS = 5
 EXCERPT_CHARS = 30
 
+ARABIC_INDIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 ARABIC_LETTER = re.compile(r"[ء-ي]")
 # Unfilled field markers: 4+ dots (possibly separated by spaces), ellipsis runs, underscores, placeholder phrases
 PLACEHOLDER = re.compile(
     r"(?:\.\s?){4,}"
     r"|…{2,}"
     r"|_{4,}"
+    r"|(?<![\d])0{2,3}\s?[,،٫٬]\s?0{3}(?![\d])"
+    r"|(?<![\d])(?:19\d{2}|20\d{2}|14\d{2})[/\-](?:0{1,2}[/\-]\d{1,2}|\d{1,2}[/\-]0{1,2})(?![\d])"
+    r"|\[\s*(?:المبلغ|التاريخ|المدينة|العنوان|الجوال|الهاتف|الرقم|المدة|العدد|الاسم|اسم\s+(?:العميل|المستورد|المصدر|المخلص\s+الجمركي|الطرف\s+(?:الأول|الثاني)|المنشأة|المشروع|البنك)|رقم\s+(?:الحساب|السجل\s+التجاري|الهوية|الترخيص|الجوال)|البريد\s+الإلكتروني)\s*\]"
     r"|يكتب\s+هنا"
     r"|\(\s*أدخل[^)]{0,30}\)"
 )
@@ -49,7 +53,8 @@ def _title(title: str) -> str:
 def find_placeholders(text: str) -> list[str]:
     """One excerpt per group of nearby unfilled fields, with some context on each side."""
     groups = []                           # [start, end] of each group of nearby matches
-    for m in PLACEHOLDER.finditer(text):
+    scan = text.translate(ARABIC_INDIC_DIGITS)     # same length, so positions still fit the original text
+    for m in PLACEHOLDER.finditer(scan):
         if groups and m.start() - groups[-1][1] <= 2 * EXCERPT_CHARS:
             groups[-1][1] = m.end()
         else:
@@ -60,6 +65,38 @@ def find_placeholders(text: str) -> list[str]:
         end = min(len(text), g_end + EXCERPT_CHARS)
         excerpts.append(("…" if start > 0 else "") + text[start:end].strip() + ("…" if end < len(text) else ""))
     return excerpts
+
+
+def blank_description(text: str, kind: str = "unfilled_field", source: str = "") -> str:
+    if kind == "empty_clause":
+        return "لم يُستكمل نص البند."
+    labels = []
+    rules = [
+        (r"العنوان الوطني", "العنوان الوطني"),
+        (r"بريد [اإ]لكتروني", "البريد الإلكتروني"),
+        (r"سجل تجاري رقم", "رقم السجل التجاري"),
+        (r"مؤسسة أو مكتب", "اسم المنشأة"),
+        (r"الأستاذ", "اسم ممثل الطرف"),
+        (r"في يوم\s*[.]{4,}", "يوم إبرام العقد"),
+        (r"(?:عدد|بعدد)\s*\(?\s*[.]{4,}", "عدد الدراسات أو الأعمال المتفق عليها"),
+        (r"(?:للعناوين|العناوين) التالية", "عناوين الدراسات أو الأعمال"),
+        (r"مشروع\s*\(?\s*[.]{4,}", "اسم المشروع"),
+        (r"مدة لا تتجاوز\s*\(?\s*[.]{4,}", "مدة التنفيذ"),
+        (r"قيمة الدراسة الواحدة", "قيمة الدراسة الواحدة"),
+        (r"قيمة الدراسات مجتمعة", "القيمة الإجمالية للدراسات"),
+        (r"بنك\s*/\s*مصرف", "اسم البنك"),
+        (r"رقم الحساب", "رقم الحساب البنكي"),
+    ]
+    for pattern, label in rules:
+        if re.search(pattern, text):
+            labels.append(label)
+    if not labels and re.search(r"0{2,3}\s?[,،٫٬]\s?0{3}", text):
+        labels.append("قيمة الدراسة الواحدة" if "قيمة الدراسة الواحدة" in source else "القيمة الإجمالية للدراسات" if "قيمة الدراسات مجتمعة" in source else "المبلغ المالي")
+    if re.search(r"(?:19\d{2}|20\d{2}|14\d{2})[/\-]0{1,2}[/\-]", text):
+        labels.append("التاريخ")
+    if not labels and "العناوين التالية" in source:
+        labels.append("عناوين الدراسات أو الأعمال")
+    return "البيانات المطلوب استكمالها: " + "، ".join(labels) + "." if labels else "يُرجى تحديد البيانات الناقصة من سياق المقتطف واستكمالها."
 
 
 def build(clauses: list[dict]) -> dict:
@@ -106,6 +143,9 @@ def build(clauses: list[dict]) -> dict:
         if excerpts:
             unfilled.append({"unit_id": unit_id, "title": title, "kind": "unfilled_field",
                              "excerpts": excerpts, "pages": pages})
+    sources = {u["unit_id"]: u["text"] for u in units}
+    for item in unfilled:
+        item["description"] = blank_description(" ".join(item["excerpts"]), item["kind"], sources.get(item["unit_id"], ""))
     return {"preamble": preamble, "units": units, "unfilled": unfilled}
 
 

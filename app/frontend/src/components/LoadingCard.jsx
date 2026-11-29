@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { duration } from '../lib/format.js'
 
-export const STEPS = ['استخراج النص', 'تقسيم البنود', 'الترجمة', 'التصنيف', 'تحليل الفئات والمخاطر']
+export const STEPS = ['قراءة محتوى العقد', 'تحليل البنود ورصد الملاحظات', 'إعداد وعرض النتائج']
 
 export default function LoadingCard({ startedAt }) {
   const [now, setNow] = useState(Date.now())
@@ -14,10 +14,12 @@ export default function LoadingCard({ startedAt }) {
     <div className="card loading" role="status" aria-live="polite">
       <div className="loading-head">
         <span className="spinner" aria-hidden="true" />
-        <span className="loading-title">جاري تحليل العقد…</span>
+        <span className="loading-title">جارٍ تحليل عقدك</span>
         <span className="muted-sm timer">مضى {duration(now - startedAt)}</span>
       </div>
-      <p className="muted">نمر على هذي الخطوات بالترتيب، وعادةً ياخذ التحليل دقيقة أو دقيقتين.</p>
+      <div className="indeterminate" aria-hidden="true"><span /></div>
+      <p className="muted">نعمل على تحليل محتوى عقدك وإعداد النتائج.</p>
+      {now - startedAt > 240000 && <p className="notice notice-warn">التحليل أطول من المعتاد. ممكن تنتظر شوي، وإذا طوّل أكثر حاول مرة ثانية.</p>}
       <ol className="steps">
         {STEPS.map((s) => <li key={s}>{s}</li>)}
       </ol>

@@ -1,74 +1,89 @@
-import { useEffect, useRef, useState } from 'react'
-import { analyze, health } from './lib/api.js'
-import Composer from './components/Composer.jsx'
+import { useEffect, useState } from 'react'
+import { analyze, health, MAX_UPLOAD_MB } from './lib/api.js'
+import { useRoute } from './lib/route.js'
+import About from './components/About.jsx'
 import ErrorCard from './components/ErrorCard.jsx'
-import Header from './components/Header.jsx'
+import Home from './components/Home.jsx'
 import LoadingCard from './components/LoadingCard.jsx'
 import Result from './components/Result.jsx'
-import UserMessage from './components/UserMessage.jsx'
-import Welcome from './components/Welcome.jsx'
+import SiteFooter from './components/SiteFooter.jsx'
+import SiteHeader from './components/SiteHeader.jsx'
+import Submission from './components/Submission.jsx'
+import UploadCard from './components/UploadCard.jsx'
 
-let nextId = 1
+const metaOf = (input) =>
+  input.file
+    ? { kind: 'file', format: 'PDF', name: input.file.name, size: input.file.size }
+    : input.fileName
+    ? { kind: 'file', format: input.format, name: input.fileName, size: input.fileSize }
+    : { kind: 'text', length: input.text.length }
 
 export default function App() {
-  // Conversation: a user message (file or pasted text) followed by the assistant reply.
-  const [messages, setMessages] = useState([])
+  const [route, go] = useRoute()
+  const [job, setJob] = useState({ status: 'idle' }) // idle | loading | done | error
   const [offline, setOffline] = useState(false)
-  const lastReply = useRef(null)
-  const busy = messages.some((m) => m.role === 'assistant' && m.status === 'loading')
 
-  useEffect(() => {
-    health().then((h) => setOffline(h === null))
-  }, [])
-
-  useEffect(() => {
-    lastReply.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [messages.length])
+  useEffect(() => { health().then((h) => setOffline(h === null)) }, [])
 
   async function send(input) {
-    const user = input.file
-      ? { id: nextId++, role: 'user', kind: 'file', format: 'PDF', name: input.file.name, size: input.file.size }
-      : input.fileName
-      ? { id: nextId++, role: 'user', kind: 'file', format: input.format, name: input.fileName, size: input.fileSize }
-      : { id: nextId++, role: 'user', kind: 'text', length: input.text.length, preview: input.text.trim().slice(0, 220) + (input.text.trim().length > 220 ? '…' : '') }
-    const replyId = nextId++
+    const meta = metaOf(input)
     const startedAt = Date.now()
-    setMessages((m) => [...m, user, { id: replyId, role: 'assistant', status: 'loading', startedAt }])
-
-    const update = (patch) => setMessages((m) => m.map((x) => (x.id === replyId ? { ...x, ...patch } : x)))
+    setJob({ status: 'loading', meta, startedAt })
+    window.scrollTo({ top: 0 })
     try {
-      const contract = await analyze(input)
+      const analyzed = await analyze(input)
+      const contract = input.fileName ? { ...analyzed, file_name: input.fileName } : analyzed
       setOffline(false)
-      update({ status: 'done', contract, elapsed: Date.now() - startedAt })
+      setJob({ status: 'done', meta, contract, originalPdf: input.file || null, elapsed: Date.now() - startedAt })
     } catch (error) {
       if (error.code === 'network') setOffline(true)
-      update({ status: 'error', error })
+      setJob({ status: 'error', meta, error })
     }
   }
+  const reset = () => { setJob({ status: 'idle' }); go('/analyze'); window.scrollTo({ top: 0 }) }
 
-  const last = messages.filter((m) => m.role === 'assistant').at(-1)
+  const state = job.status === 'loading' ? 'busy' : job.status === 'done' && route !== '/analyze' ? 'ready' : null
+  const canReset = route === '/analyze' && (job.status === 'done' || job.status === 'error')
 
   return (
     <div className="app">
-      <Header showNew={messages.length > 0 && !busy} onNew={() => setMessages([])} />
-      <main className={messages.length ? 'thread' : 'thread empty'}>
-        {messages.length === 0 && <Welcome offline={offline} />}
-        {messages.map((m) =>
-          m.role === 'user' ? (
-            <UserMessage key={m.id} msg={m} />
-          ) : (
-            <div key={m.id} className="row-assistant" ref={m === last ? lastReply : undefined}>
-              <div className="avatar" aria-hidden="true">ب</div>
-              <div className="assistant-body">
-                {m.status === 'loading' && <LoadingCard startedAt={m.startedAt} />}
-                {m.status === 'error' && <ErrorCard error={m.error} />}
-                {m.status === 'done' && <Result contract={m.contract} elapsed={m.elapsed} />}
+      <a className="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+      <SiteHeader route={route} state={state} canReset={canReset} onNew={reset} />
+      <main id="main" className="page">
+        {route === '/' && <Home offline={offline} />}
+        {route === '/about' && <About />}
+        {route === '/analyze' && (
+          job.status === 'idle' ? (
+            <section className="page-narrow">
+              <div className="input-intro">
+                <span className="section-kicker">ابدأ من هنا</span>
+                <h1>حلّل عقدك بوضوح.</h1>
+                <p>ارفع ملف العقد أو أدخل نصه، وراجع البنود والمخاطر وشرحها.</p>
               </div>
-            </div>
-          ),
+              {offline && <div className="notice notice-warn" role="status">خادم التحليل غير متصل حاليًا. شغّل الـ Backend ثم حدّث الصفحة.</div>}
+              <UploadCard onSend={send} />
+              <ul className="upload-notes">
+                <li><strong>الصيغ المدعومة</strong><span>PDF أو TXT حتى {MAX_UPLOAD_MB} ميجابايت عند رفع ملف. ويمكن إدخال نص العقد مباشرة.</span></li>
+                <li><strong>الخصوصية</strong><span>يُرسل نص العقد لخدمات خارجية لإتمام التحليل، ولا يُحفظ في قاعدة بيانات.</span></li>
+                <li><strong>تنبيه</strong><span>النتائج مساعدة على الفهم ولا تغني عن الاستشارة القانونية.</span></li>
+              </ul>
+            </section>
+          ) : (
+            <section className="page-wide">
+              {job.status === 'loading' && (<><Submission meta={job.meta} /><LoadingCard startedAt={job.startedAt} /></>)}
+              {job.status === 'error' && (
+                <>
+                  <Submission meta={job.meta} />
+                  <ErrorCard error={job.error} />
+                  <div className="result-end"><button type="button" className="btn-primary" onClick={reset}>حاول مرة ثانية</button></div>
+                </>
+              )}
+              {job.status === 'done' && <Result contract={job.contract} originalPdf={job.originalPdf} elapsed={job.elapsed} onNew={reset} />}
+            </section>
+          )
         )}
       </main>
-      <Composer onSend={send} busy={busy} />
+      <SiteFooter />
     </div>
   )
 }

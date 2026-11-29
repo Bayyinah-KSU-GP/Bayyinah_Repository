@@ -10,7 +10,8 @@ Reproduces the translation used to build the evaluation data (Bayyinah_split_tra
   - If a translation has fewer English words than Arabic words (Azure sometimes drops a sentence), the
     part is translated again sentence by sentence and the sentences are joined.
 
-Translations are cached on disk (.cache/translations.json) to save the monthly quota.
+Disk caching (.cache/translations.json) is opt-in for development only.
+Set BAYYINAH_TRANSLATION_CACHE=on to enable it; default is off.
 Settings in .env: AZURE_TRANSLATOR_KEY, AZURE_TRANSLATOR_REGION.
 """
 
@@ -47,6 +48,29 @@ def configured() -> bool:
     return _valid_key(os.getenv("AZURE_TRANSLATOR_KEY"))
 
 
+def error_code(exc: Exception) -> str:
+    """Return a non-sensitive failure category for actionable UI notices."""
+    try:
+        import requests
+        if isinstance(exc, requests.exceptions.HTTPError) and exc.response is not None:
+            status = exc.response.status_code
+            if status in (401, 403):
+                return "azure_auth"
+            if status == 429:
+                return "azure_rate_limit"
+            if status == 400:
+                return "azure_bad_request"
+            if status >= 500:
+                return "azure_service"
+        if isinstance(exc, (requests.exceptions.ConnectionError, requests.exceptions.Timeout)):
+            return "azure_network"
+    except ImportError:
+        pass
+    if isinstance(exc, TranslationNotConfigured):
+        return "invalid_azure_settings"
+    return "translation_error"
+
+
 def _azure(texts: list[str], retries: int = 8) -> list[str]:
     import requests
     key = (os.getenv("AZURE_TRANSLATOR_KEY") or "").strip()
@@ -64,11 +88,20 @@ def _azure(texts: list[str], retries: int = 8) -> list[str]:
             headers={"Ocp-Apim-Subscription-Key": key, "Ocp-Apim-Subscription-Region": region,
                      "Content-Type": "application/json", "X-ClientTraceId": str(uuid.uuid4())},
             json=[{"text": t} for t in texts], timeout=60)
-        if response.status_code == 429:                       # per-minute limit of the free tier
-            time.sleep(min(int(response.headers.get("Retry-After", 30)), 60))
+        if response.status_code == 429:                       # Azure rate limit
+            if attempt == retries - 1:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After", "2")
+            try:
+                delay = min(max(int(retry_after), 1), 10)
+            except ValueError:
+                delay = 2
+            time.sleep(delay)
             continue
         if response.status_code >= 500:
-            time.sleep(2 ** attempt)
+            if attempt == retries - 1:
+                response.raise_for_status()
+            time.sleep(min(2 ** attempt, 8))
             continue
         response.raise_for_status()
         return [x["translations"][0]["text"] for x in response.json()]
@@ -78,10 +111,10 @@ def _azure(texts: list[str], retries: int = 8) -> list[str]:
 class Translator:
     def __init__(self, backend=_azure, cache_file: Path | None = CACHE_FILE):
         self.backend = backend
-        self.cache_file = cache_file
+        self.cache_file = cache_file if os.getenv("BAYYINAH_TRANSLATION_CACHE", "off").strip().lower() == "on" else None
         self.cache = {}
-        if cache_file and cache_file.exists():
-            self.cache = json.loads(cache_file.read_text(encoding="utf-8"))
+        if self.cache_file and self.cache_file.exists():
+            self.cache = json.loads(self.cache_file.read_text(encoding="utf-8"))
 
     @staticmethod
     def _key(text: str) -> str:

@@ -1,3 +1,5 @@
+import { formatContractDate } from '../lib/format.js'
+
 // Contract parties and basic information from the preamble (one generative AI request on the contract text)
 
 const LABELS = {
@@ -17,7 +19,7 @@ function Field({ label, rec }) {
   return (
     <div className={warn ? 'field warn' : 'field'} title={rec.evidence ? `من العقد: «${rec.evidence}»` : undefined}>
       <div className="field-label">{label}</div>
-      <div className="field-value">{rec.value}</div>
+      <div className="field-value">{label === LABELS.contract_date && rec.status === 'found' ? formatContractDate(rec.value) : rec.value}</div>
     </div>
   )
 }

@@ -40,3 +40,17 @@ export async function health() {
     return null
   }
 }
+
+/** Returns an annotated PDF blob; original file is kept only in browser memory. */
+export async function highlightPdf(file, clause, page) {
+  const body = new FormData()
+  body.append('file', file)
+  body.append('clause', clause)
+  body.append('page', String(page || 0))
+  const response = await fetch(`${BASE}/pdf/highlight`, { method: 'POST', body })
+  if (!response.ok) {
+    if (response.status === 404) throw new Error('خادم التحليل لا يدعم مسار تظليل PDF في النسخة المشغّلة. أعد تشغيل Backend من هذه النسخة.')
+    throw new Error('تعذّر تجهيز عرض PDF.')
+  }
+  return { blob: await response.blob(), highlighted: response.headers.get('X-Bayyinah-Highlighted') === 'true', page: Number(response.headers.get('X-Bayyinah-Page') || 1) }
+}
