@@ -1,14 +1,14 @@
-"""CHG questions — converted from chg_experiment.ipynb without changes to the questions, notes, rules text
+"""CHG questions — converted from chg_experiment_v1.ipynb without changes to the questions, notes, rules text
 or the schema and system prompt the notebook builds (only print lines removed).
 tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the notebook's.
 """
 CATEGORY = 'CHG'
 VERSION = 'v1'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
-# أسئلة التعديلات: جولات التعديل، العمل الإضافي، أثر التغيير، وآلية تعديل العقد.
-# كل الأمثلة في NOTES مكتوبة من عندنا، مو من عقود التطوير ولا التست.
-# اللي مو هنا: وصف النطاق الأصلي ← SCOPE، السعر الأساسي ← PAY، مواعيد التسليم ← TIME.
+# Questions on revision rounds, extra work, the effect of a change, and how the contract is amended.
+# The examples in NOTES are written by the team, not taken from any contract.
+# Elsewhere: the original scope (SCOPE), the base price (PAY), delivery dates (TIME).
 SPEC = [
     ('revision_limit', 'هل البنود تحدد عدد جولات التعديل المجانية على المخرجات؟', 'اختيار',
         ['عدد محدد', 'غير محدود صراحة', 'غير مذكور']),
@@ -31,7 +31,7 @@ NOTES = {
     'extra_work_text': 'انسخ العبارة اللي تحدد معالجة العمل الإضافي. فاضي إذا ما فيه.',
 }
 
-ITEMS_NAME = 'items'   # اسم القائمة إذا فيه أسئلة item.
+ITEMS_NAME = 'items'   # name of the list answer when there are item. questions
 
 RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEGORY}» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].
 القواعد العامة:
@@ -42,7 +42,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):
