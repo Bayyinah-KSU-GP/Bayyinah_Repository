@@ -98,15 +98,6 @@ Working check on a development contract (the model was trained on these contract
 python check_classification.py <contract.pdf> D06
 ```
 
-## Ambiguity (`ambiguity.py`)
-
-The ambiguity model judges whether each translated unit is ambiguous and, if so, its ambiguity type. Two Legal-BERT models (`nlpaueb/legal-bert-base-uncased`) on `text_en`, truncation at 256 tokens:
-
-- **Detection:** three models (seeds 2026, 7, 42); the probability is their mean. The unit is `AMBIGUOUS` when the probability is at least the threshold (`detection_thresholds.json` → `ensemble_threshold`) or when a phrase from the model's own lexicon `lexicon_original.txt` matched the Arabic text (Hybrid). The lexicon and its matching are exactly those used in the evaluation, so the running Hybrid is the evaluated one; it is separate from `review/vague_expressions.json`, which still provides the explanation and question for unclear wording.
-- **Type:** from the matched lexicon phrases when they have one (`OPEN` and `DEFER` → INC), otherwise the most probable of TEMP, DISC, STD, INC from the type model (REF had no training examples).
-
-`.env`: `BAYYINAH_AMBIGUITY_DIR` (the `ambiguity_model` folder, kept outside the repository: `detection_seed2026/`, `detection_seed7/`, `detection_seed42/`, `type_model/`, `detection_thresholds.json`). `lexicon_original.txt` is in `app/backend`. Model weights are not stored in this repository because of their size; they are saved in the team's Google Drive (`Bayyinah/ambiguity_model`). Download the whole folder, keep it outside the repository and set its path in `BAYYINAH_AMBIGUITY_DIR`. Response: `ambiguity` on each unit (`label`, `p_ambiguous`, `by_model`, `by_lexicon`, `spans` [`text`, `start`, `end`, `type`], `types` [`type`, `name`]) and `ambiguity` on the contract (`status`: `ok`, `not_configured`, `no_translation` or `failed`; `threshold`; `checked`; `ambiguous`). When the review is on, every clause the ambiguity model judged `AMBIGUOUS` is listed under `review`, with its `ambiguity`, even if no expression of the reviewed list matched it.
-
 ## Findings (`findings.py`)
 
 - **Missing important categories (PBI-07):** `missing` lists the important categories (scope of work, payment, term and delivery, termination) that no classified unit belongs to.
