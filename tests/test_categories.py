@@ -11,8 +11,8 @@ from extraction.common import display
 from extraction.common.notebook_eval import check_gold
 
 ROOT = Path(__file__).resolve().parents[1] / "extraction"
-CONVERTED = {"chg": "chg_experiment.ipynb", "end": "end_experiment.ipynb", "law": "law_experiment.ipynb",
-             "scope": "scope_experiment.ipynb", "time": "time_experiment.ipynb",
+CONVERTED = {"chg": "chg_experiment_v1.ipynb", "end": "end_experiment_v1.ipynb", "law": "law_experiment_v1.ipynb",
+             "scope": "scope_experiment_v1.ipynb", "time": "time_experiment_v1.ipynb",
              "client": "client_experiment_v3.ipynb",
              "conf": "conf_experiment_v2.ipynb",
              "ip": "ip_experiment_v2.ipynb",
@@ -21,7 +21,7 @@ CONVERTED = {"chg": "chg_experiment.ipynb", "end": "end_experiment.ipynb", "law"
 
 def notebook_prompt(cat, notebook):
     """SYSTEM and SCHEMA as the notebook builds them (settings and question cells executed as written)."""
-    nb = json.loads((ROOT / cat / notebook).read_text(encoding="utf-8"))
+    nb = json.loads((ROOT / cat / "experiments" / notebook).read_text(encoding="utf-8"))
     cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
     settings = next(c for c in cells if re.search(r"^CATEGORY\s*=", c, re.M))
     spec_cell = next(c for c in cells if "SPEC = [" in c)

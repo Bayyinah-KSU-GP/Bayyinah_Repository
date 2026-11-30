@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from extraction.pre.code import checks, extract, spec  # noqa: E402
 
-NOTEBOOK = ROOT / "extraction" / "pre" / "Bayyinah_Preamble_Universal_v4_2.ipynb"
+NOTEBOOK = ROOT / "extraction" / "pre" / "experiments" / "pre_experiment_v4.2.ipynb"
 CELLS = {c["id"]: "".join(c["source"]) for c in json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]}
 
 
