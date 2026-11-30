@@ -1,6 +1,6 @@
-# TIME — Term and Delivery
+# TIME — Duration and Delivery
 
-Information extraction and risk detection for term and delivery clauses. Method: [`extraction/README.md`](../README.md).
+Information extraction and risk detection for duration and delivery clauses. Method: [`extraction/README.md`](../README.md).
 
 ## Files
 
@@ -41,7 +41,7 @@ The two TIME-R01 differences come from `delivery`, which decides that risk:
 
 ### Experiment notebook v2.1
 
-`experiments/time_results_v1.xlsx`: gpt-6.1-sol, 14 units: 14 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/time_results_v1.xlsx`: gpt-6.1-sol, 14 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

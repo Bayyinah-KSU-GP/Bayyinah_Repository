@@ -1,4 +1,6 @@
-# Classification — Legal-BERT
+# Classification — Legal-BERT (Sprint 1)
+
+> README of Sprint 1, kept with the archived files for the project history. The Saudi validation set it mentions is the Saudi training subset of the report. The final model is described in [`classifier/README.md`](../README.md).
 
 `nlpaueb/legal-bert-base-uncased`, multi-label classification (a clause can take more than one category) over 13 categories; OTHER = no category.
 

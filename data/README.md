@@ -4,7 +4,7 @@
 |---|---|
 | `bscc/` | **Bayyinah Service Contract Clauses (BSCC)**, the dataset used to train and evaluate the clause classifier |
 | `ambiguity/` | Data of the ambiguity model: Saudi units labelled for ambiguity and the Ambiguity-Detection-CUAD sentences (see `ambiguity/README.md`) |
-| `saudi/` | `saudi_validation.xlsx`, the Saudi clause table used by the extraction experiments in `extraction/` |
+| `saudi/` | `saudi_validation.xlsx`: the clauses of the Saudi training subset (Arabic text, English text, labels), used by the extraction experiments in `extraction/` |
 | `archive_sprint1/` | Data files of Sprint 1, kept for the project history; superseded by `bscc/` |
 
 The final legal knowledge reviewed by the lawyer is described in report Appendix C; the reviewed file is not stored here because it contains the reviewer's name.
@@ -35,8 +35,9 @@ Notes:
 - The file names keep `val` from an earlier naming; in the report this set is the **Saudi training subset**.
 - The text and label files are separate so that the models read only the clause text.
 - The Saudi clauses are the Azure AI Translator English text of the Arabic clauses. Personal details
-  were replaced with fictional ones before any processing, and the original Arabic contracts are not
-  in this repository. The data are for research within this project only.
+  were replaced with fictional ones before any processing. The original contract documents are not in
+  this repository; the Arabic clause text, with the same replacements, is in `saudi/saudi_validation.xlsx`
+  and `ambiguity/`. The data are for research within this project only.
 - The data files are stored byte-for-byte (`bscc/.gitattributes`), so their SHA-256 matches the
   hashes recorded by the notebooks and in the model card.
 - The LEDGAR clauses come from LEDGAR (Tuggener et al., 2020), available under the MIT License.

@@ -19,7 +19,7 @@ Information extraction and risk detection for termination clauses. Method: [`ext
 
 ### Experiment notebook v1 (the version used in the application)
 
-`experiments/end_results_v1.xlsx`: gpt-6.1-sol, 11 units: 8 validation-set contracts and 3 units written by the team (T01, T02, T03; authored text, not from the test set). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/end_results_v1.xlsx`: gpt-6.1-sol, 11 units: 8 from the Saudi training subset and 3 written by the team (T01, T02, T03; authored text, not from the Saudi test subset). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

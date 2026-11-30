@@ -45,7 +45,7 @@ Every risk is as in v3. `quality`, the answer whose note was revised, feeds no r
 
 ### Experiment notebook v3
 
-`experiments/scope_results_v1.xlsx`: gpt-6.1-sol, 13 units: 13 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/scope_results_v1.xlsx`: gpt-6.1-sol, 13 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

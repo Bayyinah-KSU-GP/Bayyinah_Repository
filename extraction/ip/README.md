@@ -20,7 +20,7 @@ Information extraction and risk detection for intellectual property clauses. Met
 
 ### Experiment notebook v2 (the version used in the application)
 
-`experiments/ip_results_v2.xlsx`: gpt-6.1-sol, 6 units: 6 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/ip_results_v2.xlsx`: gpt-6.1-sol, 6 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

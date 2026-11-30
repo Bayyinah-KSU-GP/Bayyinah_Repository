@@ -1,12 +1,13 @@
 # Preprocessing — text extraction and clause splitting
 
-Development notebooks and an earlier splitter version for the first stage of the pipeline: turning a contract file into text and clauses. The versions used by the application are in `app/backend/engine/` and `app/backend/ocr_azure.py`.
+Development notebooks and the clause splitter versions for the first stage of the pipeline: turning a contract file into text and clauses. The versions used by the application are in `app/backend/engine/` and `app/backend/ocr_azure.py`.
 
 | Path | Contents | Version in the application |
 |---|---|---|
 | `pdf_extraction/pdf_extraction_v18.ipynb` | PDF text extraction v18 (Colab) | `app/backend/engine/pipeline_v18.py` (the same extraction code as a module) |
 | `ocr/azure_ocr.ipynb` | OCR of scanned contracts with Azure AI Document Intelligence (Colab) | `app/backend/ocr_azure.py` |
 | `clause_segmentation/contract_splitter_v3_6.py` | Clause splitter v3.6 | `app/backend/engine/contract_splitter_v3_8.py` |
+| `clause_segmentation/contract_splitter_v3_8.py` | Clause splitter v3.8, a copy of the application file | `app/backend/engine/contract_splitter_v3_8.py` (identical) |
 
 ## PDF text extraction (v18)
 

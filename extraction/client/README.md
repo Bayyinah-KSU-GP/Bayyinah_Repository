@@ -20,7 +20,7 @@ Information extraction and risk detection for client obligations clauses. Method
 
 ### Experiment notebook v3 (the version used in the application)
 
-`experiments/client_results_v3.xlsx`: gpt-6.1-sol, 9 units: 9 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/client_results_v3.xlsx`: gpt-6.1-sol, 9 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

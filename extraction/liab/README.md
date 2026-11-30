@@ -1,6 +1,6 @@
-# LIAB — Warranties and Liability
+# LIAB — Warranty and Liability
 
-Information extraction and risk detection for warranties and liability clauses. Method: [`extraction/README.md`](../README.md).
+Information extraction and risk detection for warranty and liability clauses. Method: [`extraction/README.md`](../README.md).
 
 ## Files
 
@@ -49,7 +49,7 @@ The remaining field errors do not change a risk: in D05-003 the model read the p
 
 ### Experiment notebook v2 (the model decided the risks)
 
-`experiments/liab_results_v2.xlsx`: gpt-6.1-sol, 23 units: 23 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/liab_results_v2.xlsx`: gpt-6.1-sol, 23 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

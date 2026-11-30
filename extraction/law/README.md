@@ -19,7 +19,7 @@ Information extraction and risk detection for governing law and jurisdiction cla
 
 ### Experiment notebook v1 (the version used in the application)
 
-`experiments/law_results_v1.xlsx`: gpt-6.1-sol, 12 units: 12 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/law_results_v1.xlsx`: gpt-6.1-sol, 12 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

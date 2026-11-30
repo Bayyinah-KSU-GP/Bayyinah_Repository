@@ -6,6 +6,8 @@
                       the extracted fields and the rule-based risks with their evidence.
   build_analysis      One display-ready entry per category for the interface (same layout for all
                       categories; labels come from each category's spec.py through extraction/common/display.py).
+                      The cross-clause rules (extraction/cross_clause) then add the risks across categories
+                      and withdraw the absence risks that another category settles.
                       A risk that another found risk already covers is not shown twice (COVERED_BY).
 """
 
@@ -51,7 +53,7 @@ CATEGORY_NAMES = {
 # get two findings for one problem. It is listed in the category's "covered" entry instead.
 #   CLIENT-R2 (client approval without a response period) is covered by PAY-R3 (a payment that depends on that
 #   approval without a response period): when payment depends on the approval, PAY-R3 says the same thing
-#   and adds that the money is delayed. Cross-clause risks will add their entries here (next sprint).
+#   and adds that the money is delayed. IP-R1 and TIME-R02 are covered by the cross-clause risks X-1 and X-4.
 COVERED_BY: dict[str, list[str]] = {
     "CLIENT-R2": ["PAY-R3"],
     "LAW-R03": ["DISP-R03"],

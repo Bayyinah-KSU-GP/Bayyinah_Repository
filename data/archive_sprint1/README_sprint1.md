@@ -1,6 +1,6 @@
-# Data
+# Data (Sprint 1)
 
-The locked Saudi test set is not included in this repository; it is reserved for a single final evaluation (see `docs/test_lock_log.xlsx`).
+This is the data README of Sprint 1, kept with the archived files for the project history. It describes the repository at that time: the folders `taxonomy/` and `docs/` it mentions are not part of this archive, and the set called the validation set here is the Saudi training subset of the report. The current data are described in [`data/README.md`](../README.md).
 
 ## `saudi/` — Saudi contracts (validation set)
 
@@ -26,7 +26,7 @@ The locked Saudi test set is not included in this repository; it is reserved for
 
 | File | Contents |
 |---|---|
-| `bayyina_risk_taxonomy_template_v2_Horiyah.xlsx` | Risk taxonomy prepared with a legal reviewer (LLB): clause categories, essential information, wording examples, risks, cross-clause risks and legal sources |
+| Risk taxonomy template (v2) | Risk taxonomy prepared with a legal reviewer (LLB): clause categories, essential information, wording examples, risks, cross-clause risks and legal sources |
 | `legal_knowledge_review.xlsx` | Final taxonomy used by the system, prepared for review by a lawyer: categories, information fields, 52 risks and a preamble risk, 5 cross-clause risks, legal assessment cases, evaluation data and sources |
 | `unclear_wording_review.xlsx` | Team review of the unclear-wording expression list (PBI-06): expressions found in the validation contracts, the reviewed list, and proposed additions; the resulting list is `app/backend/review/vague_expressions.json` |
 

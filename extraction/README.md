@@ -7,7 +7,7 @@ For each clause category, the system extracts the key information from the contr
 1. All clauses of a category in a contract are sent together in one generative AI request, each prefixed by its clause ID.
 2. The model answers **closed-option questions**; every answer includes a **verbatim evidence quote** and the source clause ID.
 3. **Risk rules are applied in code** to the answers; the model never decides whether a risk exists. A risk whose quoted evidence is not found verbatim in the contract text is marked *needs review*.
-4. Each notebook is evaluated against **reference answers written before the model run**, on validation-set contracts. The locked test set is not used.
+4. Each notebook is evaluated against **reference answers written before the model run**, on contracts of the Saudi training subset. The Saudi test subset is not used.
 5. The notebook's questions and rules are moved into the application without changes, so the application runs the prompt that was evaluated; the tests check that the two are identical. A note revised after the evaluation is listed in `tests/test_categories.py` (`PROMPT_REVISIONS`) and raises the prompt version.
 6. In the COPY, LIAB and DISP notebooks the model also decided the risks. Their questions were kept, closed questions were added for what each risk needs, and the rules moved into `code/risks.py` like every other category; these versions are evaluated with `code/eval.py` on the same reference answers.
 
@@ -17,17 +17,17 @@ For each clause category, the system extracts the key information from the contr
 |---|---|---|---|
 | PAY | Payment | [`pay/`](pay/) | v2.3 |
 | SCOPE | Scope of Work | [`scope/`](scope/) | v3.1 |
-| TIME | Term and Delivery | [`time/`](time/) | v2.2 |
+| TIME | Duration and Delivery | [`time/`](time/) | v2.2 |
 | CHG | Changes | [`chg/`](chg/) | v1 |
 | END | Termination | [`end/`](end/) | v1 |
 | CLIENT | Client Obligations | [`client/`](client/) | v3 |
 | REL | Relationship of the Parties | [`rel/`](rel/) | v2 |
 | CONF | Confidentiality | [`conf/`](conf/) | v2 |
 | IP | Intellectual Property | [`ip/`](ip/) | v2 |
-| LIAB | Warranties and Liability | [`liab/`](liab/) | v4.1 |
+| LIAB | Warranty and Liability | [`liab/`](liab/) | v4.1 |
 | DISP | Dispute Resolution | [`disp/`](disp/) | v2 |
 | LAW | Governing Law and Jurisdiction | [`law/`](law/) | v1 |
-| COPY | Contract Copies and Language | [`copy/`](copy/) | v5 |
+| COPY | Contract Copies | [`copy/`](copy/) | v5 |
 
 Every category folder has the same layout:
 
@@ -74,7 +74,7 @@ See [`cross_clause/README.md`](cross_clause/README.md) for the conditions.
 | `common/notebook_eval.py` | Evaluation of these categories against their reference answers |
 | `common/evidence.py`, `risk_types.py`, `units.py`, `schema_utils.py` | Evidence check, risk format, input format and schema utilities |
 | `common/display.py` | Display-ready fields and risks for the interface, the same layout for every category |
-| `cross_clause/` | Party roles from the preamble, cross-clause risks, and absence risks settled by another category |
+| `cross_clause/` | Party roles from the preamble, cross-clause risks, and absence risks settled by another category  |
 | `eval_all.py` | Runs the evaluation of every registered category |
 | `_template/` | Experiment notebook template from which the category notebooks were prepared |
 

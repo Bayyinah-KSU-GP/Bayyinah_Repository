@@ -14,10 +14,13 @@ The goal is to make the main terms and the potential risks of an Arabic service 
 
 - Contract input as PDF (text-based or scanned) or TXT file, or as pasted text.
 - Clause splitting with stable clause IDs; the preamble and signatures are separated.
-- Clause classification into 13 categories (scope of work, payment, term and delivery, changes, termination, client obligations, relationship of the parties, confidentiality, intellectual property, warranties and liability, dispute resolution, governing law, contract copies and language), or none.
+- Clause classification into 13 categories (scope of work, payment, duration and delivery, changes, termination, client obligations, relationship of the parties, confidentiality, intellectual property, warranty and liability, dispute resolution, governing law and jurisdiction, contract copies), or OTHER.
+- Ambiguity detection: clauses whose wording can reasonably be read in more than one way, with the type of ambiguity.
 - Contract parties and basic information: title, date and city of conclusion, each party's name and role, and which party is the service provider.
-- Key information per category and rule-based risk checks, each with a verbatim quote and its clause ID.
-- Missing important categories, unfilled fields, and clauses with unclear or concerning wording (optional, enabled in `.env`).
+- Key information per category and rule-based risk checks within each category and across categories, each with a verbatim quote and its clause ID.
+- A simplified Arabic explanation of every clause and of each identified risk.
+- Missing important categories and unfilled fields.
+- The original PDF with the selected clause highlighted, and a downloadable analysis report.
 
 ## Pipeline
 
@@ -29,13 +32,17 @@ Contract (PDF, TXT or pasted text)
    ▼
 2. Translation             Arabic → English, for the classifier (Azure AI Translator)
    ▼
-3. Classification          Legal-BERT, multi-label: 13 categories or none
+3. Classification          Legal-BERT, multi-label: 13 categories or OTHER
    │                       ambiguity: Legal-BERT ensemble OR Arabic lexicon, with the ambiguity type
    ▼
 4. Extraction and risks    one generative AI request per category → rule-based risks with evidence;
-   │                       contract parties from the full contract text
+   │                       contract parties from the full contract text; risks across categories
    ▼
-5. Interface               parties, top risks, clauses by category, category analysis, unfilled fields
+5. Explanations            generative AI: a simplified explanation of every clause; each risk keeps its
+   │                       fixed explanation from the legal taxonomy, with an optional short note
+   ▼
+6. Interface               parties, top risks, clauses with explanations, ambiguity, category analysis,
+                           unfilled fields, highlighted PDF, analysis report
 ```
 
 ## Technologies
@@ -46,8 +53,8 @@ Contract (PDF, TXT or pasted text)
 | Server | FastAPI, Uvicorn |
 | PDF text extraction | PyMuPDF, fontTools, wordfreq |
 | OCR and translation | Azure AI Document Intelligence (`prebuilt-read`), Azure AI Translator |
-| Classification and ambiguity detection | PyTorch, Hugging Face Transformers, Legal-BERT (`nlpaueb/legal-bert-base-uncased`); classifier trained on Kaggle, ambiguity model on Google Colab |
-| Information extraction | OpenAI API (`gpt-6.1-sol`), structured JSON outputs |
+| Classification and ambiguity detection | PyTorch, Hugging Face Transformers, Legal-BERT (`nlpaueb/legal-bert-base-uncased`); both models trained on Google Colab, classical baselines on Kaggle |
+| Information extraction and explanations | OpenAI API (`gpt-6.1-sol`), structured JSON outputs |
 | Interface | React 19, Vite |
 | Experiments and data | Jupyter notebooks (Google Colab, Kaggle), pandas, openpyxl |
 | Testing | pytest, GitHub Actions |
@@ -58,11 +65,10 @@ Contract (PDF, TXT or pasted text)
 |---|---|
 | [`app/`](app/) | The application: API server ([`backend/`](app/backend/)) and web interface ([`frontend/`](app/frontend/)) |
 | [`preprocessing/`](preprocessing/) | PDF text extraction and OCR notebooks, and the previous clause splitter version |
-| [`classifier/`](classifier/) | Clause classifier: training notebooks, results, reports and model verification |
+| [`classifier/`](classifier/) | Clause classifier: training notebooks, results and model verification |
 | [`ambiguity/`](ambiguity/) | Ambiguity model: training notebook, results and model verification |
 | [`extraction/`](extraction/) | Information extraction and risk detection: one folder per category, and contract parties |
-| [`data/`](data/) | Validation and training data, and the legal knowledge (taxonomy) files |
-| [`docs/`](docs/) | Decision log and test-set lock log |
+| [`data/`](data/) | Data of the clause classifier (BSCC) and of the ambiguity model |
 | [`tests/`](tests/) | Automated tests (no API key required) |
 
 ## Launch

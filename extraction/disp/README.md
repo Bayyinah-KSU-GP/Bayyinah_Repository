@@ -21,7 +21,7 @@ Replaying the notebook's saved model answers through the rules gives the noteboo
 
 ## Evaluation
 
-`disp_results_v2.xlsx`: gpt-6.1-sol, 12 units: 12 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`disp_results_v2.xlsx`: gpt-6.1-sol, 12 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

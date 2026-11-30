@@ -1,12 +1,12 @@
-"""Clause classification with the final Legal-BERT model (Plan B, decision 28).
+"""Clause classification with the final Legal-BERT model (classifier/README.md).
 
 The model, its category order (config.json -> id2label) and its decision threshold
 (run_info.json -> threshold) are read from the model folder, so nothing is hard-coded here.
-Inference matches the training notebooks and verify_model.py: English text, truncation at 512
+Inference matches the training notebooks and classifier/scripts/verify_model_final.py: English text, truncation at 512
 tokens, sigmoid per category; a category is assigned when its probability >= threshold, and a unit
 with no category above the threshold is OTHER.
 
-.env: BAYYINAH_MODEL_DIR = path to the model_planB folder (kept outside the repository).
+.env: BAYYINAH_MODEL_DIR = path to the model_final folder (kept outside the repository).
 """
 
 from __future__ import annotations

@@ -20,7 +20,7 @@ Information extraction and risk detection for confidentiality clauses. Method: [
 
 ### Experiment notebook v2 (the version used in the application)
 
-`experiments/conf_results_v2.xlsx`: gpt-6.1-sol, 10 units: 10 validation-set contracts. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/conf_results_v2.xlsx`: gpt-6.1-sol, 10 units from the Saudi training subset. Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

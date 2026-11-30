@@ -1,11 +1,11 @@
-"""Runs the full pipeline (split, translate, classify) on a development contract and shows each
+"""Runs the full pipeline (split, translate, classify) on a contract of the Saudi training subset and shows each
 unit's predicted categories next to its reference labels.
 
     python check_classification.py <contract.pdf> <contract code, e.g. D06>
 
-This is a working check, not an evaluation: the final model was trained on all 14 development
-contracts, so close agreement is expected. The evaluation is the cross-validation (decision 28) and,
-later, the locked test set, which is never used here.
+This is a working check, not an evaluation: the final model was trained on all 14 contracts of the
+Saudi training subset, so close agreement is expected. The evaluation is in classifier/README.md
+(cross-validation, and the Saudi test subset, which is never used here).
 """
 
 import csv

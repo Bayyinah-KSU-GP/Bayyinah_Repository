@@ -1,6 +1,6 @@
-# COPY — Contract Copies and Language
+# COPY — Contract Copies
 
-Information extraction and risk detection for contract copies and language clauses. Method: [`extraction/README.md`](../README.md).
+Information extraction and risk detection for contract copies clauses (copies, languages and the prevailing text). Method: [`extraction/README.md`](../README.md).
 
 ## Files
 
@@ -51,7 +51,7 @@ The one field error does not affect a risk: in D01 the model read «بيد كل 
 
 ### Experiment notebook v3 (the model decided the risks)
 
-`experiments/copy_results_v3.xlsx`: gpt-6.1-sol, 14 units: 11 validation-set contracts and 3 units written by the team (C-T01, C-T02, C-T03; authored text, not from the test set). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+`experiments/copy_results_v3.xlsx`: gpt-6.1-sol, 14 units: 11 from the Saudi training subset and 3 written by the team (C-T01, C-T02, C-T03; authored text, not from the Saudi test subset). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

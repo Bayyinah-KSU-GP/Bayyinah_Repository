@@ -7,7 +7,7 @@ Extracts the contract title, the date and city where it was concluded, the name 
 | File | Contents |
 |---|---|
 | `experiments/pre_experiment_v4.2.ipynb` | Preamble extraction notebook (v4.2), kept unchanged |
-| `experiments/pre_gold.xlsx` | Reference answers for nine validation-set contracts: title, date, city, and each party's name and role (sheets «الإجابات» and «طريقة التعبئة»; the preamble is read from the whole contract text, so there is no clause-text sheet) |
+| `experiments/pre_gold.xlsx` | Reference answers for nine contracts of the Saudi training subset: title, date, city, and each party's name and role (sheets «الإجابات» and «طريقة التعبئة»; the preamble is read from the whole contract text, so there is no clause-text sheet) |
 | `code/spec.py` | The notebook's instructions (`SYSTEM_PROMPT`, unchanged) and the team's provider question |
 | `code/checks.py` | The notebook's text checks, generated from the notebook by source segment (not retyped) |
 | `code/extract.py` | Runs the extraction in the application |
@@ -30,6 +30,6 @@ The notebook's roles are free text («العميل»، «مقدم الخدمة»
 
 ## Evaluation
 
-`experiments/pre_gold.xlsx` holds reference answers for nine validation-set contracts; the provider question is not part of it. The locked test set is not used.
+`experiments/pre_gold.xlsx` holds reference answers for nine contracts of the Saudi training subset; the provider question is not part of it. The Saudi test subset is not used.
 
 `tests/test_preamble.py` checks that the instructions and every copied function are identical to the notebook's, runs the notebook's own unit checks, and checks the provider answer handling.

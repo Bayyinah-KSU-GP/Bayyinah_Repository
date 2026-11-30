@@ -1,6 +1,6 @@
 # بيّنة R1: ابدأ من هنا
 
-المتطلبات: Windows، Python 3.13، Node.js LTS، مجلد المصنف `model_planB`، ومفاتيح OpenAI وAzure.
+المتطلبات: Windows، Python 3.13، Node.js LTS، مجلد المصنف `model_final`، ومجلد نموذج الغموض `ambiguity_model`، ومفاتيح OpenAI وAzure.
 
 ## 1) الخادم (Terminal الأول)
 ```powershell
@@ -12,7 +12,7 @@ copy .env.example .env
 python fonts.py
 python -m uvicorn main:app --reload --port 8000
 ```
-- افتح `.env` واملأ المفاتيح و`BAYYINAH_MODEL_DIR` (مسار مجلد `model_planB`). لا ترفعه إلى Git.
+- افتح `.env` واملأ المفاتيح و`BAYYINAH_MODEL_DIR` (مسار مجلد `model_final`) و`BAYYINAH_AMBIGUITY_DIR` (مسار مجلد `ambiguity_model`). لا ترفعه إلى Git.
 - `python fonts.py` لازم يطبع `fonts: 9/9`.
 - تأكد من `http://127.0.0.1:8000/health`.
 
@@ -34,5 +34,5 @@ python -m pytest -q
 ## الصفحات
 `#/` الرئيسية · `#/analyze` رفع العقد أو لصق نصه · `#/about` عن بيّنة.
 
-## الحالة
-اقرأ `STATUS_AR.md`. الملاحظات القديمة للنسخ السابقة في `docs/release_notes_archive/`.
+## التفاصيل
+الشرح الكامل بالإنجليزية في `README.md`، و`app/backend/README.md`، و`app/frontend/README.md`.
