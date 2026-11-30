@@ -65,7 +65,7 @@ Contract (PDF, TXT or pasted text)
 
 ## Launch
 
-**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_planB`, see [`classifier/`](classifier/)), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
+**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_final`, see [`classifier/`](classifier/)), the ambiguity model folder (`detection_seed2026`, `detection_seed7`, `detection_seed42` and `type_model`), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
 
 **1. Server** (from `app/backend`):
 
@@ -78,7 +78,7 @@ python fonts.py
 python -m uvicorn main:app --reload
 ```
 
-Fill in the keys and the classifier folder path in `.env` before starting the server. `http://127.0.0.1:8000/health` reports the status of each service.
+Fill in the keys and the two model folder paths (`BAYYINAH_MODEL_DIR` and `BAYYINAH_AMBIGUITY_DIR`) in `.env` before starting the server. If Windows blocks `activate`, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first. `http://127.0.0.1:8000/health` reports the status of each service.
 
 **2. Interface** (from `app/frontend`, in a second terminal):
 
@@ -100,10 +100,21 @@ Details: [`app/backend/README.md`](app/backend/README.md) and [`app/frontend/REA
 
 ## Data policy
 
-- The locked Saudi test set is not stored in this repository; it is reserved for a single evaluation of the final model.
+- The Saudi test set (`data/bscc/saudi_test_*`) was used only for the final evaluation of the final model; it was not used for training, threshold selection or prompt design. It is included so that the reported results can be checked.
 - API keys are never stored in code, notebooks or data files.
 - Bank account numbers in contract texts are masked and are never extracted.
 - Prompt examples are not taken from test contracts.
+
+## Use of generative AI
+
+As stated in the report's Generative AI Use Disclosure, the following code was written or revised with the help of generative AI tools. In every case the team reviewed, applied and tested it.
+
+| File | Tool | Use |
+|---|---|---|
+| `app/backend/engine/contract_splitter_v3_8.py` | ChatGPT | Suggested fixes for splitting the preamble and the signature lines (changes from v3.7 to v3.8) |
+| `app/backend/measure_cost.py` | Claude (Claude Opus 5.5) | Script that measures the time and token usage of each analysis |
+| `app/backend/findings.py` (`reconcile_categories`, service obligation rule) | Claude (Claude Opus 5.5) | Rule that adds the scope of work category to clauses of the form «يلتزم الطرف الثاني بـ…» |
+| Classifier files | Claude (Claude Opus 5.5) | Listed in [`classifier/README.md`](classifier/README.md) |
 
 ## Authors
 
