@@ -25,7 +25,7 @@ The goal is to make the main terms and the potential risks of an Arabic service 
 Contract (PDF, TXT or pasted text)
    │
    ▼
-1. Text and clauses        PDF text extraction (v18) or OCR for scanned contracts → clause splitting (v3.7)
+1. Text and clauses        PDF text extraction (v18) or OCR for scanned contracts → clause splitting (v3.8)
    ▼
 2. Translation             Arabic → English, for the classifier (Azure AI Translator)
    ▼
@@ -65,7 +65,7 @@ Contract (PDF, TXT or pasted text)
 
 ## Launch
 
-**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_planB`, see [`classifier/`](classifier/)), the ambiguity model folder (`ambiguity_model`, from the team's Google Drive, see [`app/backend/README.md`](app/backend/README.md)), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
+**Requirements:** Windows, Python 3.13, Node.js LTS, the trained classifier folder (`model_planB`, see [`classifier/`](classifier/)), and keys for Azure AI Document Intelligence, Azure AI Translator and the OpenAI API.
 
 **1. Server** (from `app/backend`):
 

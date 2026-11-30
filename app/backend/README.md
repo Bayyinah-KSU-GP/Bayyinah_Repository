@@ -1,6 +1,6 @@
 # Bayyinah API
 
-FastAPI server that analyzes Arabic service contracts: PDF text extraction (v18), Azure OCR for scanned contracts, clause splitting (v3.7), translation, clause classification, and category extraction with risk detection.
+FastAPI server that analyzes Arabic service contracts: PDF text extraction (v18), Azure OCR for scanned contracts, clause splitting (v3.8), translation, clause classification, and category extraction with risk detection.
 
 ## Setup (Windows, Python 3.13)
 
