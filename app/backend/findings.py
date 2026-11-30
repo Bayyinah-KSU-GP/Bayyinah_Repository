@@ -55,6 +55,8 @@ CATEGORY_NAMES = {
 COVERED_BY: dict[str, list[str]] = {
     "CLIENT-R2": ["PAY-R3"],
     "LAW-R03": ["DISP-R03"],
+    "IP-R1": ["X-1"],
+    "TIME-R02": ["X-4"],
 }
 
 
@@ -424,7 +426,7 @@ def run_extraction(contract_id: str, units: list[dict], **kw) -> dict:
     return results
 
 
-def build_analysis(units: list[dict], results: dict | None, clauses: list[dict] | None = None) -> list[dict]:
+def build_analysis(units: list[dict], results: dict | None, clauses: list[dict] | None = None, *, provider: str | None = None) -> list[dict]:
     """One entry per category that has clauses in the contract or a registered extraction module.
 
     status: ok          extraction succeeded (fields, lists, risks filled)
@@ -433,13 +435,20 @@ def build_analysis(units: list[dict], results: dict | None, clauses: list[dict] 
             unavailable extraction did not run (not configured or failed as a whole)
             error       extraction of this category failed
     """
-    from extraction import registry
+    from extraction import cross_clause, registry
     from extraction.common import display
+    from extraction.cross_clause import roles
+    from extraction.cross_clause.resolve import settled
 
     unit_ids: dict[str, list[str]] = {}
     for u in units:
         for code in u.get("categories") or []:
             unit_ids.setdefault(code, []).append(u["unit_id"])
+
+    texts = {str(u["unit_id"]): u.get("text") or "" for u in units}
+    results = roles.apply(results, provider, unit_ids, texts) if results else results
+    resolved = settled(results, units, texts) if results else {}
+    shared = cross_clause.evaluate(results, texts, absent=set(registry.CATEGORIES) - set(unit_ids), provider=provider) if results else []
 
     analysis = []
     for code, name in CATEGORY_NAMES.items():
@@ -461,6 +470,22 @@ def build_analysis(units: list[dict], results: dict | None, clauses: list[dict] 
                 entry["status"] = "error"
             else:
                 entry.update(display.build(result, registry.spec_of(code)), status="ok")
+                _withdraw_settled(entry, resolved)
+                entry["risks"] += display.build_risks([r for r in shared if r["category"] == code])
                 mark_basis(entry, result, units)
         analysis.append(entry)
     return explain_risks(hide_covered(apply_contract_context(analysis, units, clauses)))
+
+
+def _withdraw_settled(entry: dict, resolved: dict[str, dict]) -> None:
+    """Moves the found risks that another category settles from "risks" to "resolved"."""
+    kept, settled_here = [], []
+    for r in entry["risks"]:
+        by = resolved.get(r["risk_id"])
+        if r["found"] and by:
+            settled_here.append({"risk_id": r["risk_id"], "name": r["name"], "resolved_by": by})
+        else:
+            kept.append(r)
+    entry["risks"] = kept
+    if settled_here:
+        entry["resolved"] = settled_here
