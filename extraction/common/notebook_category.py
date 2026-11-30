@@ -15,6 +15,11 @@ from extraction.common.risk_types import risk
 from extraction.common.units import ContractInput, clauses_text
 
 
+def _has(value, option) -> bool:
+    """The answer is the option, or a multiple-choice answer that includes it."""
+    return option in value if isinstance(value, list) else value == option
+
+
 class NotebookCategory:
     def __init__(self, spec, risks):
         self.spec, self.risks = spec, risks
@@ -48,10 +53,10 @@ class NotebookCategory:
     @staticmethod
     def _sources(f, out: dict) -> list[str]:
         """Questions whose quote supports the risk. RISK_EVIDENCE may give one question, or
-        {question: value} when the risk comes from several questions: then only the questions that have
-        that value (the ones that made the risk fire) are used."""
+        {question: value} when the risk can come from several questions: then only the questions whose answer
+        is (or, for a multiple-choice question, includes) that value are used, the ones that made it fire."""
         if isinstance(f, dict):
-            return [k for k, v in f.items() if out.get(k, {}).get("value") == v]
+            return [k for k, v in f.items() if _has(out.get(k, {}).get("value"), v)]
         return [f]
 
     def evidence_ok(self, contract: ContractInput, out: dict, code: str) -> bool:

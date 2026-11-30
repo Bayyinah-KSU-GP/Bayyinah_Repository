@@ -1,80 +1,22 @@
-# Payment extraction (PAY) — v2.2
+# PAY — Payment
 
-## Approach
-
-- **One request per contract:** all payment clauses of a contract are sent together, each prefixed by its clause ID (e.g. `[D01-005]`).
-- **Closed-option questions** (`spec.py`): 32 questions; the model responds in strict JSON (structured outputs).
-- **Evidence for every answer:** `value`, `evidence` (verbatim quote) and `clause` (source clause ID).
-- **Rule-based risks** (`risks.py`): risks are computed in code from the answers, not decided by the model.
-- **Evidence check:** if a risk fires but its quoted evidence is not found verbatim in the contract text, the risk is marked *needs review*.
+Information extraction and risk detection for payment clauses. Method: [`extraction/README.md`](../README.md).
 
 ## Files
 
-| File | Description |
+| File | Contents |
 |---|---|
-| `pay_experiment.ipynb` | Experiment notebook (v2.1, Colab) |
-| `pay_gold.xlsx` | Reference answers for the 33 evaluation units (13 development contracts + 20 authored clauses): field values, installments, expected risks, and clause texts |
-| `pay_results_v2.1.xlsx` | Results: feasibility assessment, risk and field accuracy, error details, and raw model outputs |
-| `code/` | Module code used by the system and the tests |
+| `experiments/pay_experiment_v2.ipynb` | Experiment notebook, version v2 (gpt-6.1-sol) |
+| `experiments/pay_experiment_v2.1.ipynb` | Experiment notebook, version v2.1 (gpt-6.1-sol) |
+| `experiments/pay_gold.xlsx` | Reference answers for the 33 evaluation units (13 development contracts and 20 clauses written by the team), written before the model run |
+| `experiments/pay_results_v2.1.xlsx` | Results of v2.1: feasibility sheet, risks, field errors, raw outputs |
+| `code/` | Module used by the application, evaluation script (`eval.py`) and reference answers in JSON (`gold/`) |
 
-### `code/`
+PAY is the only category with a list answer that is scored (the installments: trigger, payment period, amount or percentage), so its module has three more files than the other categories: `schema.py` builds the request and schema with the installment list from `spec.py`, `prompt.md` is a readable copy of the generated request, and `postprocess.py` applies two deterministic corrections before the rules (a single lump-sum installment takes the contract total; a quoted «ريال» means the Saudi riyal).
 
-| File | Description |
-|---|---|
-| `spec.py` | Questions, options and general prompt rules |
-| `schema.py` | Builds the JSON schema and the prompt from `spec.py` |
-| `prompt.md` | Generated, readable copy of the prompt |
-| `postprocess.py` | Deterministic corrections before risk evaluation (single-installment amount) |
-| `risks.py` | Risk rules and evidence check |
-| `extract.py` | Unified interface `extract(contract)` |
-| `ids.py` | Mapping to taxonomy IDs (completed after legal approval) |
-| `eval.py` | Evaluation against the reference answers |
-| `gold/` | Reference answers and inputs in JSON (machine-readable form of `pay_gold.xlsx`) |
-| `experiment_v2.ipynb` | Earlier experiment notebook (v2) |
+## Version used in the application
 
-## Risks
-
-| ID | Risk | Type |
-|---|---|---|
-| PAY-R1 | No payment due date | Risk |
-| PAY-R1B | Event-triggered payment without a deadline | Alert |
-| PAY-R2 | Payment contingent on an event outside the provider's control | Risk |
-| PAY-R3 | Payment on client approval with no response period | Risk |
-| PAY-R4 | Consideration not specified | Risk |
-| PAY-R5 | No consequence for late payment | Risk |
-| PAY-R6 | Deduction or withholding without safeguards | Risk |
-| PAY-R7 | Expenses borne by the provider | Alert |
-| PAY-R8 | VAT treatment unclear | Risk |
-| PAY-C1 | Installments do not add up to the total | Check |
-| PAY-C2 | Amount in figures differs from amount in words | Check |
-| PAY-INT | Interest on late payments | Alert |
-
-## Usage
-
-```python
-from extraction.pay.code.extract import extract
-r = extract({"contract_id": "D01", "clauses": [{"id": "D01-005", "text": "..."}]})
-for x in r["risks"]:
-    print(x["risk_id"], x["status"], x["evidence"])
-```
-
-```bash
-python -m extraction.pay.code.eval            # run the model and evaluate (key from app/backend/.env or OPENAI_API_KEY)
-python -m extraction.pay.code.eval --no-run   # re-evaluate saved results
-```
-
-## Results
-
-Model: gpt-6.1-sol. Both versions are scored against the same final reference answers.
-
-| Version | Expected risks detected | False alarms | Needs review | Field accuracy (development / authored) | Installment amounts (development / authored) |
-|---|---|---|---|---|---|
-| v2 | 57 / 57 | 0 | 0 | 99.2% / 100% | 91.7% / 95% |
-| v2.1 | 57 / 57 | 0 | 0 | 100% / 99.8% | 100% / 100% |
-| **v2.2** | **57 / 57** | **0** | **0** | **100% / 99.8%** | **100% / 100%** |
-
-- The only remaining field error in v2.1 (pricing basis in one authored clause) was answered correctly in v2, indicating run-to-run variation on borderline questions.
-- The prompt was developed on these same units; the results demonstrate feasibility and do not measure performance on unseen contracts.
+v2.3: `experiments/pay_experiment_v2.1.ipynb` (v2.1) with the clarifications below. All payment clauses of a contract are sent in one request; the model answers 32 closed questions with a verbatim quote and the clause for each answer, and `code/risks.py` decides the risks. `tests/test_pay.py` checks, without an API key, that the rules applied to the reference answers reproduce the expected risks for all 33 units.
 
 ### Changes from v2 to v2.1
 
@@ -89,6 +31,72 @@ Two prompt clarifications found on a blank contract template processed by the sy
 - **Account number:** dots, dashes, blanks or empty brackets in place of the account number or IBAN mean the number is not stated, even when the words "IBAN" or "account number" appear.
 - **Withholding:** limiting the provider's entitlement on termination (for example to expenses incurred or to the value of work completed) is not a right to deduct or withhold, unless the text expressly grants the client that right.
 
-The reference answers contain no example of either case, so the evaluation confirms that v2.2 introduces no regression; the two clarifications were verified on the blank template of development contract D06, where both answers changed to the correct value. Results of each run are saved per prompt version (`gold/results_<model>_<version>.json`).
+The reference answers contain no example of either case, so the evaluation confirms that v2.2 introduces no regression; the two clarifications were verified on the blank template of development contract D06, where both answers changed to the correct value.
 
-`tests/test_pay.py` verifies, without an API key, that the risk rules applied to the reference answers reproduce the expected risks for all 33 units.
+### Changes from v2.2 to v2.3
+
+Changes made after reviewing the outputs on three contracts:
+
+- **Prompt:** «ريال» without a country means the Saudi riyal; a periodic installment is «دوري», and compensation, penalties or possible expenses are not installments of the agreed fee; when the text gives a period for the client's approval, the answer is «مدة محددة للرد» and the period goes in `approval_days`, not the payment or delivery period.
+- **Code:** `postprocess.py` sets the currency to the Saudi riyal when the quoted currency names the riyal and no other currency; in `risks.py`, PAY-R3 is withdrawn when the approval period is quoted, and PAY-R1B when every event-triggered installment quotes a payment period. The evaluation applies the same postprocessing and rules as the application.
+- **Across categories:** PAY-R3 is also withdrawn when the client-obligations category quotes an approval period (`extraction/cross_clause/resolve.py`).
+
+## Evaluation
+
+### v2.3 (application)
+
+`code/gold/results_gpt-6.1-sol_pay-v2.3.json`: gpt-6.1-sol, 33 units (13 development contracts and 20 clauses written by the team); `python -m extraction.pay.code.eval --no-run` reproduces these numbers from the saved answers. Every quote was found verbatim in its clause. The questions and rules were developed on the same units, so the results show feasibility rather than performance on unseen contracts.
+
+| Field | Accuracy |
+|---|---|
+| `total_status` | 100% (33 of 33) |
+| `total_amount` | 100% (33 of 33) |
+| `amount_words_value` | 100% (33 of 33) |
+| `pricing_basis` | 97% (31 of 32) |
+| `currency` | 100% (33 of 33) |
+| `vat` | 100% (33 of 33) |
+| `all_inclusive` | 100% (33 of 33) |
+| `extra_services_price` | 100% (33 of 33) |
+| `deadline_cap` | 100% (33 of 33) |
+| `deadline_cap_days` | 100% (33 of 33) |
+| `approval_response` | 100% (33 of 33) |
+| `approval_days` | 100% (33 of 33) |
+| `method` | 100% (33 of 33) |
+| `account_mentioned` | 100% (33 of 33) |
+| `invoice_required` | 100% (32 of 32) |
+| `late_effects` | 100% (33 of 33) |
+| `withhold_right` | 100% (33 of 33) |
+| `withhold_basis` | 100% (33 of 33) |
+| `withhold_notice` | 100% (33 of 33) |
+| `expenses` | 100% (33 of 33) |
+| Installment triggers | 100% (32 of 32) |
+| Installment payment periods | 100% (32 of 32) |
+| Installment amounts or percentages | 100% (32 of 32) |
+
+| Risk | Description | Detected | False alarms | Missed | Needs review |
+|---|---|---|---|---|---|
+| PAY-R1 | No payment due date | 3 of 3 | 0 | 0 | 0 |
+| PAY-R1B | Event-triggered payment without a deadline | 10 of 10 | 0 | 0 | 0 |
+| PAY-R2 | Payment contingent on an event outside the provider's control | 2 of 2 | 0 | 0 | 0 |
+| PAY-R3 | Payment on client approval with no response period | 2 of 2 | 0 | 0 | 0 |
+| PAY-R4 | Consideration not specified | 2 of 2 | 0 | 0 | 0 |
+| PAY-R5 | No consequence for late payment | 17 of 17 | 0 | 0 | 0 |
+| PAY-R6 | Deduction or withholding without safeguards | 4 of 4 | 0 | 0 | 0 |
+| PAY-R7 | Expenses borne by the provider | 1 of 1 | 0 | 0 | 0 |
+| PAY-R8 | VAT treatment unclear | 13 of 13 | 0 | 0 | 0 |
+| PAY-C1 | Installments do not add up to the total | 1 of 1 | 0 | 0 | 0 |
+| PAY-C2 | Amount in figures differs from amount in words | 1 of 1 | 0 | 0 | 0 |
+| PAY-INT | Interest on late payments | 1 of 1 | 0 | 0 | 0 |
+
+The one field error is the pricing basis of one clause written by the team.
+
+### Earlier versions
+
+Every version is scored against the same final reference answers.
+
+| Version | Expected risks detected | False alarms | Needs review | Field accuracy (development / authored) | Installment amounts (development / authored) |
+|---|---|---|---|---|---|
+| v2 | 57 / 57 | 0 | 0 | 99.2% / 100% | 91.7% / 95% |
+| v2.1 | 57 / 57 | 0 | 0 | 100% / 99.8% | 100% / 100% |
+| v2.2 | 57 / 57 | 0 | 0 | 100% / 99.8% | 100% / 100% |
+| v2.3 | 57 / 57 | 0 | 0 | 100% / 99.8% | 100% / 100% |

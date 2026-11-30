@@ -1,4 +1,4 @@
-"""Preamble text checks: copied unchanged from Nour's notebook (Bayyinah_Preamble_Universal_v4_2.ipynb).
+"""Preamble text checks: copied unchanged from Nour's notebook (pre_experiment_v4.2.ipynb).
 
 Generated from the notebook by source segment, not retyped. tests/test_preamble.py checks that every function and
 constant here is the notebook's. Cells: cell04 (records), cell07 (Arabic repair and quality flags),
@@ -100,7 +100,6 @@ def verify_model_fields(raw,text):
             out[field]=record(MISSING,'missing','','semantic_unverified_absence')
         else:out[field]=record(REVIEW,'needs_review',evidence,'evidence_not_verified')
     # Deterministic correction only for explicit unfilled conclusion-date placeholders.
-    # This is independent of document title, filename, or expected Gold answer.
     date=out['contract_date']
     if date['status']=='needs_review' and is_explicitly_blank_conclusion_date(text):
         evidence=date['evidence'] or 'Unfilled conclusion-date placeholder in introduction'

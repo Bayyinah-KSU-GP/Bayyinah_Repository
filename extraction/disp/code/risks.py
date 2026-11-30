@@ -1,34 +1,34 @@
-"""DISP risk rules: the rules disp_experiment_v2.ipynb used to build the reference risks from the reference answers.
-
-In the notebook the model decided the risks; the reference risks were computed with exactly these conditions,
-so the rules reproduce what the notebook evaluated against. Levels follow the taxonomy (all three are warnings).
+"""DISP risk rules — the conditions disp_experiment_v2.ipynb used to build the reference risks from the reference
+answers, on the answers to the questions in spec.py.
 """
-from extraction.common.evidence import norm
+from extraction.disp.code.spec import CATEGORY
 
-RISKS = {   # code: (id, name, kind)
-    'R01': ('DISP-R01', 'عدم تحديد جهة ملزمة للفصل في النزاع بعد تعذر التسوية الودية', 'تنبيه'),
-    'R02': ('DISP-R02', 'طرح التحكيم مسارًا للفصل دون تحديد مؤسسة التحكيم أو آلية تشكيل هيئة التحكيم', 'تنبيه'),
-    'R03': ('DISP-R03', 'ترك الاختيار بين القضاء والتحكيم بدائل غير محسومة في النص النهائي', 'تنبيه'),
+RISKS = {   # internal code: (risk ID, name, level)
+    'R01': (f'{CATEGORY}-R01', 'عدم تحديد جهة ملزمة للفصل في النزاع بعد تعذر التسوية الودية', 'تنبيه'),
+    'R02': (f'{CATEGORY}-R02', 'طرح التحكيم مسارًا للفصل دون تحديد مؤسسة التحكيم أو آلية تشكيل هيئة التحكيم', 'تنبيه'),
+    'R03': (f'{CATEGORY}-R03', 'ترك الاختيار بين القضاء والتحكيم بدائل غير محسومة في النص النهائي', 'تنبيه'),
 }
-NOT_STATED = norm('غير مذكور')
-
-
-def _v(d, k):
-    return norm(d.get(k) or 'غير مذكور')
 
 
 def evaluate(d):
-    forum, selection, institution = _v(d, 'dispute_forum'), _v(d, 'forum_selection'), _v(d, 'arbitration_institution')
+    """{internal code: fired} from the answer values."""
+    forum = d.get('dispute_forum') or 'غير مذكور'
+    unresolved = d.get('forum_selection') == 'بدائل غير محسومة'
     return {
-        'R01': forum == NOT_STATED,
-        'R02': norm('التحكيم') in forum and institution == NOT_STATED and selection == norm('بدائل غير محسومة'),
-        'R03': selection == norm('بدائل غير محسومة'),
+        # R01: no forum stated for disputes that amicable settlement does not resolve
+        'R01': forum == 'غير مذكور',
+        # R02: arbitration is one of the open options, and no institution or way to form the tribunal is given
+        'R02': 'التحكيم' in forum and d.get('arbitration_institution') != 'محددة' and unresolved,
+        # R03: the choice between courts and arbitration is left open
+        'R03': unresolved,
     }
 
 
-RISK_EVIDENCE = {   # the field whose quote supports the risk, or None for an absence risk
+RISK_EVIDENCE = {   # the question whose quote supports each risk, or None for an absence risk
     'R01': None,
     'R02': 'dispute_forum',
     'R03': 'forum_selection',
 }
-assert set(RISKS) == set(RISK_EVIDENCE)
+
+
+assert set(RISKS) == set(RISK_EVIDENCE), 'every risk needs an entry in RISK_EVIDENCE'

@@ -1,8 +1,8 @@
-"""الاتصال بالنموذج التوليدي — مشترك لكل الفئات.
+"""Generative AI client shared by every category.
 
-- المفتاح يُقرأ من متغير البيئة OPENAI_API_KEY فقط. لا تكتبي أي مفتاح في الكود أو في ملف يُرفع.
-- الجواب دائمًا JSON صارم حسب schema الفئة (structured outputs).
-- إعادة المحاولة 3 مرات، ودرجة الحرارة 0 إذا النموذج يقبلها.
+- The key is read only from the OPENAI_API_KEY environment variable; no key is ever written in code or data.
+- The answer is strict JSON: the category's schema (structured outputs), or a JSON object when there is none.
+- Each request is tried up to three times, with temperature 0 when the model accepts it.
 """
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ _NO_TEMPERATURE: set[str] = set()
 
 
 def get_client(timeout: float = 240):
-    """ينشئ عميل OpenAI من متغير البيئة. يرفع خطأ واضح إذا المفتاح غير موجود.
-    إذا مكتبة openai غير مثبتة (مثلاً ما تنثبت على الجهاز) يستخدم اتصال REST مباشر بنفس الشكل."""
+    """An OpenAI client from the environment; a clear error when the key is missing.
+    Without the openai package, a minimal REST client with the same call is used."""
     key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key:
         raise RuntimeError(
@@ -32,7 +32,7 @@ def get_client(timeout: float = 240):
 
 
 class _RestClient:
-    """بديل بسيط لمكتبة openai: نفس الاستدعاء client.chat.completions.create(**kw) عبر REST."""
+    """Minimal replacement for the openai package: client.chat.completions.create(**kw) over REST."""
 
     def __init__(self, key: str, timeout: float):
         self.key, self.timeout = key, timeout
@@ -45,7 +45,7 @@ class _RestClient:
         from types import SimpleNamespace
         r = requests.post(f"{self.base_url}/chat/completions", json=kw, timeout=self.timeout,
                           headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"})
-        if r.status_code >= 400:                       # نص الخطأ يوصل لـ call_json (مثل رفض temperature)
+        if r.status_code >= 400:                       # the message reaches call_json (e.g. temperature refused)
             raise RuntimeError(f"OpenAI API {r.status_code}: {r.text[:500]}")
         content = r.json()["choices"][0]["message"]["content"]
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
@@ -60,8 +60,8 @@ def call_json(
     client: Any = None,
     retries: int = 3,
 ) -> dict | None:
-    """يرسل طلبًا واحدًا ويرجع الجواب كقاموس، أو None إذا فشلت كل المحاولات.
-    schema=None: كائن JSON بدون schema صارم (مثل دفاتر الفئات اللي كتبت كذا، DISP)."""
+    """Sends one request and returns the answer as a dict, or None when every attempt failed.
+    schema=None asks for a JSON object without a strict schema (as in the DISP, COPY and LIAB requests)."""
     client = client or get_client()
     fmt = ({"type": "json_object"} if schema is None else
            {"type": "json_schema", "json_schema": {"name": schema_name, "strict": True, "schema": schema}})
@@ -77,13 +77,13 @@ def call_json(
             else:
                 try:
                     r = client.chat.completions.create(temperature=0, **kw)
-                except Exception as e:  # بعض النماذج ما تقبل temperature
+                except Exception as e:  # some models do not accept temperature
                     if "temperature" not in str(e):
                         raise
                     _NO_TEMPERATURE.add(model)
                     r = client.chat.completions.create(**kw)
             return json.loads(r.choices[0].message.content)
-        except Exception as e:  # noqa: BLE001
-            print(f"  ⚠ خطأ (محاولة {attempt + 1} من {retries}): {type(e).__name__} — {str(e)[:200]}")
+        except Exception as e:  # any failure of one attempt is retried
+            print(f"  request failed (attempt {attempt + 1} of {retries}): {type(e).__name__}: {str(e)[:200]}")
             time.sleep(3 * (attempt + 1))
     return None

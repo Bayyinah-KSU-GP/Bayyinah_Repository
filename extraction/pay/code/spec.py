@@ -1,7 +1,12 @@
-"""مواصفات استخراج الدفع (PAY) — الإصدار v2.2: منقولة من تجربة الاستخراج v2 (57 من 58)، مع ثلاث ملاحظات جديدة في v2.1 (قرار 24): extra_services_price و inst.days و expenses، وملاحظتان في v2.2: account_mentioned (مكان الرقم الفاضي = لا) و withhold_right (تحديد المستحقات عند الإنهاء ليس خصمًا).
+"""PAY — Payment: questions, options and notes (prompt version in schema.py).
 
-لا تعدّلي الخيارات أو الملاحظات بدون تحديث الإجابات المرجعية وتشغيل الاختبارات.
-كل عنصر: (المفتاح، السؤال، النوع، الخيارات)
+Taken from the v2 extraction experiment (57 of 58 correct), with later notes:
+    v2.1  extra_services_price, inst.days and expenses (decision 24)
+    v2.2  account_mentioned (an empty number placeholder counts as «لا») and withhold_right (fixing what is due at
+          termination is not a deduction)
+    v2.3  currency, inst.triggers (periodic installments) and approval_response / approval_days
+Each question is (key, question, type, options). Changing an option or a note requires updating the reference
+answers, running the evaluation again and raising PROMPT_VERSION.
 """
 
 SPEC = [('total_status', 'وش حالة المبلغ الإجمالي أو الأجر الأساسي؟', 'اختيار', ['واضح (رقم أو معدل)', 'فاضي أو أصفار', 'يتحدد لاحقًا أو بتقدير طرف واحد', 'محال لملحق أو مستند غير موجود في النص', 'غير مذكور']),
@@ -67,8 +72,8 @@ NOTES = {'currency': '«ريال» دون وصف تعني ريال سعودي إ
 RULES_TXT = 'أنت تستخرج معلومات الدفع من «بنود الدفع» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].\nالقواعد العامة:\n1. أجب من النص المرسل فقط. لا تفترض شيئًا من معرفتك ولا مما قد يكون في بنود غير مرسلة.\n2. «مقدم الخدمة» هو الطرف الذي ينفذ العمل ويستلم المال (قد يُسمى الطرف الأول أو الثاني أو باسم مهنته). «العميل» هو الطرف الذي يدفع.\n3. لكل معلومة: انسخ في evidence العبارة التي بنيت عليها جوابك من النص حرفيًا كما هي بدون أي تعديل، واكتب في clause رقم البند الذي جاءت منه. إذا كانت المعلومة غير موجودة اترك evidence و clause فارغين.\n4. إذا لم يذكر النص المعلومة اختر «غير مذكور/غير مذكورة» أو «لا» أو «لا ينطبق» أو «ما يذكر» حسب خيارات السؤال، أو اترك الرقم null.\n5. لا تكتب رقم أي حساب بنكي أو آيبان في أي خانة أبدًا.\n6. الدفعات: أدرج كل دفعة يذكرها النص كعنصر في installments. إذا لم يقل النص متى يُدفع أي جزء من المبلغ، اترك installments فارغة. الدفعات الدورية (كل شهر مثلًا) تُكتب كدفعة واحدة.\n7. «شروط ثانية» (other_terms): أي شرط يخص الدفع ولم يدخل في الأسئلة، كل شرط مع رقم بنده.\n'
 
 
-# ---- العرض في الواجهة (extraction/common/display.py) ----
-# الأسماء القصيرة للحقول اللي تظهر في الواجهة، بالترتيب. الحقل اللي مو هنا ما يظهر.
+# ---- interface display (extraction/common/display.py) ----
+# Short labels of the fields shown, in display order; a field not listed is not shown.
 LABELS = {
     'total_status': 'حالة المبلغ الإجمالي',
     'total_amount': 'المبلغ الإجمالي',
@@ -93,7 +98,7 @@ LABELS = {
     'withhold_notice': 'إشعار قبل الخصم',
 }
 
-# القيم اللي تظهر بلون التنبيه
+# Values highlighted as a warning
 WARN = {
     'total_status': ['فاضي أو أصفار', 'يتحدد لاحقًا أو بتقدير طرف واحد', 'محال لملحق أو مستند غير موجود في النص', 'غير مذكور'],
     'vat': ['مذكورة بدون توضيح الشمول', 'غير مذكورة'],
@@ -102,10 +107,10 @@ WARN = {
     'approval_response': ['لا شي'],
 }
 
-# القوائم: (المفتاح في الجواب، اسم العمود). المفتاح ممكن يكون أكثر من واحد ويظهر أول واحد مو فاضي.
+# Lists shown as tables: (answer key, column title); a tuple of keys shows the first one that is not empty.
 LISTS = [
     {'key': 'installments', 'title': 'الدفعات',
-     'columns': [('clause', 'البند'), ('amount', 'المبلغ'), ('percent', 'النسبة %'),
+     'columns': [('clause', 'البند'), (('amount', 'amount_from_percent'), 'المبلغ'), ('percent', 'النسبة %'),
                  (('trigger_text', 'triggers'), 'متى تستحق'), ('days', 'المهلة بالأيام')]},
     {'key': 'other_terms', 'title': 'شروط دفع أخرى',
      'columns': [('clause', 'البند'), ('text', 'النص')]},

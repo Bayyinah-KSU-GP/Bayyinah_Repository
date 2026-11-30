@@ -1,35 +1,38 @@
-"""SCOPE questions — converted from scope_experiment.ipynb without changes to the questions, notes, rules text
-or the schema and system prompt the notebook builds (only print lines removed).
-tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the notebook's.
+"""SCOPE questions — converted from scope_experiment_v1.ipynb: the questions, notes, rules text and the schema and
+system prompt the notebook builds (only print lines removed).
+
+Change after conversion: the note on «quality» was revised after reviewing the outputs on three contracts (see the
+NOTES entry). tests/test_categories.py checks that SCHEMA is identical to the notebook's and that SYSTEM differs
+only in that revised note (PROMPT_REVISIONS).
 """
 CATEGORY = 'SCOPE'
-VERSION = 'v3'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+VERSION = 'v3.1'   # v3 notebook prompt with the revised note on quality
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
-# v3: الأسئلة والقواعد مربوطة بتاكسونومي حورية (SCOPE-F01..F03، SCOPE-R01..R03) + مقترحات جديدة.
-# الأسئلة تغطي تعريف الفئة: المهام، المخرجات، معايير القبول، ما هو خارج النطاق.
-# اللي مو هنا: المدد ومواعيد التسليم ← TIME، جولات التعديل وطلب خدمات إضافية ← CHG، مهلة مراجعة العميل ← client.
+# v3: questions and rules linked to the risk taxonomy (SCOPE-F01..F03, SCOPE-R01..R03) and questions added in the experiment.
+# Covered here: tasks, outputs, acceptance criteria and exclusions. Elsewhere: periods and delivery dates (TIME),
+# revision rounds and extra work (CHG), the client's review period (CLIENT).
 SPEC = [
-    # SCOPE-F01 محل الالتزام
+    # SCOPE-F01 subject of the obligation
     ('named_items', 'كم مهمة أو مخرج مسمى بعينه تذكر البنود؟', 'اختيار',
         ['لا شيء', 'واحد', 'اثنان', 'ثلاثة أو أكثر']),
     ('has_count', 'هل البنود تذكر عددًا أو كمية أو قياسًا للعمل أو المخرجات؟', 'اختيار',
         ['نعم', 'لا']),
-    # SCOPE-F02 ما لا يشمله النطاق
+    # SCOPE-F02 what the scope excludes
     ('exclusions', 'هل البنود تذكر صراحة أعمالًا خارج النطاق؟', 'اختيار',
         ['نعم', 'لا']),
-    # SCOPE-F03 مكان تنفيذ الخدمة
+    # SCOPE-F03 place of performance
     ('location', 'هل البنود تحدد مكان تنفيذ الخدمة؟', 'اختيار',
         ['مكان محدد', 'عن بُعد', 'حسب طلب العميل أو موافقته', 'غير مذكور']),
-    # SCOPE-R02 القبول
+    # SCOPE-R02 acceptance
     ('acceptance', 'كيف يتحدد قبول العمل أو اعتباره مكتملًا؟', 'اختيار',
         ['معايير محددة', 'آلية فحص أو اعتماد بمدة محددة', 'بعبارة عامة', 'حسب رضا العميل أو تقديره', 'غير مذكور']),
-    # مقترحات جديدة (مو في التاكسونومي بعد)
+    # questions added in the experiment
     ('annex_ref', 'هل تفاصيل النطاق محالة إلى ملحق أو وثيقة أو عرض سعر خارج البنود؟', 'اختيار',
         ['نعم', 'لا']),
     ('open_ended', 'هل فيه عبارة مفتوحة تخلّي النطاق قابل للتوسع بدون حد؟', 'اختيار',
         ['نعم', 'لا']),
-    # معلومة للملخص
+    # for the summary
     ('quality', 'هل البنود تحدد مستوى جودة أو معيارًا مهنيًا للتنفيذ؟', 'اختيار',
         ['معيار محدد', 'بعبارة عامة', 'غير مذكور']),
     ('scope_summary', 'وصف الخدمة كما ورد', 'نص', None),
@@ -37,7 +40,7 @@ SPEC = [
     ('item.kind', 'نوعه', 'اختيار', ['مخرج', 'مهمة']),
 ]
 
-# ملاحظات تنضاف جنب السؤال في التعليمات — الأمثلة مكتوبة من عندنا، مو من التست
+# Notes added next to each question in the request; the examples are written by the team, not taken from contracts.
 NOTES = {
     'location': '«مكان محدد» = البنود تسمّي مكانًا فعليًا ينفذ فيه مقدم الخدمة العمل (مقر، مدينة، ميناء، موقع مسمى). «عن بُعد» = التنفيذ عن بُعد صراحة. «حسب طلب العميل أو موافقته» = المكان يحدده العميل لاحقًا أو بموافقته. مكان موضوع الدراسة أو المنصة الرقمية (مثل إنستغرام) ليس مكان تنفيذ. «في موقع العمل» بدون تسمية الموقع = «غير مذكور».',
     'named_items': 'عُدّ المهام والمخرجات المختلفة المسماة صراحة في البنود (مثل: دراسة جدوى لمصنع، خطة تسويق، تقرير ختامي، تصميم شعار، ترجمة فورية). لا تعدّ الأفعال التي تصف نفس العمل كمهام مستقلة (تصميم وبرمجة وتسليم تطبيق = واحد). المهمة ومخرجها لنفس الشيء = واحد. كلمات عامة مثل «العمل» أو «الخدمات المتفق عليها» أو فراغ = «لا شيء». الإحالة لملحق لا تُعدّ. الالتزامات العامة (السلامة، الإفصاح، الرد على الطلبات، الأمانة المهنية) لا تُعدّ.',
@@ -51,7 +54,7 @@ NOTES = {
     'name': 'كل مخرج أو مهمة مسماة في البنود عنصر مستقل. القائمة فاضية إذا ما فيه شي مسمى.',
 }
 
-ITEMS_NAME = 'outputs'   # قائمة المخرجات والمهام المسماة
+ITEMS_NAME = 'outputs'   # the named outputs and tasks
 
 RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEGORY}» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].
 القواعد العامة:
@@ -62,7 +65,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):

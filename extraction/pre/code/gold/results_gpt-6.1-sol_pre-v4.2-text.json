@@ -1,0 +1,1276 @@
+{
+ "D01": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "اتفاقية تقديم خدمات",
+    "status": "found",
+    "evidence": "اتفاقية تقديم خدمات",
+    "evidence_raw": "اتفاقية تقديم خدمات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "12/09/2024م",
+    "status": "found",
+    "evidence": "تم إبرام هذا العقد في يوم الخميس الموافق 12/09/2024م",
+    "evidence_raw": "تم إبرام هذا العقد في يوم الخميس الموافق 12/09/2024م",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "شركة ريحانة للتجارة",
+    "status": "found",
+    "evidence": "أولا | شركة ريحانة للتجارة",
+    "evidence_raw": "أولا | شركة ريحانة للتجارة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "عميل متلقي الخدمات",
+    "status": "found",
+    "evidence": "تمهيد رغبة للطرف الأول للاستفادة من الطرف الثاني في تصميم الهوية البصرية وإدارة الحسابات ، فقد تلاقت إرادة الأطراف على الاتفاق بعد أن أقر كل منهما بأهليته اللازمة لذلك بما سيلي، علما بأن التمهيد وملاحق العقد هي جزء لا يتجزأ منه، وذلك وفقا للبنود التالية:",
+    "evidence_raw": "تمهيد رغبة للطرف الأول للاستفادة من الطرف الثاني في تصميم الهوية البصرية وإدارة الحسابات ، فقد تلاقت إرادة الأطراف على الاتفاق بعد أن أقر كل منهما بأهليته اللازمة لذلك بما سيلي، علما بأن التمهيد وملاحق العقد هي جزء لا يتجزأ منه، وذلك وفقا للبنود التالية:",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "سارة عبدالله القحطاني",
+    "status": "found",
+    "evidence": "ثانيا | الأستاذة: سارة عبدالله القحطاني",
+    "evidence_raw": "ثانيا | الأستاذة: سارة عبدالله القحطاني",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "مقدمة خدمات التصميم وإدارة الحسابات",
+    "status": "found",
+    "evidence": "يقر الطرف الثاني بأنه يتقاضى مبلغ وقدره 8,000 ريال عن كل الخدمات التالية: تصميم الهوية البصرية وإدارة الحسابات، والتي سيتم تقديمها للطرف الأول وعليه لا يتحمل الطرف الأول اي التزامات مالية في حال عدم مقدرة الطرف الثاني على التزامه بتنفيذ العمل، وبكل الأحوال لا يعتبر هذا العقد عقد توظيف ولا يندرج تحت أنظمة وزارة الموارد البشرية ولا يتحمل الطرف الاول اي التزامات نهاية عقد أو تأمين أو أي التزامات أخرى متعلقة في عمل الطرف الثاني لديه مالم تذكر في هذا العقد صراحة .",
+    "evidence_raw": "يقر الطرف الثاني بأنه يتقاضى مبلغ وقدره 8,000 ريال عن كل الخدمات التالية: تصميم الهوية البصرية وإدارة الحسابات، والتي سيتم تقديمها للطرف الأول وعليه لا يتحمل الطرف الأول اي التزامات مالية في حال عدم مقدرة الطرف الثاني على التزامه بتنفيذ العمل، وبكل الأحوال لا يعتبر هذا العقد عقد توظيف ولا يندرج تحت أنظمة وزارة الموارد البشرية ولا يتحمل الطرف الاول اي التزامات نهاية عقد أو تأمين أو أي التزامات أخرى متعلقة في عمل الطرف الثاني لديه مالم تذكر في هذا العقد صراحة .",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يقر الطرف الثاني بأنه يتقاضى مبلغ وقدره 8,000 ريال عن كل الخدمات التالية: تصميم الهوية البصرية وإدارة الحسابات، والتي سيتم تقديمها للطرف الأول",
+   "evidence_raw": "يقر الطرف الثاني بأنه يتقاضى مبلغ وقدره 8,000 ريال عن كل الخدمات التالية: تصميم الهوية البصرية وإدارة الحسابات، والتي سيتم تقديمها للطرف الأول",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "تصميم الهوية البصرية وإدارة الحسابات",
+   "evidence_raw": "تصميم الهوية البصرية وإدارة الحسابات",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تصميم الهوية البصرية وإدارة الحسابات"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 31.7
+ },
+ "D02": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد إعداد دراسات جدوى",
+    "status": "found",
+    "evidence": "عقد إعداد دراسات جدوى",
+    "evidence_raw": "عقد إعداد دراسات جدوى",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "21 / 08 /1442ه. الموافق 04 / 04 /2021م",
+    "status": "found",
+    "evidence": "تم بعون الله تعالى في يوم الأحد بتاريخ 21 / 08 /1442ه. الموافق 04 / 04 /2021م .الاتفاق بين كل",
+    "evidence_raw": "تم بعون الله تعالى في يوم الأحد بتاريخ 21 / 08 /1442ه. الموافق 04 / 04 /2021م .الاتفاق بين كل",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة غرس الخير التجارية",
+    "status": "found",
+    "evidence": "مؤسسة غرس الخير التجارية",
+    "evidence_raw": "مؤسسة غرس الخير التجارية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "عميل دراسات الجدوى",
+    "status": "found",
+    "evidence": "وقد أبدى الطرف الأول رغبته في التعاقد مع الطرف الثاني لعمل دراسات جدوى اقتصادية للمشروع المدون في صدر هذا التمهيد",
+    "evidence_raw": "وقد أبدى الطرف الأول رغبته في التعاقد مع الطرف الثاني لعمل دراسات جدوى اقتصادية للمشروع\nالمدون في صدر هذا التمهيد",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "مكتب رؤية المستقبل للاستشارات",
+    "status": "found",
+    "evidence": "مكتب رؤية المستقبل للاستشارات",
+    "evidence_raw": "مكتب رؤية المستقبل للاستشارات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "مقدم دراسات الجدوى",
+    "status": "found",
+    "evidence": "اتفق الطرفان على أن ينفذ الطرف الثاني الدراسات المتفق عليها بموجب هذا العقد وأن يبذل فيها العناية اللازمة لظهورها بالشكل العلمي المطلوب .",
+    "evidence_raw": "اتفق الطرفان على أن ينفذ الطرف الثاني الدراسات المتفق عليها بموجب هذا العقد وأن يبذل فيها العناية\nاللازمة لظهورها بالشكل العلمي المطلوب .",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "اتفق الطرفان على أن ينفذ الطرف الثاني الدراسات المتفق عليها بموجب هذا العقد",
+   "evidence_raw": "اتفق الطرفان على أن ينفذ الطرف الثاني الدراسات المتفق عليها بموجب هذا العقد",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "لعمل دراسات جدوى اقتصادية للمشروع",
+   "evidence_raw": "لعمل دراسات جدوى اقتصادية للمشروع",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "إعداد دراسات جدوى اقتصادية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.8
+ },
+ "D03": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد المؤثرين وصناع المحتوى",
+    "status": "found",
+    "evidence": "عقد المؤثرين وصناع المحتوى",
+    "evidence_raw": "عقد المؤثرين وصنّاع المحتوى",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "شركة لمسة الورد للتجميل",
+    "status": "found",
+    "evidence": "الطرف الأول (المعلن/العلامة): شركة لمسة الورد للتجميل",
+    "evidence_raw": "الطرف الأول (المعلِن/العلامة): شركة لمسة الورد للتجميل",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "المعلن/العلامة",
+    "status": "found",
+    "evidence": "الطرف الأول (المعلن/العلامة): شركة لمسة الورد للتجميل",
+    "evidence_raw": "الطرف الأول (المعلِن/العلامة): شركة لمسة الورد للتجميل",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "ريم سعود الدوسري",
+    "status": "found",
+    "evidence": "الطرف الثاني (المؤثر/صانع المحتوى): ريم سعود الدوسري",
+    "evidence_raw": "الطرف الثاني (المؤثّر/صانع المحتوى): ريم سعود الدوسري",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المؤثر/صانع المحتوى",
+    "status": "found",
+    "evidence": "الطرف الثاني (المؤثر/صانع المحتوى): ريم سعود الدوسري",
+    "evidence_raw": "الطرف الثاني (المؤثّر/صانع المحتوى): ريم سعود الدوسري",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بإنتاج ونشر المحتوى التالي: عدد 4 منشور/فيديو على منصة إنستغرام",
+   "evidence_raw": "يلتزم الطرف الثاني بإنتاج ونشر المحتوى التالي: عدد 4 منشور/فيديو على منصة إنستغرام",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بالإفصاح الواضح عن الطبيعة الإعلانية للمحتوى",
+   "evidence_raw": "يلتزم الطرف الثاني بالإفصاح الواضح عن الطبيعة الإعلانية للمحتوى",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "إنتاج ونشر محتوى إعلاني"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.5
+ },
+ "D04": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تقديم خدمات ترجمة",
+    "status": "found",
+    "evidence": "عقد تقديم خدمات ترجمة",
+    "evidence_raw": "عقد تقديم خدمات ترجمة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "08 / 06 / 1444 ه الموافق 01 / 01 /2023م",
+    "status": "found",
+    "evidence": "تم بعون الله تعالى في يوم الأحد بتاريخ 08 / 06 / 1444 ه الموافق 01 / 01 /2023م الاتفاق بين كل من:",
+    "evidence_raw": "تم بعون الله تعالى في يوم الأحد بتاريخ 08 / 06 / 1444 ه الموافق 01 / 01 /2023م الاتفاق بين كل من:",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة الأفق للفعاليات",
+    "status": "found",
+    "evidence": "مؤسسة الأفق للفعاليات",
+    "evidence_raw": "مؤسسة الأفق للفعاليات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "عميل خدمات الترجمة",
+    "status": "found",
+    "evidence": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+    "evidence_raw": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "هند المطيري",
+    "status": "found",
+    "evidence": "هند المطيري – هوية وطنية رقم",
+    "evidence_raw": "هند المطيري – هوية وطنية رقم",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "مقدم خدمات الترجمة الفورية",
+    "status": "found",
+    "evidence": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+    "evidence_raw": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+   "evidence_raw": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+   "evidence_raw": "يلتزم الطرف الثاني بالترجمة الفورية للطرف الأول أثناء استقبال الوفود من قبل الطرف الأول .",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "خدمات الترجمة الفورية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.4
+ },
+ "D05": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تطوير برمجيات",
+    "status": "found",
+    "evidence": "عقد تطوير برمجيات",
+    "evidence_raw": "عقد تطوير برمجيات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة دار السلام للتجارة",
+    "status": "found",
+    "evidence": "العميل (طالب التطوير): مؤسسة دار السلام للتجارة",
+    "evidence_raw": "العميل (طالب التطوير): مؤسسة دار السلام للتجارة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "العميل (طالب التطوير)",
+    "status": "found",
+    "evidence": "العميل (طالب التطوير): مؤسسة دار السلام للتجارة",
+    "evidence_raw": "العميل (طالب التطوير): مؤسسة دار السلام للتجارة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "شركة سطر الكود للتقنية",
+    "status": "found",
+    "evidence": "المطور (مزود الخدمة): شركة سطر الكود للتقنية",
+    "evidence_raw": "المطوّر (مزوّد الخدمة): شركة سطر الكود للتقنية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المطور (مزود الخدمة)",
+    "status": "found",
+    "evidence": "المطور (مزود الخدمة): شركة سطر الكود للتقنية",
+    "evidence_raw": "المطوّر (مزوّد الخدمة): شركة سطر الكود للتقنية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم المطور بتصميم وبرمجة وتسليم التطبيق التالي: تطبيق لإدارة طلبات التوصيل وفق وثيقة المتطلبات والمواصفات الفنية المرفقة",
+   "evidence_raw": "يلتزم المطوّر بتصميم وبرمجة وتسليم التطبيق التالي: تطبيق لإدارة طلبات التوصيل وفق وثيقة المتطلبات والمواصفات الفنية المرفقة",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "يلتزم المطور بتصميم وبرمجة وتسليم التطبيق التالي: تطبيق لإدارة طلبات التوصيل",
+   "evidence_raw": "يلتزم المطوّر بتصميم وبرمجة وتسليم التطبيق التالي: تطبيق لإدارة طلبات التوصيل",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تطوير تطبيق لإدارة طلبات التوصيل"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.1
+ },
+ "D06": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تقديم خدمات",
+    "status": "found",
+    "evidence": "عقد تقديم خدمات",
+    "evidence_raw": "عقد تقديم خدمات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "07 / 04 /1442ه، الموافق 23 / 11 /2020",
+    "status": "found",
+    "evidence": "تم إبرام هذا العقد في مدينة بريدة يوم الإثنين بتاريخ 07 / 04 /1442ه، الموافق 23 / 11 /2020",
+    "evidence_raw": "تم إبرام هذا العقد في مدينة بريدة يوم الإثنين بتاريخ 07 / 04 /1442ه، الموافق 23 / 11 /2020",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "بريدة",
+    "status": "found",
+    "evidence": "تم إبرام هذا العقد في مدينة بريدة",
+    "evidence_raw": "تم إبرام هذا العقد في مدينة بريدة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "لمى خالد الحربي",
+    "status": "found",
+    "evidence": "السيدة لمى خالد الحربي هوية رقم",
+    "evidence_raw": "السيدة لمى خالد الحربي هوية رقم",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "مقدم الخدمة",
+    "status": "found",
+    "evidence": "ويشار إليها في هذا العقد ب “مقدم الخدمة\" أو \"الطرف الأول\"",
+    "evidence_raw": "ويشار إليها في هذا العقد ب “مقدم الخدمة\" أو \"الطرف الأول\"",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "شركة مسار الريادة للتجارة",
+    "status": "found",
+    "evidence": "ثانيا: شركة مسار الريادة للتجارة ، وهي ذات مسؤولية محدودة",
+    "evidence_raw": "ثانيًا: شركة مسار الريادة للتجارة ، وهي ذات مسؤولية محدودة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "العميل",
+    "status": "found",
+    "evidence": "ويشار إليه فيما بعد ب “الطرف الثاني\" أو “العميل\"",
+    "evidence_raw": "ويشار إليه فيما بعد ب “الطرف الثاني\" أو “العميل\"",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الأول",
+   "status": "found",
+   "evidence": "يلتزم الطرف الأول بتقديم الخدمات المتفق عليها حسب هذا العقد، وهي: تصميم الهوية البصرية.",
+   "evidence_raw": "يلتزم الطرف الأول بتقديم الخدمات المتفق عليها حسب هذا العقد، وهي:\nتصميم الهوية البصرية.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "يلتزم الطرف الأول بتقديم الخدمات المتفق عليها حسب هذا العقد، وهي: تصميم الهوية البصرية.",
+   "evidence_raw": "يلتزم الطرف الأول بتقديم الخدمات المتفق عليها حسب هذا العقد، وهي:\nتصميم الهوية البصرية.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تصميم الهوية البصرية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 4.9
+ },
+ "D07": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تنفيذ دورة تدريبية",
+    "status": "found",
+    "evidence": "عقد تنفيذ دورة تدريبية",
+    "evidence_raw": "عقد تنفيذ دورة تدريبية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "10/06/1442ه، الموافق 24/01/2021م",
+    "status": "found",
+    "evidence": "إنه في يوم الاحد بتاريخ 10/06/1442ه، الموافق 24/01/2021م.",
+    "evidence_raw": "إنه في يوم الاحد بتاريخ 10/06/1442هـ، الموافق 24/01/2021م.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مركز آفاق المعرفة للتدريب",
+    "status": "found",
+    "evidence": "1. مركز آفاق المعرفة للتدريب",
+    "evidence_raw": "1. مركز آفاق المعرفة للتدريب",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "الجهة المتعاقدة لتلقي التدريب",
+    "status": "found",
+    "evidence": "تم الاتفاق بين الطرفين على التزام الطرف الثاني على تنفيذ برنامج تدريبي بعنوان: ( مهارات التسويق الرقمي للمشاريع الصغيرة ) ولمدة يوم ( واحد ).",
+    "evidence_raw": "تم الاتفاق بين الطرفين على التزام الطرف الثاني على تنفيذ برنامج تدريبي بعنوان:\n( مهارات التسويق الرقمي للمشاريع الصغيرة ) ولمدة يوم ( واحد ).",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "تركي فهد العنزي",
+    "status": "found",
+    "evidence": "تركي فهد العنزي (سعودي الجنسية)",
+    "evidence_raw": "تركي فهد العنزي (سعودي الجنسية)",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المدرب",
+    "status": "found",
+    "evidence": "تحويل مستحقات الطرف الثاني (المدرب) إلى مصرف ( الراجحي )",
+    "evidence_raw": "تحويل مستحقات الطرف الثاني (المدرب) إلى مصرف ( الراجحي )",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "تم الاتفاق بين الطرفين على التزام الطرف الثاني على تنفيذ برنامج تدريبي بعنوان:",
+   "evidence_raw": "تم الاتفاق بين الطرفين على التزام الطرف الثاني على تنفيذ برنامج تدريبي بعنوان:",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "عقد تنفيذ دورة تدريبية",
+   "evidence_raw": "عقد تنفيذ دورة تدريبية",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تنفيذ دورة تدريبية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.0
+ },
+ "D08": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد خدمات التخليص والشحن",
+    "status": "found",
+    "evidence": "عقد خدمات التخليص والشحن",
+    "evidence_raw": "عقد خدمات التخليص والشحن",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "12/02/2025 م",
+    "status": "found",
+    "evidence": "حرر هذا العقد في يوم 12/02/2025 م بمدينة الدمام",
+    "evidence_raw": "حُرِّر هذا العقد في يوم 12/02/2025 م بمدينة الدمام",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "الدمام",
+    "status": "found",
+    "evidence": "حرر هذا العقد في يوم 12/02/2025 م بمدينة الدمام",
+    "evidence_raw": "حُرِّر هذا العقد في يوم 12/02/2025 م بمدينة الدمام",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة نجمة الخليج للاستيراد",
+    "status": "found",
+    "evidence": "بين: مؤسسة نجمة الخليج للاستيراد ، سجل تجاري رقم 2050134789",
+    "evidence_raw": "بين: مؤسسة نجمة الخليج للاستيراد ، سجل تجاري رقم 2050134789",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "العميل (المستورد)",
+    "status": "found",
+    "evidence": "ويشار إليه ب«العميل (المستورد)»",
+    "evidence_raw": "ويُشار إليه ب«العميل (المستورد)»",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "مكتب الوسيط للتخليص الجمركي",
+    "status": "found",
+    "evidence": "و مكتب الوسيط للتخليص الجمركي ، سجل تجاري رقم 2050176543",
+    "evidence_raw": "و مكتب الوسيط للتخليص الجمركي ، سجل تجاري رقم 2050176543",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المخلص الجمركي",
+    "status": "found",
+    "evidence": "ويشار إليه ب«المخلص الجمركي»",
+    "evidence_raw": "ويُشار إليه ب«المخلّص الجمركي»",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يكلف «العميل» «المخلص الجمركي» — المرخص برقم 4721 — بإنهاء إجراءات الفسح والتخليص الجمركي لشحناته",
+   "evidence_raw": "يكلّف «العميل» «المخلّص الجمركي» — المرخّص برقم 4721 — بإنهاء إجراءات الفسح والتخليص الجمركي لشحناته",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "بإنهاء إجراءات الفسح والتخليص الجمركي لشحناته",
+   "evidence_raw": "بإنهاء إجراءات الفسح والتخليص الجمركي لشحناته",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "خدمات التخليص الجمركي"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.9
+ },
+ "D09": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد عمل حر (مستقل)",
+    "status": "found",
+    "evidence": "عقد عمل حر (مستقل)",
+    "evidence_raw": "عقد عمل حر (مستقل)",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "٢٠٢٦/٩/٢",
+    "status": "found",
+    "evidence": "إنه في يوم ٢٠٢٦/٩/٢ تم الاتفاق بين كل من:",
+    "evidence_raw": "إنه في يوم ٢٠٢٦/٩/٢ تم الاتفاق بين كل من:",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة بصمة الإبداع للتسويق",
+    "status": "found",
+    "evidence": "الطرف الأول (العميل): مؤسسة بصمة الإبداع للتسويق",
+    "evidence_raw": "الطرف الأول (العميل):\nمؤسسة بصمة الإبداع للتسويق",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "العميل",
+    "status": "found",
+    "evidence": "الطرف الأول (العميل):",
+    "evidence_raw": "الطرف الأول (العميل):",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "عبدالله سامي الفيفي",
+    "status": "found",
+    "evidence": "الطرف الثاني (المستقل) : عبدالله سامي الفيفي",
+    "evidence_raw": "الطرف الثاني (المستقل) : عبدالله سامي الفيفي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المستقل",
+    "status": "found",
+    "evidence": "الطرف الثاني (المستقل) : عبدالله سامي الفيفي",
+    "evidence_raw": "الطرف الثاني (المستقل) : عبدالله سامي الفيفي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بتنفيذ الخدمة التالية : إعداد خطة تسويق رقمية وإدارة حملة إعلانية لمدة شهر",
+   "evidence_raw": "يلتزم الطرف الثاني بتنفيذ الخدمة التالية : إعداد خطة تسويق رقمية وإدارة حملة إعلانية لمدة شهر",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "إعداد خطة تسويق رقمية وإدارة حملة إعلانية لمدة شهر",
+   "evidence_raw": "إعداد خطة تسويق رقمية وإدارة حملة إعلانية لمدة شهر",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "التسويق الرقمي وإدارة الحملات الإعلانية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 4.9
+ },
+ "D10": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تقديم خدمات مقاولة الحدائق والتشجير",
+    "status": "found",
+    "evidence": "عقد تقديم خدمات مقاولة الحدائق والتشجير",
+    "evidence_raw": "عقد تقديم خدمات مقاولة الحدائق والتشجير",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "05/04/1448ه الموافق 15/10/2026م",
+    "status": "found",
+    "evidence": "بتاريخ 05/04/1448ه الموافق 15/10/2026م",
+    "evidence_raw": "بتاريخ 05/04/1448هـ الموافق 15/10/2026م",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "الرياض",
+    "status": "found",
+    "evidence": "تم إبرام هذا العقد في مدينة الرياض",
+    "evidence_raw": "تم إبرام هذا العقد في مدينة الرياض",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "شركة روابي المساحات الخضراء للمقاولات",
+    "status": "found",
+    "evidence": "1- الاسم: شركة روابي المساحات الخضراء للمقاولات",
+    "evidence_raw": "1- الاسم: شركة روابي المساحات الخضراء للمقاولات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "صاحب العمل",
+    "status": "found",
+    "evidence": "بالنسبة لصاحب العمل: شركة روابي المساحات الخضراء للمقاولات",
+    "evidence_raw": "بالنسبة لصاحب العمل: شركة روابي المساحات الخضراء للمقاولات",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "مؤسسة واحة الرياض للحدائق والتشجير",
+    "status": "found",
+    "evidence": "2- الاسم: مؤسسة واحة الرياض للحدائق والتشجير",
+    "evidence_raw": "2- الاسم: مؤسسة واحة الرياض للحدائق والتشجير",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "مقاول خدمات الحدائق والتشجير",
+    "status": "found",
+    "evidence": "وحيث إن الطرف الثاني هو مقاول متخصص في مجال الحدائق والتشجير، ويملك الإمكانيات الفنية والخبرات الكافية اللازمة لتنفيذ خدمات الحدائق والتشجير المطلوبة من الطرف الأول، فإنه يمتلك القدرة على تقديم الخدمات المطلوبة بكفاءة واحترافية.",
+    "evidence_raw": "وحيث إن الطرف الثاني هو مقاول متخصص في مجال الحدائق والتشجير، ويملك الإمكانيات الفنية والخبرات الكافية اللازمة لتنفيذ خدمات الحدائق والتشجير المطلوبة من الطرف الأول، فإنه يمتلك القدرة على تقديم الخدمات المطلوبة بكفاءة واحترافية.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بزراعة الأشجار والشجيرات والزهور التي يشتريها أو يوافق عليها الطرف الأول.",
+   "evidence_raw": "يلتزم الطرف الثاني بزراعة الأشجار والشجيرات والزهور التي يشتريها أو يوافق عليها الطرف الأول.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "عقد تقديم خدمات مقاولة الحدائق والتشجير",
+   "evidence_raw": "عقد تقديم خدمات مقاولة الحدائق والتشجير",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "مقاولة الحدائق والتشجير"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.2
+ },
+ "D11": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد عمل حر للخدمات المستقلة",
+    "status": "found",
+    "evidence": "عقد عمل حر للخدمات المستقلة",
+    "evidence_raw": "عقد عمل حر للخدمات المستقلة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "15 أكتوبر 2026",
+    "status": "found",
+    "evidence": "تاريخ العقد: 15 أكتوبر 2026",
+    "evidence_raw": "تاريخ العقد: 15 أكتوبر 2026",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "خالد عبدالله العتيبي",
+    "status": "found",
+    "evidence": "اسم العامل المستقل: خالد عبدالله العتيبي",
+    "evidence_raw": "اسم العامل المستقل: خالد عبدالله العتيبي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "العامل المستقل",
+    "status": "found",
+    "evidence": "يتعهد العامل المستقل بتقديم الخدمات التالية: تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+    "evidence_raw": "يتعهد العامل المستقل بتقديم الخدمات التالية: تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "شركة آفاق التقنية للتسويق",
+    "status": "found",
+    "evidence": "اسم العميل: شركة آفاق التقنية للتسويق",
+    "evidence_raw": "اسم العميل: شركة آفاق التقنية للتسويق",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "العميل",
+    "status": "found",
+    "evidence": "يتعين على العميل أن يدفع للعامل المستقل مبلغا نقديا مقداره 18,000 ريال سعودي مقابل الخدمات المقدمة.",
+    "evidence_raw": "يتعين على العميل أن يدفع للعامل المستقل مبلغًا نقديًا مقداره 18,000 ريال سعودي مقابل الخدمات المقدمة.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الأول",
+   "status": "found",
+   "evidence": "يتعهد العامل المستقل بتقديم الخدمات التالية: تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+   "evidence_raw": "يتعهد العامل المستقل بتقديم الخدمات التالية: تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+   "evidence_raw": "تصميم وتنفيذ حملة تسويقية رقمية متكاملة",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تصميم وتنفيذ حملة تسويقية رقمية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 4.7
+ },
+ "D12": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد عمل حر للاستشارة",
+    "status": "found",
+    "evidence": "عقد عمل حر للاستشارة",
+    "evidence_raw": "عقد عمل حر للاستشارة",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "15 أكتوبر 2026",
+    "status": "found",
+    "evidence": "تاريخ العقد: 15 أكتوبر 2026",
+    "evidence_raw": "تاريخ العقد: 15 أكتوبر 2026",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "نورة أحمد الغامدي",
+    "status": "found",
+    "evidence": "اسم الاستشاري: نورة أحمد الغامدي",
+    "evidence_raw": "اسم الاستشاري: نورة أحمد الغامدي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "الاستشاري",
+    "status": "found",
+    "evidence": "اسم الاستشاري: نورة أحمد الغامدي",
+    "evidence_raw": "اسم الاستشاري: نورة أحمد الغامدي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "شركة أفق الأعمال للاستشارات الإدارية",
+    "status": "found",
+    "evidence": "اسم العميل: شركة أفق الأعمال للاستشارات الإدارية",
+    "evidence_raw": "اسم العميل: شركة أفق الأعمال للاستشارات الإدارية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "العميل",
+    "status": "found",
+    "evidence": "اسم العميل: شركة أفق الأعمال للاستشارات الإدارية",
+    "evidence_raw": "اسم العميل: شركة أفق الأعمال للاستشارات الإدارية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الأول",
+   "status": "found",
+   "evidence": "يتعهد الاستشاري بتقديم الاستشارة في المجال التالي: تقديم استشارات إدارية متخصصة",
+   "evidence_raw": "يتعهد الاستشاري بتقديم الاستشارة في المجال التالي: تقديم استشارات إدارية متخصصة",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "تقديم استشارات إدارية متخصصة تشمل تحليل الوضع الحالي للمنشأة",
+   "evidence_raw": "تقديم استشارات إدارية متخصصة تشمل تحليل الوضع الحالي للمنشأة",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "تقديم استشارات إدارية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 4.6
+ },
+ "D13": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تقديم خدمات استشارية",
+    "status": "found",
+    "evidence": "عقد تقديم خدمات استشارية",
+    "evidence_raw": "عقد تقديم خدمات استشارية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "14/05/1436ه، الموافق 05/03/2015م",
+    "status": "found",
+    "evidence": "في يوم 14/05/1436ه، الموافق 05/03/2015م",
+    "evidence_raw": "في يوم 14/05/1436هـ، الموافق 05/03/2015م",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "غير مذكور",
+    "status": "missing",
+    "evidence": "",
+    "evidence_raw": "",
+    "method": "semantic_unverified_absence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "هيئة تقويم التعليم العام",
+    "status": "found",
+    "evidence": "هيئة تقويم التعليم العام (الهيئة)",
+    "evidence_raw": "هيئة تقويم التعليم العام (الهيئة)",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "الجهة المستفيدة من الخدمات الاستشارية",
+    "status": "found",
+    "evidence": "حيث ترغب الهيئة في قيام المستشار بأداء الخدمات المبينة في هذا العقد (\"الخدمات\")، وحيث أبدى المستشار استعداده أداء الخدمات، فقد اتفق الطرفان على الآتي:",
+    "evidence_raw": "حيث ترغب الهيئة في قيام المستشار بأداء الخدمات المبينة في هذا العقد (\"الخدمات\")، وحيث أبدى المستشار استعداده أداء الخدمات، فقد اتفق الطرفان على الآتي:",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "Piotr Zieliński",
+    "status": "found",
+    "evidence": "والدكتور/ Piotr Zieliński (المستشار)",
+    "evidence_raw": "والدكتور/ Piotr Zieliński (المستشار)",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "المستشار",
+    "status": "found",
+    "evidence": "يقوم المستشار بأداء الخدمات المنصوص عليها في الملحق (أ) \"الشروط الخاصة\"، والذي يعد جزء لا يتجزأ من هذا العقد.",
+    "evidence_raw": "يقوم المستشار بأداء الخدمات المنصوص عليها في الملحق (أ) \"الشروط الخاصة\"، والذي يعد جزء لا يتجزأ من هذا العقد.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يقوم المستشار بأداء الخدمات المنصوص عليها في الملحق (أ) \"الشروط الخاصة\"، والذي يعد جزء لا يتجزأ من هذا العقد.",
+   "evidence_raw": "يقوم المستشار بأداء الخدمات المنصوص عليها في الملحق (أ) \"الشروط الخاصة\"، والذي يعد جزء لا يتجزأ من هذا العقد.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "مراجعة، وتدقيق، وتقديم تغذية راجعة لوثائق الهيئة الفنية المتعلقة بمشروع الاختبارات الوطنية حسب المعايير التي تحددها الهيئة.",
+   "evidence_raw": "مراجعة، وتدقيق، وتقديم تغذية راجعة لوثائق الهيئة الفنية المتعلقة بمشروع الاختبارات الوطنية حسب المعايير التي تحددها الهيئة.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "مراجعة وتدقيق وثائق الاختبارات الوطنية"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 5.3
+ },
+ "T09": {
+  "status": "ok",
+  "version": "v4.2-text",
+  "fields": {
+   "contract_title": {
+    "value": "عقد تقديم خدمات من مكتب هندسي",
+    "status": "found",
+    "evidence": "عقد تقديم خدمات من مكتب هندسي",
+    "evidence_raw": "عقد تقديم خدمات من مكتب هندسي",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_date": {
+    "value": "15/04/1448ه الموافق 25/10/2026م",
+    "status": "found",
+    "evidence": "فقد تم إبرام هذا العقد في مدينة الدمام في يوم الأحد بتاريخ 15/04/1448ه الموافق 25/10/2026م",
+    "evidence_raw": "فقد تم إبرام هذا العقد في مدينة الدمام في يوم الأحد بتاريخ 15/04/1448هـ الموافق 25/10/2026م",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "contract_city": {
+    "value": "الدمام",
+    "status": "found",
+    "evidence": "تم إبرام هذا العقد في مدينة الدمام",
+    "evidence_raw": "تم إبرام هذا العقد في مدينة الدمام",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_name": {
+    "value": "مؤسسة دار الإعمار العقارية",
+    "status": "found",
+    "evidence": "1- الاسم: مؤسسة دار الإعمار العقارية",
+    "evidence_raw": "1- الاسم: مؤسسة دار الإعمار العقارية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "first_party_role": {
+    "value": "عميل طالب خدمات هندسية",
+    "status": "found",
+    "evidence": "حيث إن الطرف الأول يرغب في تكليف الطرف الثاني ب إعداد المخططات المعمارية والإنشائية والكهربائية والصحية واستخراج رخصة البناء لفيلا سكنية على قطعة الأرض رقم 214 بحي الشاطئ بمدينة الدمام بحسب وثائق العقد الواردة في المادة الثانية أدناه وكذلك بحسب تعليمات الطرف الأول أو من يكلفه وفقا لنطاق العقد.",
+    "evidence_raw": "حيث إن الطرف الأول يرغب في تكليف الطرف الثاني بـ إعداد المخططات المعمارية والإنشائية والكهربائية والصحية واستخراج رخصة البناء لفيلا سكنية على قطعة الأرض رقم 214 بحي الشاطئ بمدينة الدمام بحسب وثائق العقد الواردة في المادة الثانية أدناه وكذلك بحسب تعليمات الطرف الأول أو من يكلفه وفقاً لنطاق العقد.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_name": {
+    "value": "مكتب المدار للاستشارات الهندسية",
+    "status": "found",
+    "evidence": "2- الاسم: مكتب المدار للاستشارات الهندسية",
+    "evidence_raw": "2- الاسم: مكتب المدار للاستشارات الهندسية",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   },
+   "second_party_role": {
+    "value": "مقدم خدمات هندسية",
+    "status": "found",
+    "evidence": "وحيث إن الطرف الثاني مرخص له بالعمل في مجال تقديم الخدمات وإصدار الرخص الهندسية، وتقدم بعرضه النهائي للطرف الأول لتنفيذ نطاق العمل الوارد في الملحق من هذا العقد مقابل القيمة المنصوص عليها في المادة السادسة من هذا العقد، وأقر بعدم وجود أي عائق لبدء العمل.",
+    "evidence_raw": "وحيث إن الطرف الثاني مرخص له بالعمل في مجال تقديم الخدمات وإصدار الرُخص الهندسية، وتقدّم بعرضه النهائي للطرف الأول لتنفيذ نطاق العمل الوارد في الملحق من هذا العقد مقابل القيمة المنصوص عليها في المادة السادسة من هذا العقد، وأقر بعدم وجود أي عائق لبدء العمل.",
+    "method": "semantic_verified_evidence",
+    "quality_flags": []
+   }
+  },
+  "provider_party": {
+   "value": "الطرف الثاني",
+   "status": "found",
+   "evidence": "يلتزم الطرف الثاني بالآتي: تنفيذ العمل الوارد في وثيقة العقد الأساسية وملحق العقد.",
+   "evidence_raw": "يلتزم الطرف الثاني بالآتي:\nتنفيذ العمل الوارد في وثيقة العقد الأساسية وملحق العقد.",
+   "method": "semantic_verified_evidence",
+   "quality_flags": []
+  },
+  "service_stated": {
+   "value": "نعم",
+   "status": "found",
+   "evidence": "إعداد المخططات المعمارية والإنشائية والكهربائية والصحية واستخراج رخصة البناء",
+   "evidence_raw": "إعداد المخططات المعمارية والإنشائية والكهربائية والصحية واستخراج رخصة البناء",
+   "method": "semantic_verified_evidence",
+   "quality_flags": [],
+   "service": "إعداد مخططات هندسية واستخراج رخصة البناء"
+  },
+  "risks": [
+   {
+    "risk_id": "PRE-R01",
+    "name": "لا يوضح العقد نوع الخدمة",
+    "kind": "تنبيه",
+    "status": "غير موجود",
+    "clauses": [],
+    "evidence": ""
+   }
+  ],
+  "notes": [],
+  "seconds": 6.0
+ }
+}

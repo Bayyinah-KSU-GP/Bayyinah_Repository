@@ -1,27 +1,31 @@
-"""TIME questions — converted from time_experiment.ipynb without changes to the questions, notes, rules text
-or the schema and system prompt the notebook builds (only print lines removed).
-tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the notebook's.
+"""TIME questions — converted from time_experiment_v1.ipynb: the questions, notes, rules text and the schema and
+system prompt the notebook builds (only print lines removed).
+
+Change after conversion: the note on «delivery_count» was revised after reviewing the outputs on three contracts (see the
+NOTES entry). tests/test_categories.py checks that SCHEMA is identical to the notebook's and that SYSTEM differs
+only in that revised note (PROMPT_REVISIONS).
 """
 CATEGORY = 'TIME'
-VERSION = 'v2.1'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+VERSION = 'v2.2'   # v2.1 notebook prompt with the revised note on delivery_count
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
-# v2: كل الأسئلة عن الوقت فقط. شلنا «مكان الإبرام» (مو وقت) و«يعتمد على العميل» (مكانه CLIENT). التاكسونومي مسودة، مو مرجع.
-# حقائق بخيارات مغلقة قدر الإمكان. الأمثلة في NOTES مكتوبة من عندنا، مو من عقود التطوير ولا التست (عشان ما يصير أوفر فيتنق).
-# اللي مو هنا: غرامة تأخر مقدم الخدمة ← LIAB، مهلة مراجعة العميل ← CLIENT، تعديل المدة باتفاق ← CHG، الإنهاء ← END.
+# v2: every question is about time («place of conclusion» and «depends on the client» were moved out).
+# Closed options wherever possible; the examples in NOTES are written by the team, not taken from any contract.
+# Elsewhere: the provider's delay penalty (LIAB), the client's review period (CLIENT), changing the period by
+# agreement (CHG), termination (END).
 SPEC = [
-    # تاريخ البدء
+    # start date
     ('start', 'متى تبدأ التزامات مقدم الخدمة أو مدة العقد؟', 'اختيار',
         ['تاريخ محدد', 'مربوط بحدث (التوقيع، الدفعة الأولى، استلام المدخلات…)', 'غير مذكور']),
-    # موعد الإنجاز
+    # completion date
     ('delivery', 'كيف يتحدد موعد إنجاز العمل أو تسليمه النهائي؟', 'اختيار',
         ['تاريخ محدد', 'مدة بالأيام أو الأسابيع أو الأشهر', 'بعبارة عامة', 'غير مذكور']),
     ('delivery_count', 'كم تسليم في العقد؟', 'اختيار',
         ['تسليم واحد', 'أكثر من تسليم أو مراحل', 'لا يوجد تسليم (خدمة مستمرة أو متكررة)', 'غير واضح']),
-    # مدة العقد
+    # contract term
     ('term', 'هل للعقد مدة إجمالية أو تاريخ انتهاء؟', 'اختيار',
         ['نعم', 'لا']),
-    # تمديد المدة عند تأخر العميل
+    # extension when the client is late
     ('client_delay_extends', 'إذا تأخر العميل، وش يمدد العقد؟', 'اختيار متعدد',
         ['مدة التسليم', 'مدة العقد']),
     ('delivery_text', 'موعد التسليم كما ورد', 'نص', None),
@@ -36,7 +40,7 @@ NOTES = {
     'delivery_text': 'انسخ العبارة اللي تحدد موعد التسليم النهائي. فاضي إذا ما فيه.',
 }
 
-ITEMS_NAME = 'items'   # اسم القائمة إذا فيه أسئلة item.
+ITEMS_NAME = 'items'   # name of the list answer when there are item. questions
 
 RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEGORY}» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].
 القواعد العامة:
@@ -47,7 +51,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):

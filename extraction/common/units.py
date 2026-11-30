@@ -1,10 +1,10 @@
-"""شكل المدخل الموحد لكل الفئات + تجميع البنود في نص واحد.
+"""The unified category input, and the clauses joined into one request text.
 
-المدخل لأي فئة:
+The input of every category:
     {"contract_id": "D01",
-     "clauses": [{"id": "D01-005", "text": "..."}, ...]}   ← بنود هذه الفئة فقط من العقد كله
+     "clauses": [{"id": "D01-005", "text": "..."}, ...]}   only this category's clauses, from the whole contract
 
-نجمع بنود الفئة من العقد كله في طلب واحد (مثل استخراج الدفع v2)، وكل بند قبله رقمه.
+All of a category's clauses are sent in one request, each prefixed by its ID.
 """
 from __future__ import annotations
 
@@ -22,10 +22,10 @@ class ContractInput(TypedDict):
 
 
 def clauses_text(contract: ContractInput) -> str:
-    """«[D01-005] نص البند» مفصولة بسطر فاضي."""
+    """«[D01-005] clause text» for each clause, separated by a blank line."""
     return "\n\n".join(f"[{c['id']}] {c['text']}" for c in contract["clauses"])
 
 
 def from_legacy_unit(unit: dict) -> ContractInput:
-    """يحوّل وحدة بصيغة تجربة الدفع القديمة {'unit','clauses':[[id,text],...]} للصيغة الموحدة."""
+    """Converts a reference unit {'unit', 'clauses': [[id, text], ...]} to the unified input."""
     return {"contract_id": unit["unit"], "clauses": [{"id": i, "text": t} for i, t in unit["clauses"]]}

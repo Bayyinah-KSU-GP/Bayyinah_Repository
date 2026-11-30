@@ -1,6 +1,6 @@
-"""الواجهة الموحدة لفئة الدفع: extract(contract) → {"fields": ..., "risks": [...]}.
+"""Unified interface for PAY: extract(contract) → {fields, risks, ...} (the reference implementation).
 
-مثال:
+Example:
     from extraction.pay.code.extract import extract
     result = extract({"contract_id": "D02", "clauses": [{"id": "D02-017", "text": "..."}]})
 """
@@ -17,7 +17,7 @@ GENERAL_KEYS = [k for k, *_ in GENERAL]
 
 
 def extract(contract: ContractInput, model: str = DEFAULT_MODEL, client=None) -> dict:
-    """طلب واحد لكل بنود الدفع في العقد، ثم قواعد الأخطار على الجواب."""
+    """One request with all the contract's payment clauses, then the risk rules on the answer."""
     text = clauses_text(contract)
     if not contract["clauses"]:
         return {"category": CATEGORY, "contract_id": contract["contract_id"], "prompt_version": PROMPT_VERSION,
@@ -32,7 +32,7 @@ def extract(contract: ContractInput, model: str = DEFAULT_MODEL, client=None) ->
         "contract_id": contract["contract_id"],
         "prompt_version": PROMPT_VERSION,
         "model": model,
-        "fields": out,  # كل حقل: {value, evidence, clause} + installments + other_terms
+        "fields": out,  # every field as {value, evidence, clause}, plus installments and other_terms
         "risks": run_risks(out, text, GENERAL_KEYS),
         "error": None,
     }

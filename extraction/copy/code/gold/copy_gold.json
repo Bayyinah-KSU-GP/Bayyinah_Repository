@@ -5,7 +5,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D02": {
   "copy_count": 2,
@@ -13,7 +20,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "نعم"
+  "signature_requirement": "نعم",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D03": {
   "copy_count": 2,
@@ -21,7 +35,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "نعم",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D04": {
   "copy_count": 2,
@@ -29,7 +50,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "نعم"
+  "signature_requirement": "نعم",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D05": {
   "copy_count": 2,
@@ -37,7 +65,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "نعم",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D06": {
   "copy_count": 2,
@@ -45,7 +80,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "نعم"
+  "signature_requirement": "نعم",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D07": {
   "copy_count": 2,
@@ -53,7 +95,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "نعم"
+  "signature_requirement": "نعم",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D08": {
   "copy_count": 2,
@@ -61,7 +110,14 @@
   "copy_format": "ورقية أو إلكترونية",
   "copy_language": "غير مذكور",
   "electronic_signature": "نعم",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D09": {
   "copy_count": 2,
@@ -69,7 +125,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "D10": {
   "copy_count": 2,
@@ -77,7 +140,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "العربية",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "نعم",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "T09": {
   "copy_count": 2,
@@ -85,7 +155,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "العربية",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "نعم",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": ""
  },
  "C-T01": {
   "copy_count": 2,
@@ -93,7 +170,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "العربية ولغة أخرى",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "نعم",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": "R01"
  },
  "C-T02": {
   "copy_count": 2,
@@ -101,7 +185,14 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "غير مذكور"
+  "signature_requirement": "غير مذكور",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "نعم",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "لا",
+  "all_parties_approval_required": "لا",
+  "expected_risks": "R02"
  },
  "C-T03": {
   "copy_count": 2,
@@ -109,6 +200,13 @@
   "copy_format": "غير مذكور",
   "copy_language": "غير مذكور",
   "electronic_signature": "غير مذكور",
-  "signature_requirement": "نعم"
+  "signature_requirement": "نعم",
+  "approved_multiple_languages": "لا",
+  "language_priority_specified": "لا",
+  "different_copies_allowed": "لا",
+  "copies_must_match": "لا",
+  "post_signature_change_allowed": "نعم",
+  "all_parties_approval_required": "لا",
+  "expected_risks": "R03"
  }
 }

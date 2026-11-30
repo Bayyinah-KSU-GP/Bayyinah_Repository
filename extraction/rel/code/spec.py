@@ -4,7 +4,7 @@ tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the note
 """
 CATEGORY = 'REL'
 VERSION = 'v2'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
 SPEC = [
     ('rel_status', 'كيف تصف البنود العلاقة بين مقدم الخدمة والعميل؟', 'اختيار',
@@ -35,7 +35,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):

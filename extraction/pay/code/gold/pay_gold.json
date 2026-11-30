@@ -1,0 +1,1767 @@
+{
+ "D01": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 8000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "نعم",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "نعم",
+  "withhold_basis": "إخلال مقدم الخدمة",
+  "withhold_notice": "لا",
+  "withhold_text": "لا يتحمل الطرف الأول أي التزامات مالية في حال عدم مقدرة الطرف الثاني على التزامه بتنفيذ العمل — يعني إذا ما قدرت تكمل العمل، العميل غير ملزم يدفع لك شي، حتى عن الجزء اللي خلصته",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "لا يُعتبر العقد عقد توظيف، ولا يتحمل الطرف الأول التزامات نهاية خدمة أو تأمين (D01-005)"
+  ],
+  "inst": [],
+  "exclude": {},
+  "expected_risks": [
+   "R1",
+   "R5",
+   "R6",
+   "R8"
+  ]
+ },
+ "D02": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 75000,
+  "amount_words": "خمسة وسبعون ألف",
+  "amount_words_value": 75000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "مصرف الراجحي",
+  "account_mentioned": "نعم",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "قيمة الدراسة الواحدة 25,000 ريال (D02-018)",
+   "يلتزم الطرف الأول بسداد المستحقات عند تسليم الدراسات (D02-017) — نفس الدفعة اللي يحدد مهلتها D02-020"
+  ],
+  "inst": [
+   {
+    "clause": "D02-020",
+    "amount": 75000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "عند تسليم الدراسات (D02-017)، والتسوية النهائية بعد انتهاء اكتمال الدراسات وتسليمها بمدة لا تزيد عن عشرة أيام عمل (D02-020)",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R5",
+   "R8"
+  ]
+ },
+ "D03": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 12000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "محدد بسعر أو أساس حساب",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا شي",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "نعم",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "أي استخدام مدفوع (إعلانات ممولة) للمحتوى يتطلب اتفاقًا إضافيًا ومقابل 3,000 ريال عن كل شهر استخدام (D03-014)"
+  ],
+  "inst": [
+   {
+    "clause": "D03-003",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50 % دفعة مقدّمة عند التوقيع",
+    "days": 7
+   },
+   {
+    "clause": "D03-003",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة",
+     "بعد موافقة العميل أو قبوله"
+    ],
+    "trigger_text": "50 % عند نشر المحتوى واعتماده",
+    "days": 7
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R3",
+   "R5"
+  ]
+ },
+ "D04": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 2000,
+  "amount_words": "ألفان",
+  "amount_words_value": 2000,
+  "pricing_basis": "بالزيارة أو الوحدة",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "نعم",
+  "extra_services_price": "يُتفق عليه لاحقًا",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "البنك الأهلي السعودي",
+  "account_mentioned": "نعم",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "لا يجوز المطالبة بأتعاب إضافية غير المدونة بالعقد، والساعات لا تُتجاوز إلا باتفاق مكتوب (D04-010)",
+   "بما لا يتجاوز 8 ساعات للزيارة الواحدة (D04-013)",
+   "قيمة حضور البديل 1,000 ريال للمرة الواحدة (D04-014)"
+  ],
+  "inst": [
+   {
+    "clause": "D04-012",
+    "amount": 2000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "بعد نهاية كل زيارة",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R5",
+   "R8"
+  ]
+ },
+ "D05": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 120000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا شي",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "يحق للمطوّر إيقاف العمل بعد إنذارٍ ومهلة 10 أيام عند تأخّر أي دفعةٍ مستحقة",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "D05-013",
+    "amount": null,
+    "percent": 30,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "30 % دفعة مقدّمة عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "D05-013",
+    "amount": null,
+    "percent": 30,
+    "triggers": [
+     "بعد موافقة العميل أو قبوله"
+    ],
+    "trigger_text": "30 % عند اعتماد التصميم",
+    "days": null
+   },
+   {
+    "clause": "D05-013",
+    "amount": null,
+    "percent": 25,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "25 % عند تسليم نسخة الاختبار",
+    "days": null
+   },
+   {
+    "clause": "D05-013",
+    "amount": null,
+    "percent": 15,
+    "triggers": [
+     "بعد موافقة العميل أو قبوله"
+    ],
+    "trigger_text": "15 % خلال 14 يوماً من القبول النهائي",
+    "days": 14
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R3",
+   "R8"
+  ]
+ },
+ "D06": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 30000,
+  "amount_words": "ثلاثون ألف",
+  "amount_words_value": 30000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "نعم",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "مصرف الإنماء",
+  "account_mentioned": "نعم",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "داخلة ضمن المبلغ (المبلغ شاملها)",
+  "expenses_text": "شاملة جميع التكاليف والمصاريف لتنفيذ هذا العقد",
+  "other_terms": [
+   "يمكن تقسيم الدفعات حسب تسليم كل مخرج (D06-016)",
+   "السداد بعد استكمال جميع مسوغات الصرف المنصوص عليها في العقد (D06-010)"
+  ],
+  "inst": [
+   {
+    "clause": "D06-016",
+    "amount": 15000,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "تستحق عند توقيع هذا العقد",
+    "days": null
+   },
+   {
+    "clause": "D06-016",
+    "amount": 15000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "تستحق عند تسليم المخرجات",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R5"
+  ]
+ },
+ "D07": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 3000,
+  "amount_words": "ثلاثة آلاف",
+  "amount_words_value": 3000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "مصرف الراجحي",
+  "account_mentioned": "نعم",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "نعم",
+  "withhold_basis": "إخلال مقدم الخدمة",
+  "withhold_notice": "لا",
+  "withhold_text": "يحق للطرف الأول عدم دفع مكافأة التدريب أو جزء منها في حالة عدم تقيد الطرف الثاني بالتزاماته",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "المكافأة مقابل يوم تدريب واحد و5 ساعات تدريبية (D07-006)"
+  ],
+  "inst": [
+   {
+    "clause": "D07-007",
+    "amount": 3000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "مباشرة بعد انتهاء الدورة التدريبية",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R5",
+   "R6",
+   "R8"
+  ]
+ },
+ "D08": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 1200,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "بالزيارة أو الوحدة",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "يُتفق عليه لاحقًا",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "نعم",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يعوضها العميل كاملة",
+  "expenses_text": "الرسوم الحكومية والأرضيات والغرامات تُحمَّل بقيمها الفعلية بموجب المستندات؛ والعميل يسدد الرسوم الجمركية والضرائب والأرضيات بقيمها الفعلية بموجب إيصالاتها",
+  "other_terms": [
+   "الخدمات الإضافية (نقل داخلي، تخزين، إعادة تصدير) تُسعَّر بملحق كتابي قبل تنفيذها (D08-006)"
+  ],
+  "inst": [
+   {
+    "clause": "D08-006",
+    "amount": null,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء",
+     "خلال مدة من الفاتورة أو المطالبة"
+    ],
+    "trigger_text": "تُسدَّد [ مقدّماً / خلال 7 أيام من الفاتورة المفصّلة ]",
+    "days": 7
+   }
+  ],
+  "exclude": {
+   "inst": "مستبعد مؤقتًا من التقييم (قرار أفنان): قالب ما اختير خياره.",
+   "pricing_basis": "مستبعد مؤقتًا من التقييم: قالب ما اختير خياره.",
+   "invoice_required": "مستبعد مع الدفعة: الفاتورة مذكورة داخل خيار القالب بس (قرار أفنان)."
+  },
+  "expected_risks": [
+   "R5",
+   "R8"
+  ]
+ },
+ "D09": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 6000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "D09-003",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "D09-003",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% عند التسليم",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R5",
+   "R8"
+  ]
+ },
+ "D10": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 120000,
+  "amount_words": "مائة وعشرون ألف",
+  "amount_words_value": 120000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "غرامة أو تعويض"
+  ],
+  "late_text": "إذا قصّر صاحب العمل عن الدفع في الميعاد المحدد فيحق للمقاول أن يطالب بالتعويض عن الخسائر",
+  "withhold_right": "نعم",
+  "withhold_basis": "إخلال مقدم الخدمة",
+  "withhold_notice": "لا",
+  "withhold_text": "في حالة عدم قيام المقاول بتأمين أي من البنود المطلوبة يتم حسم تكلفتها من مستحقاته ولو جاوزت 10% من قيمة العقد",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "يُعدّ المقاول متنازلًا عن أي تعويض لا يطالب به خلال 30 يومًا من حدوث الواقعة (D10-041)",
+   "لا يجوز للمقاول إيقاف العمل بسبب تأخر صاحب العمل في الدفع إذا كان التأخر بسبب خطأ يُنسب للمقاول (D10-041)",
+   "لا يتحمل صاحب العمل تكاليف الإيقاف في حالات منها تقصير المقاول أو سلامة الأعمال (D10-027)"
+  ],
+  "inst": [
+   {
+    "clause": "D10-044",
+    "amount": 36000,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "الدفعة الأولى مقدماً عند توقيع هذا العقد",
+    "days": null
+   },
+   {
+    "clause": "D10-045",
+    "amount": 48000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "عند إكمال 50 % من أعمال المشروع",
+    "days": null
+   },
+   {
+    "clause": "D10-046",
+    "amount": 36000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "عند انتهاء المشروع",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R6"
+  ]
+ },
+ "D11": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 18000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "نعم",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "داخلة ضمن المبلغ (المبلغ شاملها)",
+  "expenses_text": "وتشمل هذه الأجرة جميع التكاليف والنفقات المتعلقة بتقديم الخدمات",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "D11-005",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% عند بدء الخدمات",
+    "days": null
+   },
+   {
+    "clause": "D11-005",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% عند تسليم الأعمال النهائية",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R5",
+   "R8"
+  ]
+ },
+ "D12": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 12000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "نعم",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "داخلة ضمن المبلغ (المبلغ شاملها)",
+  "expenses_text": "وتشمل هذه الأجرة جميع التكاليف والنفقات المتعلقة بتقديم الاستشارة",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "D12-005",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% عند بدء الاستشارة",
+    "days": null
+   },
+   {
+    "clause": "D12-005",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% عند تسليم التقرير النهائي",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R5",
+   "R8"
+  ]
+ },
+ "D13": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 37500,
+  "amount_words": "سبعة وثلاثون ألفاً وخمسمئة",
+  "amount_words_value": 37500,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يعوضها العميل بشرط موافقة أو حد أعلى",
+  "expenses_text": "تتحمل الهيئة التكاليف الفعلية (طباعة، بريد، سفر، إقامة، اتصالات) بناءً على ترتيب مسبق مع المستندات المؤيدة، وما يُصرف دون موافقة كتابية يتحمله المستشار",
+  "other_terms": [
+   "الملحق (أ) يبين أتعاب الاستشاري (D13-007)"
+  ],
+  "inst": [],
+  "exclude": {},
+  "expected_risks": [
+   "R1",
+   "R5",
+   "R8"
+  ]
+ },
+ "S01": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 40000,
+  "amount_words": "أربعون ألف",
+  "amount_words_value": 40000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "يحق للطرف الثاني إيقاف العمل حتى يتم السداد",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S01-002",
+    "amount": 40000,
+    "percent": null,
+    "triggers": [
+     "بعد حدث من جهة ثالثة (تحصيل، تمويل، موافقة جهة أخرى)"
+    ],
+    "trigger_text": "بعد تحصيل الطرف الأول قيمة الحملة من عميله النهائي",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R2"
+  ]
+ },
+ "S02": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 25000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "نعم",
+  "deadline_cap_days": 60,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "غرامة أو تعويض"
+  ],
+  "late_text": "تعويض 1% من المبلغ المتأخر عن كل أسبوع، بحد أقصى 10%",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S02-002",
+    "amount": 25000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة",
+     "بعد حدث من جهة ثالثة (تحصيل، تمويل، موافقة جهة أخرى)"
+    ],
+    "trigger_text": "بعد تسليم التصاميم النهائية، وبعد تحصيل العميل قيمة المشروع من الجهة المالكة",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S03": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 60000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S03-002",
+    "amount": 20000,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "الدفعة الأولى عند توقيع هذا العقد",
+    "days": null
+   },
+   {
+    "clause": "S03-002",
+    "amount": 20000,
+    "percent": null,
+    "triggers": [
+     "بعد حدث من جهة ثالثة (تحصيل، تمويل، موافقة جهة أخرى)"
+    ],
+    "trigger_text": "الدفعة الثانية بعد حصول العميل على التمويل اللازم للمشروع",
+    "days": null
+   },
+   {
+    "clause": "S03-002",
+    "amount": 20000,
+    "percent": null,
+    "triggers": [
+     "بعد حدث من جهة ثالثة (تحصيل، تمويل، موافقة جهة أخرى)"
+    ],
+    "trigger_text": "الدفعة الثالثة بعد حصول العميل على التمويل اللازم للمشروع",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R2",
+   "R5"
+  ]
+ },
+ "S04": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 15000,
+  "amount_words": "خمسة عشر ألف",
+  "amount_words_value": 15000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "الاثنين",
+  "approval_days": 5,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "حق الإنهاء"
+  ],
+  "late_text": "إذا تأخر العميل أكثر من 15 يومًا يحق للمصمم إنهاء العقد والمطالبة بقيمة ما أنجزه",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S04-001",
+    "amount": null,
+    "percent": 40,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "40% عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "S04-001",
+    "amount": null,
+    "percent": 60,
+    "triggers": [
+     "بعد موافقة العميل أو قبوله"
+    ],
+    "trigger_text": "60% خلال سبعة أيام من اعتماد العميل للتصاميم النهائية",
+    "days": 7
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S05": {
+  "total_status": "فاضي أو أصفار",
+  "total_amount": null,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "شيك",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S05-001",
+    "amount": null,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "تُدفع كاملة عند تسليم المخرجات",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1B",
+   "R4",
+   "R5",
+   "R8"
+  ]
+ },
+ "S06": {
+  "total_status": "يتحدد لاحقًا أو بتقدير طرف واحد",
+  "total_amount": null,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "غير ذلك",
+  "currency": "غير مذكورة",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S06-001",
+    "amount": null,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "خلال ثلاثين يومًا من تسليم الترجمة",
+    "days": 30
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R4",
+   "R5"
+  ]
+ },
+ "S07": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 50000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "يُتفق عليه لاحقًا",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "يحق لمقدم الخدمة تعليق العمل إذا تأخر العميل",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [
+   "الأعمال الإضافية خارج النطاق يُتفق على مقابلها كتابيًا قبل تنفيذها (S07-002)"
+  ],
+  "inst": [
+   {
+    "clause": "S07-001",
+    "amount": 25000,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "الأولى عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "S07-001",
+    "amount": 25000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "الثانية خلال عشرة أيام من تسليم النظام",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S08": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 30000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S08-001",
+    "amount": 10000,
+    "percent": null,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "10,000 ريال عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "S08-001",
+    "amount": 10000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "10,000 ريال عند تسليم المرحلة الأولى",
+    "days": null
+   },
+   {
+    "clause": "S08-001",
+    "amount": 10000,
+    "percent": null,
+    "triggers": [
+     "عبارة عامة بدون تحديد"
+    ],
+    "trigger_text": "10,000 ريال في الوقت المناسب الذي يحدده العميل",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R1",
+   "R1B",
+   "R5"
+  ]
+ },
+ "S09": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 45000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "غرامة أو تعويض",
+   "إيقاف العمل"
+  ],
+  "late_text": "غرامة 1% أسبوعيًا من المبلغ المتأخر، وتعليق العمل بعد إشعار كتابي",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S09-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% خلال خمسة أيام عمل من توقيع العقد",
+    "days": 5
+   },
+   {
+    "clause": "S09-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% خلال خمسة أيام عمل من تسليم الأعمال",
+    "days": 5
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S10": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 20000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "نعم",
+  "late_effects": [
+   "فائدة على المتأخرات"
+  ],
+  "late_text": "فائدة 1.5% شهريًا على المبالغ المتأخرة",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S10-001",
+    "amount": 20000,
+    "percent": null,
+    "triggers": [
+     "خلال مدة من الفاتورة أو المطالبة"
+    ],
+    "trigger_text": "خلال ثلاثين يومًا من تاريخ استلام الفاتورة",
+    "days": 30
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "INT"
+  ]
+ },
+ "S11": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 24000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "غرامة أو تعويض"
+  ],
+  "late_text": "يحق للطرف الثاني المطالبة بتعويض عن الضرر الفعلي",
+  "withhold_right": "نعم",
+  "withhold_basis": "تقدير العميل أو بدون سبب واضح",
+  "withhold_notice": "لا",
+  "withhold_text": "يحق للطرف الأول حجز الدفعة الأخيرة أو أي جزء منها متى رأى ذلك، دون إبداء الأسباب",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S11-001",
+    "amount": 8000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "خلال عشرة أيام من تسليم المرحلة الأولى",
+    "days": 10
+   },
+   {
+    "clause": "S11-001",
+    "amount": 8000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "خلال عشرة أيام من تسليم المرحلة الثانية",
+    "days": 10
+   },
+   {
+    "clause": "S11-001",
+    "amount": 8000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "خلال عشرة أيام من تسليم المرحلة الثالثة",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R6"
+  ]
+ },
+ "S12": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 36000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "إيقاف العمل إذا تأخر السداد أكثر من 10 أيام",
+  "withhold_right": "نعم",
+  "withhold_basis": "إخلال مقدم الخدمة",
+  "withhold_notice": "نعم",
+  "withhold_text": "خصم قيمة الضرر عند الإخلال، بعد إشعار كتابي ومهلة 7 أيام للاعتراض",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S12-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% خلال سبعة أيام من التوقيع",
+    "days": 7
+   },
+   {
+    "clause": "S12-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% خلال سبعة أيام من تسليم التقرير النهائي",
+    "days": 7
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S13": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 18000,
+  "amount_words": "ثمانية عشر ألف",
+  "amount_words_value": 18000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "غرامة أو تعويض"
+  ],
+  "late_text": "تعويض عن الأضرار الناتجة عن التأخير",
+  "withhold_right": "نعم",
+  "withhold_basis": "مبلغ ثابت بحكم قضائي أو اتفاق مكتوب",
+  "withhold_notice": "لا",
+  "withhold_text": "الخصم فقط في حدود مبالغ يصدر بها حكم قضائي نهائي",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S13-001",
+    "amount": 18000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "خلال خمسة عشر يومًا من تسليم الأعمال",
+    "days": 15
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S14": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 9000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يتحملها مقدم الخدمة",
+  "expenses_text": "يتحمل المصور وحده جميع مصاريف التنقل والإقامة والمعدات",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S14-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "50% عند التوقيع",
+    "days": null
+   },
+   {
+    "clause": "S14-001",
+    "amount": null,
+    "percent": 50,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "50% خلال ثلاثة أيام من تسليم الصور",
+    "days": 3
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R5",
+   "R7",
+   "R8"
+  ]
+ },
+ "S15": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 22000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "مدة محددة للرد",
+  "approval_days": 5,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "يحق لمقدم الخدمة تعليق العمل",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يعوضها العميل بشرط موافقة أو حد أعلى",
+  "expenses_text": "يعوّض العميل مصاريف السفر الفعلية بعد موافقته المسبقة وبحد أقصى 3,000 ريال",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S15-001",
+    "amount": 22000,
+    "percent": null,
+    "triggers": [
+     "بعد موافقة العميل أو قبوله"
+    ],
+    "trigger_text": "كاملة خلال عشرة أيام عمل من اعتماد العميل للتقرير",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S16": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 100000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "إيقاف الأعمال إذا تأخر السداد أكثر من 15 يومًا",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S16-001",
+    "amount": null,
+    "percent": 40,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "40% خلال سبعة أيام من التوقيع",
+    "days": 7
+   },
+   {
+    "clause": "S16-001",
+    "amount": null,
+    "percent": 40,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "40% خلال سبعة أيام من إنجاز نصف الأعمال",
+    "days": 7
+   },
+   {
+    "clause": "S16-001",
+    "amount": null,
+    "percent": 10,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "10% خلال سبعة أيام من الاستلام النهائي",
+    "days": 7
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "C1"
+  ]
+ },
+ "S17": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 15000,
+  "amount_words": "خمسة آلاف",
+  "amount_words_value": 5000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "البنك الأهلي السعودي",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "إيقاف العمل على أي أعمال لاحقة حتى السداد",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S17-002",
+    "amount": 15000,
+    "percent": null,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "كاملة خلال عشرة أيام من تسليم القوائم المالية",
+    "days": 10
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "C2"
+  ]
+ },
+ "S18": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 1200,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "بالزيارة أو الوحدة",
+  "currency": "ريال سعودي",
+  "vat": "غير مذكورة",
+  "all_inclusive": "لا",
+  "extra_services_price": "يُتفق عليه لاحقًا",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "نعم",
+  "late_effects": [],
+  "late_text": "",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يعوضها العميل كاملة",
+  "expenses_text": "الرسوم الحكومية والأرضيات والغرامات تُحمَّل بقيمها الفعلية بموجب المستندات",
+  "other_terms": [
+   "الخدمات الإضافية تُسعَّر بملحق كتابي قبل تنفيذها (S18-001)"
+  ],
+  "inst": [
+   {
+    "clause": "S18-001",
+    "amount": 1200,
+    "percent": null,
+    "triggers": [
+     "خلال مدة من الفاتورة أو المطالبة"
+    ],
+    "trigger_text": "خلال 7 أيام من الفاتورة المفصّلة",
+    "days": 7
+   }
+  ],
+  "exclude": {},
+  "expected_risks": [
+   "R5",
+   "R8"
+  ]
+ },
+ "S19": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 4000,
+  "amount_words": "",
+  "amount_words_value": null,
+  "pricing_basis": "بالشهر",
+  "currency": "ريال سعودي",
+  "vat": "شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "تحويل بنكي",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "لا",
+  "late_effects": [
+   "إيقاف العمل"
+  ],
+  "late_text": "إيقاف الخدمة إذا تأخر السداد أكثر من 10 أيام",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "غير مذكورة",
+  "expenses_text": "",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S19-001",
+    "amount": 4000,
+    "percent": null,
+    "triggers": [
+     "دوري (شهري مثلًا)",
+     "في تاريخ محدد"
+    ],
+    "trigger_text": "في اليوم الخامس من كل شهر ميلادي",
+    "days": null
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ },
+ "S20": {
+  "total_status": "واضح (رقم أو معدل)",
+  "total_amount": 70000,
+  "amount_words": "سبعون ألف",
+  "amount_words_value": 70000,
+  "pricing_basis": "مبلغ مقطوع",
+  "currency": "ريال سعودي",
+  "vat": "غير شامل الضريبة",
+  "all_inclusive": "لا",
+  "extra_services_price": "غير مذكور",
+  "deadline_cap": "لا",
+  "deadline_cap_days": null,
+  "approval_response": "لا ينطبق",
+  "approval_days": null,
+  "method": "غير مذكورة",
+  "bank_name": "",
+  "account_mentioned": "لا",
+  "invoice_required": "نعم",
+  "late_effects": [
+   "غرامة أو تعويض",
+   "إيقاف العمل"
+  ],
+  "late_text": "تعويض 0.5% أسبوعيًا، وتعليق العمل بعد إشعار كتابي",
+  "withhold_right": "لا",
+  "withhold_basis": "لا ينطبق",
+  "withhold_notice": "لا ينطبق",
+  "withhold_text": "",
+  "expenses": "يعوضها العميل بشرط موافقة أو حد أعلى",
+  "expenses_text": "المصاريف الفعلية المعتمدة مسبقًا كتابيًا مقابل ما يثبتها",
+  "other_terms": [],
+  "inst": [
+   {
+    "clause": "S20-002",
+    "amount": null,
+    "percent": 30,
+    "triggers": [
+     "عند التوقيع أو قبل البدء"
+    ],
+    "trigger_text": "30% خلال خمسة أيام عمل من توقيع العقد",
+    "days": 5
+   },
+   {
+    "clause": "S20-002",
+    "amount": null,
+    "percent": 40,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "40% خلال خمسة أيام عمل من تسليم النسخة التجريبية",
+    "days": 5
+   },
+   {
+    "clause": "S20-002",
+    "amount": null,
+    "percent": 30,
+    "triggers": [
+     "بعد التسليم أو إنجاز مرحلة"
+    ],
+    "trigger_text": "30% خلال خمسة أيام عمل من التسليم النهائي",
+    "days": 5
+   }
+  ],
+  "exclude": {},
+  "expected_risks": []
+ }
+}

@@ -1,14 +1,18 @@
-"""محرك أخطار الدفع — نفس قواعد تجربة v2 (القواعد على الخيارات والأرقام، مو على نص حر).
+"""PAY risk rules — the rules of the v2 experiment, applied in code to the answer options and numbers.
 
-الكود هو اللي يطبق القواعد، مو النموذج. نفس الدالة تشتغل على الإجابات المرجعية وعلى مخرجات النموذج.
+The same evaluate() runs on the reference answers and on the model's answers. Two checks added after the
+experiment withdraw a risk when the payment clauses themselves state what the answer missed:
+    PAY-R3   the approval response period (approval_days) is quoted
+    PAY-R1B  every event-triggered installment quotes a payment deadline
 """
 from __future__ import annotations
 
-from extraction.common.evidence import found, norm
-from extraction.common.risk_types import risk
 import re
 
-# خيارات «متى تستحق الدفعة»
+from extraction.common.evidence import found, norm
+from extraction.common.risk_types import risk
+
+# Options of «when the installment is due»
 SIGN = "عند التوقيع أو قبل البدء"
 DELIV = "بعد التسليم أو إنجاز مرحلة"
 APPR = "بعد موافقة العميل أو قبوله"
@@ -19,7 +23,7 @@ NOTM = "غير مذكور"
 DATE = "في تاريخ محدد"
 PERIODIC = "دوري (شهري مثلًا)"
 
-# المعرّفات الثابتة (الربط بأرقام التاكسونومي في ids.py)
+# internal code: (risk ID, name, level)
 RISKS = {
     "R1": ("PAY-R1", "غياب موعد استحقاق", "خطر"),
     "R1B": ("PAY-R1B", "حدث بدون مهلة", "تنبيه"),
@@ -36,8 +40,17 @@ RISKS = {
 }
 INSTALLMENT_DEPENDENT = {"R1", "R1B", "C1"}
 
+# Words used by the two checks in run_risks (matched after normalization)
+APPROVAL_TERMS = ("موافق", "اعتماد", "قبول", "الرد", "يرد", "ملاحظات")
+PERIOD_TERMS = ("يوم", "ايام", "يومين", "اسبوع", "ساعه", "مده", "خلال")
+PAYMENT_TERMS = ("يدفع", "الدفع", "السداد", "يسدد", "تسدد", "تدفع", "صرف", "المستحقات", "الدفعه", "الدفعات")   # normalized forms
+PAYMENT_DEADLINE = re.compile(
+    r"(?:خلال|في غضون|بحد اقصي|بعد|في مده|لا (?:تزيد|يزيد|تتجاوز|يتجاوز) (?:عن|علي))\s+"
+    r"(?:\d+\s*(?:يوم|ايام|يوما)|يومين|ثلاثه ايام|خمسه ايام|سبعه ايام|عشره ايام|ثلاثين يوما)")   # normalized text: punctuation is already a space, so «(10) أيام عمل» matches too
+
 
 def num(x):
+    """A number from a value such as 75000, "75,000" or "10", otherwise None."""
     try:
         return float(str(x).replace(",", "")) if x not in (None, "") else None
     except (TypeError, ValueError):
@@ -45,7 +58,7 @@ def num(x):
 
 
 def evaluate(d: dict) -> dict[str, bool]:
-    """d = قيم الحقول + 'inst' (قائمة الدفعات). يرجع لكل قاعدة: انطبقت أو لا."""
+    """d: the answer values plus 'inst' (the installments). Returns {internal code: fired}."""
     r = {}
     inst = d.get("inst") or []
     r["R1"] = (not inst) or any(set(i["triggers"]) <= {GEN_T, NOTM} and num(i.get("days")) is None for i in inst)
@@ -80,7 +93,7 @@ def evaluate(d: dict) -> dict[str, bool]:
 
 
 def to_values(out: dict, general_keys: list[str]) -> dict:
-    """يحوّل جواب النموذج ({value,evidence,clause}) لقيم بسيطة يفهمها evaluate."""
+    """The model answer ({value, evidence, clause} per field) as plain values for evaluate()."""
     d = {k: out[k]["value"] for k in general_keys}
     d["inst"] = [dict(i) for i in out["installments"]]
     d["other_terms"] = [x["text"] for x in out["other_terms"]]
@@ -89,9 +102,12 @@ def to_values(out: dict, general_keys: list[str]) -> dict:
 
 
 def evidence_gate(out: dict, source_text: str) -> dict[str, bool]:
-    """الأخطار اللي تعتمد على وجود شي في النص: لازم دليلها موجود، وإلا «يحتاج مراجعة»."""
+    """Risks that rest on something stated in the text need their quote to be found, otherwise «يحتاج مراجعة»."""
     ins = out["installments"]
-    ev = lambda k: found(out[k]["evidence"], source_text)  # noqa: E731
+
+    def ev(k):
+        return found(out[k]["evidence"], source_text)
+
     return {
         "R2": all(found(i["evidence"], source_text) for i in ins if EXT in i["triggers"]),
         "R3": all(found(i["evidence"], source_text) for i in ins if APPR in i["triggers"]),
@@ -106,7 +122,7 @@ def evidence_gate(out: dict, source_text: str) -> dict[str, bool]:
 
 
 def _where(code: str, out: dict) -> tuple[list[str], str]:
-    """البنود والعبارة اللي نعرضها للمستخدم مع الخطر."""
+    """The clauses and the quote shown to the user with the risk."""
     ins = out["installments"]
     if code in ("R1", "R1B", "C1"):
         return [i["clause"] for i in ins], " | ".join(i["evidence"] for i in ins if i["evidence"])
@@ -122,35 +138,47 @@ def _where(code: str, out: dict) -> tuple[list[str], str]:
 
 
 def _verified_approval_period(out: dict, source_text: str) -> bool:
-    """Accept an explicit approval-response period only when supported by source evidence."""
+    """PAY-R3 check: the answer gives a response period in days, and its quote is found and speaks of approval
+    and of a period."""
     item = out.get("approval_days") or {}
     days = num(item.get("value"))
     evidence = str(item.get("evidence") or "")
     if days is None or days <= 0 or not found(evidence, source_text):
         return False
     normalized = norm(evidence)
-    approval_terms = ("موافق", "اعتماد", "قبول", "الرد", "يرد", "ملاحظات")
-    period_terms = ("يوم", "ايام", "يومين", "اسبوع", "ساعه", "مده", "خلال")
-    return any(term in normalized for term in approval_terms) and any(term in normalized for term in period_terms)
+    return any(t in normalized for t in APPROVAL_TERMS) and any(t in normalized for t in PERIOD_TERMS)
 
 
 def _verified_installment_deadline(item: dict, source_text: str) -> bool:
-    """Verify a payment deadline in the installment evidence."""
+    """PAY-R1B check: a sentence of the installment's quote speaks of payment and gives a period in days.
+    Sentences end at «.» or «؛»; a line break inside a sentence (common in PDF text) does not end it."""
     evidence = str(item.get("evidence") or "")
     if not found(evidence, source_text):
         return False
-    payment_terms = ("يدفع", "الدفع", "السداد", "يسدد", "تسدد", "تدفع", "صرف", "المستحقات", "الدفعة", "الدفعات")
-    deadline_pattern = re.compile(r"(?:خلال|في غضون|بحد اقصي|بعد|في مده)\s+(?:\d+\s*(?:يوم|ايام|يوما)|يومين|ثلاثه ايام|خمسه ايام|سبعه ايام|عشره ايام|ثلاثين يوما)")
-    for sentence in re.split(r"[.؛؛\n]+", evidence):
+    for sentence in re.split(r"[.؛]+", evidence):
         part = norm(sentence)
-        if any(term in part for term in payment_terms) and deadline_pattern.search(part):
+        if any(t in part for t in PAYMENT_TERMS) and PAYMENT_DEADLINE.search(part):
             return True
     return False
 
 
+def _payment_deadline_stated(out: dict, source_text: str) -> bool:
+    """PAY-R1 check: withdrawn when the payment clauses give a payment period in days (working days included).
+    With installments: every installment that triggered R1 quotes such a period. Without installments (the model
+    found none): a sentence of the text speaks of payment and gives a period in days."""
+    inst = out.get("installments") or []
+    if inst:
+        relevant = [i for i in inst if set(i["triggers"]) <= {GEN_T, NOTM} and num(i.get("days")) is None]
+        return bool(relevant) and all(_verified_installment_deadline(i, source_text) for i in relevant)
+    for sentence in re.split(r"[.؛]+", str(source_text)):
+        part = norm(sentence)
+        if any(t in part for t in PAYMENT_TERMS) and PAYMENT_DEADLINE.search(part):
+            return True
+    return False
+
 
 def run_risks(out: dict, source_text: str, general_keys: list[str], exclude: dict | None = None) -> list[dict]:
-    """يرجع قائمة الأخطار بالشكل الموحد (risk_types.risk) لكل قواعد الدفع."""
+    """Every PAY risk in the unified shape (extraction/common/risk_types.py)."""
     exclude = exclude or {}
     d = to_values(out, general_keys)
     fired = evaluate(d)
@@ -164,6 +192,9 @@ def run_risks(out: dict, source_text: str, general_keys: list[str], exclude: dic
                     and num(i.get("days")) is None]
         if relevant and all(_verified_installment_deadline(i, source_text) for i in relevant):
             fired["R1B"] = False
+    if fired["R1"] and _payment_deadline_stated(out, source_text):
+        # A stated payment period means the due date exists; a missing late-payment consequence is PAY-R5's job.
+        fired["R1"] = False
     gate = evidence_gate(out, source_text)
     result = []
     for code, (rid, name, kind) in RISKS.items():

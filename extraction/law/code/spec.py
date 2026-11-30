@@ -1,13 +1,13 @@
-"""LAW questions — converted from law_experiment.ipynb without changes to the questions, notes, rules text
+"""LAW questions — converted from law_experiment_v1.ipynb without changes to the questions, notes, rules text
 or the schema and system prompt the notebook builds (only print lines removed).
 tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the notebook's.
 """
 CATEGORY = 'LAW'
 VERSION = 'v1'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
-# أسئلة القانون الحاكم والجهة المختصة. كل الأمثلة في NOTES مكتوبة من عندنا، مو من عقود التطوير ولا التست.
-# اللي مو هنا: إجراءات حل النزاع ودياً أو مراحل التحكيم ← DISP.
+# Questions on the governing law and the competent forum. The examples in NOTES are written by the team, not
+# taken from any contract. Elsewhere: amicable settlement and arbitration steps (DISP).
 SPEC = [
     ('governing_law', 'وش القانون أو النظام اللي يحكم العقد؟', 'اختيار',
         ['أنظمة المملكة العربية السعودية', 'قانون دولة أخرى', 'غير مذكور']),
@@ -25,7 +25,7 @@ NOTES = {
     'law_text': 'انسخ العبارة اللي تحدد القانون والجهة. فاضي إذا ما فيه.',
 }
 
-ITEMS_NAME = 'items'   # اسم القائمة إذا فيه أسئلة item.
+ITEMS_NAME = 'items'   # name of the list answer when there are item. questions
 
 RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEGORY}» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].
 القواعد العامة:
@@ -36,7 +36,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):

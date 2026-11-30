@@ -1,6 +1,7 @@
-"""يبني الـ JSON schema وتعليمات النموذج (البرومت) للدفع من spec.py.
+"""Builds the PAY JSON schema and system prompt from spec.py.
 
-نفس منطق تجربة v2 بالضبط، بس باستخدام الأدوات المشتركة. الـ schema نفسه ما تغيّر في v2.1 و v2.2، تغيّرت ملاحظات في التعليمات فقط.
+The same construction as the v2 experiment, with the shared helpers. The schema has not changed since v2; later
+versions changed notes in the prompt only.
 """
 from __future__ import annotations
 
@@ -8,15 +9,18 @@ from extraction.common.schema_utils import field_schema, list_of, object_schema,
 from extraction.pay.code.spec import NOTES, RULES_TXT, SPEC
 
 SCHEMA_NAME = "pay_v2"
-PROMPT_VERSION = "pay-v2.2"  # v2.1: ثلاث ملاحظات (الخدمات الإضافية، المهلة مقابل الحد الأقصى، المصاريف). v2.2: ملاحظتا رقم الحساب والخصم عند الإنهاء
+# v2.1: notes on extra services, period versus maximum deadline, and expenses (decision 24)
+# v2.2: notes on the account number and on deductions at termination
+# v2.3: notes on the currency, periodic installments, and the client's approval response period
+PROMPT_VERSION = "pay-v2.3"
 
-# الأسئلة العامة (حقل واحد لكل عقد) وأسئلة كل دفعة
+# General questions (one answer per contract) and the questions asked for each installment
 GENERAL = [s for s in SPEC if not s[0].startswith("inst.") and s[0] != "other_terms"]
 INSTALLMENT = [s for s in SPEC if s[0].startswith("inst.") and s[0] != "inst.clause"]
 
 
 def _value(key: str, kind: str, options):
-    # late_effects قائمة خيارات حتى لو نوعها مكتوب «اختيار متعدد»
+    # late_effects is a list of options
     if key == "late_effects":
         return {"type": "array", "items": {"type": "string", "enum": options}}
     return value_schema(kind, options)
@@ -54,8 +58,8 @@ USER_PREFIX = "بنود الدفع:\n<<<\n"
 USER_SUFFIX = "\n>>>"
 
 
-if __name__ == "__main__":  # يطبع prompt.md: python -m extraction.pay.code.schema > extraction/pay/code/prompt.md
-    print(f"# تعليمات النموذج للدفع ({PROMPT_VERSION})\n")
-    print("> هذا الملف للقراءة فقط ويتولّد من spec.py و schema.py. أي تعديل يصير في spec.py ثم:")
+if __name__ == "__main__":  # writes prompt.md: python -m extraction.pay.code.schema > extraction/pay/code/prompt.md
+    print(f"# PAY system prompt ({PROMPT_VERSION})\n")
+    print("> Generated from spec.py and schema.py; do not edit by hand. After changing spec.py run:")
     print("> `python -m extraction.pay.code.schema > extraction/pay/code/prompt.md`\n")
     print("```text\n" + SYSTEM + "\n```")

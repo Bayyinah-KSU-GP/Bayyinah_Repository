@@ -17,6 +17,7 @@ obligations later in the contract.
 from __future__ import annotations
 
 import json
+import re
 import time
 
 from extraction.common import llm
@@ -47,7 +48,12 @@ def _parse(content: str):
     try:
         return json.loads(content, strict=False)
     except json.JSONDecodeError:
-        from json_repair import repair_json   # ImportError when not installed: the request counts as failed
+        try:
+            from json_repair import repair_json
+        except ImportError:
+            # Keep the original JSON error; a missing optional library must not
+            # masquerade as a provider outage.
+            raise
         return repair_json(content, return_objects=True)
 
 
@@ -59,22 +65,43 @@ def semantic_extract(text: str, client=None, model: str | None = None, retries: 
         {"role": "system", "content": spec.SYSTEM_PROMPT + spec.PROVIDER_PROMPT + spec.SERVICE_PROMPT},
         {"role": "user", "content": spec.make_user_message(text)},
     ])
+    # On retry, request the same fields with an explicit structured schema.
+    # Evidence verification below remains unchanged.
+    field_schema = {"type": "object", "properties": {
+        "value": {"type": "string"}, "status": {"type": "string", "enum": ["found", "missing", "blank", "needs_review"]},
+        "evidence": {"type": "string"}}, "required": ["value", "status", "evidence"], "additionalProperties": False}
+    properties = {field: field_schema for field in FIELDS}
+    for key, names in ((spec.PROVIDER_FIELD, ["value", "evidence"]),
+                       (spec.SERVICE_FIELD, ["value", "service", "evidence"])):
+        properties[key] = {"type": "object", "properties": {n: {"type": "string"} for n in names},
+                           "required": names, "additionalProperties": False}
+    structured = {"type": "json_schema", "json_schema": {"name": "contract_preamble", "strict": True,
+                  "schema": {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}}}
     error = None
     for attempt in range(retries):
+        request = dict(kw)
+        if attempt % 2 == 1:
+            request["response_format"] = structured
         try:
             try:
-                response = client.chat.completions.create(**kw, temperature=0)
+                response = client.chat.completions.create(**request, temperature=0)
             except Exception as e:  # some models do not accept temperature
                 if "temperature" not in str(e).lower():
                     raise
-                response = client.chat.completions.create(**kw)
+                response = client.chat.completions.create(**request)
             parsed = _parse(response.choices[0].message.content or "")
             if not isinstance(parsed, dict):
                 raise ValueError("Expected a JSON object with extraction fields")
-            if not all(k in parsed and isinstance(parsed[k], dict) for k in FIELDS):
-                raise ValueError("Missing or invalid field objects in model response")
+            if not any(isinstance(parsed.get(field), dict) for field in FIELDS):
+                raise ValueError("No recognizable preamble fields in response")
+            # A valid partial answer is still useful. Older/newer models may
+            # omit optional metadata; verification marks those fields for review
+            # rather than discarding every extracted party name.
+            for field in FIELDS:
+                if not isinstance(parsed.get(field), dict):
+                    parsed[field] = {"value": REVIEW, "status": "needs_review", "evidence": ""}
             return parsed, None
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:  # any failure of one attempt is retried
             error = type(e).__name__ + ": " + str(e)[:250]
             time.sleep(2 * (attempt + 1))
     return None, error
@@ -95,6 +122,37 @@ def verify_provider(raw: dict, text: str) -> dict:
         rec = record(spec.UNCLEAR, "needs_review", evidence, "evidence_not_verified")
     rec["evidence"] = checks.clean_evidence(rec["evidence_raw"])
     return rec
+
+
+_CLIENT_ROLE = re.compile(r"عميل|العميل|طالب\s+الخدم|مستفيد|جهة\s+طالبة|صاحب\s+العمل|المشتري|مستأجر|متلقي")
+_PROVIDER_ROLE = re.compile(r"مقدم\s+الخدم|مقدّم|مزود|مورد|مقاول|مستشار|منفذ|المنفذة|البائع|المؤجر|المدرب|مركز")
+
+
+def _side(role: str) -> str | None:
+    """'client', 'provider' or None for a role label; None when the label is unclear or matches both."""
+    text = normalize(role)
+    is_client, is_provider = bool(_CLIENT_ROLE.search(text)), bool(_PROVIDER_ROLE.search(text))
+    return "client" if is_client and not is_provider else "provider" if is_provider and not is_client else None
+
+
+def reconcile_provider(fields: dict, provider: dict, notes: list) -> dict:
+    """The provider answer and the two role labels come from separate answers. When the roles clearly say the
+    opposite of the provider answer (for example the first party is «العميل» but the provider is the first party),
+    one of them is wrong, so the provider is left for review instead of risking reversed parties in the report."""
+    if not isinstance(fields, dict) or provider.get("value") not in (spec.FIRST, spec.SECOND):
+        return provider
+    first = _side((fields.get("first_party_role") or {}).get("value", ""))
+    second = _side((fields.get("second_party_role") or {}).get("value", ""))
+    by_roles = (spec.FIRST if first == "provider" or second == "client" else
+                spec.SECOND if second == "provider" or first == "client" else None)
+    clash = (first == "provider" and second == "client" and provider["value"] != spec.FIRST) or \
+            (first == "client" and second == "provider" and provider["value"] != spec.SECOND)
+    if clash:
+        notes.append(f"Provider answer ({provider['value']}) contradicts the party roles; left for review")
+        rec = record(spec.UNCLEAR, "needs_review", provider.get("evidence_raw", ""), "contradicts_roles")
+        rec["evidence"] = provider.get("evidence", "")
+        return rec
+    return provider
 
 
 def verify_service(raw: dict, text: str) -> dict:
@@ -140,10 +198,11 @@ def extract(clauses: list[dict], input_type: str = "pdf", client=None, model: st
     fields = checks.verify_model_fields(raw, text)
     fields = checks.finalize_fields(None, fields, notes)
     service = verify_service(raw, text)
+    provider = reconcile_provider(fields, verify_provider(raw, text), notes)
     if len(text) > spec.MAX_CHARS:
         notes.append(f"Contract text longer than {spec.MAX_CHARS} characters; only the first part was read")
     return {"status": "ok", "version": spec.VERSION, "fields": fields,
-            "provider_party": verify_provider(raw, text), "service_stated": service,
+            "provider_party": provider, "service_stated": service,
             "risks": preamble_risks(service), "notes": notes}
 
 

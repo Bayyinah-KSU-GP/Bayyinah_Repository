@@ -6,18 +6,20 @@ Information extraction and risk detection for termination clauses. Method: [`ext
 
 | File | Contents |
 |---|---|
-| `end_experiment.ipynb` | Experiment notebook, version v1 (gpt-6.1-sol) |
-| `end_gold.xlsx` | Reference answers, written before the model run |
-| `end_results_v1.xlsx` | Results of v1: feasibility sheet, risks, field errors, raw outputs |
+| `experiments/end_experiment_v1.ipynb` | Experiment notebook, version v1 (gpt-6.1-sol) |
+| `experiments/end_gold.xlsx` | Reference answers, written before the model run |
+| `experiments/end_results_v1.xlsx` | Results of v1: feasibility sheet, risks, field errors, raw outputs |
 | `code/` | Module used by the application, evaluation script (`eval.py`) and reference answers in JSON (`gold/`) |
 
 ## Version used in the application
 
-`end_experiment.ipynb` (v1). The module in `code/` keeps the notebook's question cell (`spec.py`) and risk-rule cell (`risks.py`) unchanged and runs them through `../common/notebook_category.py`; `tests/test_categories.py` checks that the system prompt and schema are identical to the notebook's and that the rules applied to the reference answers reproduce the expected risks. One change after conversion: END-R02 is shown as an alert, matching the taxonomy; the rule itself is unchanged.
+`experiments/end_experiment_v1.ipynb` (v1). The module in `code/` keeps the notebook's question cell (`spec.py`) and risk-rule cell (`risks.py`) unchanged and runs them through `../common/notebook_category.py`; `tests/test_categories.py` checks that the system prompt and schema are identical to the notebook's and that the rules applied to the reference answers reproduce the expected risks. One change after conversion: END-R02 is shown as an alert, matching the taxonomy; the rule itself is unchanged.
 
 ## Evaluation
 
-`end_results_v1.xlsx`: gpt-6.1-sol, 11 units: 8 validation-set contracts and 3 units written by the team (T01, T02, T03; authored text, not from the test set). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
+### Experiment notebook v1 (the version used in the application)
+
+`experiments/end_results_v1.xlsx`: gpt-6.1-sol, 11 units: 8 validation-set contracts and 3 units written by the team (T01, T02, T03; authored text, not from the test set). Reference answers were written before the model run. The questions and rules were developed on the same contracts, so the results show feasibility rather than performance on unseen contracts.
 
 | Field | Accuracy |
 |---|---|

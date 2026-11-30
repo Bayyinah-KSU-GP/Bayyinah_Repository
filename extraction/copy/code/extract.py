@@ -1,11 +1,10 @@
-"""Unified interface for COPY: extract(contract) → {fields, risks, ...} (same shape as the other categories).
-The model decides the risks, as in the notebook (extraction/common/model_risks.py)."""
+"""Unified interface for COPY: extract(contract) → {fields, risks, ...} (same shape as PAY)."""
 from __future__ import annotations
 
-from extraction.common.model_risks import ModelRiskCategory
-from extraction.copy.code import spec
+from extraction.common.notebook_category import NotebookCategory
+from extraction.copy.code import risks, spec
 
-ENGINE = ModelRiskCategory(spec)
+ENGINE = NotebookCategory(spec, risks)
 CATEGORY = ENGINE.category
 PROMPT_VERSION = ENGINE.prompt_version
 

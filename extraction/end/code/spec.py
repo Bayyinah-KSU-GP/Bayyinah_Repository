@@ -1,10 +1,10 @@
-"""END questions — converted from end_experiment.ipynb without changes to the questions, notes, rules text
+"""END questions — converted from end_experiment_v1.ipynb without changes to the questions, notes, rules text
 or the schema and system prompt the notebook builds (only print lines removed).
 tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the notebook's.
 """
 CATEGORY = 'END'
 VERSION = 'v1'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 EVIDENCE_IN_CLAUSE = True  # the notebook checks the quote inside the cited clause
 
 SPEC = [
@@ -41,6 +41,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 لا تدرج أرقام حسابات أو بيانات هوية.
 '''
 
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 

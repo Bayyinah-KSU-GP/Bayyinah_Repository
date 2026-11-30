@@ -4,7 +4,7 @@ tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the note
 """
 CATEGORY = 'CONF'
 VERSION = 'v2'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
 SPEC = [
  ('conf_parties', 'من الأطراف الملزمة صراحةً بالسرية؟', 'اختيار',
@@ -32,7 +32,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. إذا أحال البند لاتفاقية أخرى ولم تتوفر تفاصيلها، اختر غير واضح بسبب إحالة عندما يمنع ذلك تحديد الاستثناءات.
 6. لا تنسخ بيانات هوية أو حسابات بنكية.
 '''
-# ———— بقية بناء التعليمات والـ schema من قالب أفنان كما هي ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):

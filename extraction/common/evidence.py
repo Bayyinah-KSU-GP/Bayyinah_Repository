@@ -1,6 +1,7 @@
-"""حماية الدليل: نتأكد إن العبارة اللي نقلها النموذج موجودة فعلًا في نص البنود.
+"""Evidence check: the quote the model gave must be found in the clause text.
 
-إذا خطر يعتمد على «وجود شي في النص» وطلع دليله مو موجود، الخطر يصير «يحتاج مراجعة» بدل «موجود».
+When a risk rests on something stated in the text and its quote is not found, the risk is marked «يحتاج مراجعة»
+instead of «موجود».
 """
 from __future__ import annotations
 
@@ -9,7 +10,8 @@ import unicodedata
 
 
 def norm(s: str) -> str:
-    """توحيد الكتابة: يشيل التشكيل والتطويل، يوحّد الألف والياء والتاء المربوطة، ويشيل الرموز."""
+    """Arabic normalization: removes diacritics and tatweel, unifies alef forms, ya and ta marbuta, and replaces
+    punctuation with spaces."""
     s = unicodedata.normalize("NFKC", str(s))
     s = re.sub(r"[ً-ْـ]", "", s)
     s = re.sub("[إأآا]", "ا", s).replace("ى", "ي").replace("ة", "ه")
@@ -17,16 +19,16 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-# فواصل ممكن النموذج يستخدمها لما يجمع عبارات من أكثر من مكان (سطر جديد، «…»، «...»، «|»)
+# Separators the model may use when it joins passages from several places (new line, «…», «...», «|»)
 _PARTS = re.compile(r"\n+|…|\.\.\.+|\|")
-_MIN_PART = 3  # أجزاء أقصر من كذا (بعد التوحيد) ما تُفحص لحالها، مثل «1-»
+_MIN_PART = 3  # shorter parts (after normalization), such as «1-», are not checked on their own
 
 
 def found(evidence: str, source_text: str) -> bool:
-    """True إذا الدليل غير فاضي وموجود حرفيًا (بعد التوحيد) في النص.
+    """True when the quote is not empty and is found verbatim (after normalization) in the text.
 
-    إذا النموذج جمع عبارات من أكثر من بند (مفصولة بسطر جديد أو «…»)، الدليل يُقبل
-    إذا كل جزء منه موجود حرفيًا في النص. ولازم يكون فيه جزء واحد على الأقل يُفحص.
+    When the model joined passages from several clauses (separated by a new line or «…»), the quote is accepted
+    if every part is found verbatim in the text; at least one part must be long enough to check.
     """
     if not str(evidence).strip():
         return False

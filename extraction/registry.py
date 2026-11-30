@@ -1,13 +1,18 @@
-"""سجل الفئات: نقطة الدمج الوحيدة بين التصنيف والاستخراج.
+"""Category registry: the single connection point between classification and extraction.
 
-كل فئة تضيف سطرًا هنا لما تجهز. الدالة run_contract تاخذ بنود العقد مع تصنيفها،
-وتجمع بنود كل فئة، وتشغّل استخراجها، وترجع النتائج كلها بالشكل الموحد.
+run_contract takes the contract's clauses with their predicted categories, groups the clauses of each category,
+runs every registered category and returns all results in the unified shape.
 """
 from __future__ import annotations
 
 from importlib import import_module
+import logging
+import os
+import time
 
-# رمز الفئة ← مسار الموديول اللي فيه extract(contract)
+_LOG = logging.getLogger(__name__)
+
+# category code -> module that provides extract(contract)
 CATEGORIES: dict[str, str] = {
     "PAY": "extraction.pay.code.extract",
     "CHG": "extraction.chg.code.extract",
@@ -26,7 +31,8 @@ CATEGORIES: dict[str, str] = {
 
 
 def group_by_category(contract_id: str, clauses: list[dict]) -> dict[str, dict]:
-    """clauses: [{"id", "text", "labels": ["PAY", "TIME"]}] ← من المصنّف. البند ممكن يروح لأكثر من فئة."""
+    """clauses: [{"id", "text", "labels": ["PAY", "TIME"]}] from the classifier; a clause may belong to several
+    categories."""
     groups: dict[str, dict] = {}
     for c in clauses:
         for lab in c.get("labels", []):
@@ -41,22 +47,54 @@ def spec_of(category: str):
 
 
 def run_contract(contract_id: str, clauses: list[dict], **kw) -> dict[str, dict]:
-    """يشغّل استخراج كل فئة جاهزة. الفئات اللي ما لها بنود في العقد ترجع نتيجة فاضية
-    (عشان أخطار «البند المفقود» تقدر تنحسب).
-    الفئات تشتغل بالتوازي (طلب واحد لكل فئة)، فوقت التحليل تقريبًا وقت أبطأ فئة، مو مجموعها."""
+    """Runs every registered category. A category with no clause in the contract returns an empty result.
+    Categories run in parallel (one request each), so the time is about that of the slowest category."""
     from concurrent.futures import ThreadPoolExecutor
 
     groups = group_by_category(contract_id, clauses)
     modules = {cat: import_module(module) for cat, module in CATEGORIES.items()}
 
+    # Retry failed categories independently; successful category outputs are never rerun.
+    try:
+        max_attempts = min(5, max(1, int(os.getenv("BAYYINAH_CATEGORY_ATTEMPTS", "3"))))
+    except ValueError:
+        max_attempts = 3
+
     def run(cat):
         contract = groups.get(cat, {"contract_id": contract_id, "clauses": []})
-        try:
-            return modules[cat].extract(contract, **kw)
-        except Exception as exc:  # one category failing must not stop the others
-            return {"category": cat, "contract_id": contract_id, "fields": None, "risks": [],
-                    "error": f"خطأ أثناء تحليل الفئة: {type(exc).__name__}"}
+        # Do not call the provider for categories with no classified clauses.
+        if not contract["clauses"]:
+            return {"category": cat, "contract_id": contract_id, "fields": None,
+                    "risks": [], "error": "لا توجد بنود من هذه الفئة في العقد"}
+        last_result = None
+        for attempt in range(max_attempts):
+            try:
+                result = modules[cat].extract(contract, **kw)
+                if not isinstance(result, dict):
+                    raise TypeError("Category extractor returned a non-dictionary result")
+                if not result.get("error") and result.get("fields") is not None:
+                    return result
+                last_result = result
+                _LOG.warning("Category %s extraction attempt %d unsuccessful: %s",
+                             cat, attempt + 1, result.get("error", "missing fields"))
+            except Exception as exc:  # failures must not stop other categories
+                _LOG.exception("Category %s extraction attempt %d raised %s", cat, attempt + 1, type(exc).__name__)
+                last_result = {"category": cat, "contract_id": contract_id, "fields": None,
+                               "risks": [], "error": f"خطأ أثناء تحليل الفئة: {type(exc).__name__}"}
+            if attempt + 1 < max_attempts:
+                # Back off between category retries to ease transient rate limits.
+                time.sleep(min(12, 2 * (attempt + 1)))
+        _LOG.error("Category %s failed after %d attempts; other categories are preserved. Error: %s",
+                   cat, max_attempts, (last_result or {}).get("error"))
+        return last_result
 
-    with ThreadPoolExecutor(max_workers=max(1, len(CATEGORIES))) as pool:
+    # Bound concurrent provider calls to reduce bursts and intermittent throttling.
+    # Can be tuned without code changes; never exceed the registered categories.
+    try:
+        workers = int(os.getenv("BAYYINAH_EXTRACTION_WORKERS", "3"))
+    except ValueError:
+        workers = 3
+    workers = min(len(CATEGORIES), max(1, workers))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {cat: pool.submit(run, cat) for cat in CATEGORIES}
         return {cat: f.result() for cat, f in futures.items()}

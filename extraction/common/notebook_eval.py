@@ -93,7 +93,10 @@ def compare(engine, units: list, gold: dict, results: dict, aliases: dict | None
             rep["risks"]["correct"] += (c in exp) and pred
             rep["risks"]["false_alarm"] += (c not in exp) and pred
             rep["risks"]["missed"] += (c in exp) and not pred
-    rate = lambda x: round(x[0] / x[1], 3) if x[1] else None  # noqa: E731
+
+    def rate(x):
+        return round(x[0] / x[1], 3) if x[1] else None
+
     return {src: {"field_accuracy": rate(r["fields"]), "evidence_found": rate(r["evidence"]), "risks": r["risks"]}
             for src, r in report.items()}
 

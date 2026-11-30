@@ -7,7 +7,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "نعم",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D01-010": {
   "warranty": "لا",
@@ -17,7 +22,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "نعم",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "نعم",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": "R01"
  },
  "D02-023": {
   "warranty": "لا",
@@ -27,7 +37,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D03-008": {
   "warranty": "نعم",
@@ -37,7 +52,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D04-008": {
   "warranty": "لا",
@@ -47,7 +67,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D04-018": {
   "warranty": "لا",
@@ -57,7 +82,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D05-003": {
   "warranty": "لا",
@@ -67,7 +97,12 @@
   "penalty": "نعم",
   "cap": "نعم",
   "exclusion": "لا",
-  "penalty_value": "500 ريال عن كل يوم، بحد أقصى 10% من قيمة العقد"
+  "penalty_value": "500 ريال عن كل يوم، بحد أقصى 10% من قيمة العقد",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D05-006": {
   "warranty": "نعم",
@@ -77,7 +112,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D05-016": {
   "warranty": "نعم",
@@ -87,7 +127,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D08-004": {
   "warranty": "لا",
@@ -97,7 +142,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D08-007": {
   "warranty": "لا",
@@ -107,7 +157,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "نعم",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": 7,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": "R02"
  },
  "D10-014": {
   "warranty": "نعم",
@@ -117,7 +172,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D10-021": {
   "warranty": "لا",
@@ -127,7 +187,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D10-028": {
   "warranty": "لا",
@@ -137,7 +202,12 @@
   "penalty": "نعم",
   "cap": "نعم",
   "exclusion": "لا",
-  "penalty_value": "وفق الشروط الخاصة، وبحد أقصى 10% من قيمة العقد"
+  "penalty_value": "وفق الشروط الخاصة، وبحد أقصى 10% من قيمة العقد",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D10-029": {
   "warranty": "لا",
@@ -147,7 +217,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D10-033": {
   "warranty": "لا",
@@ -157,7 +232,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D10-041": {
   "warranty": "لا",
@@ -167,7 +247,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": 30,
+  "compensation_right_forfeited_on_late_claim": "نعم",
+  "expected_risks": "R03"
  },
  "D10-051": {
   "warranty": "لا",
@@ -177,7 +262,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D13-015": {
   "warranty": "لا",
@@ -187,7 +277,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D13-016": {
   "warranty": "لا",
@@ -197,7 +292,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D13-017": {
   "warranty": "لا",
@@ -207,7 +307,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D13-020": {
   "warranty": "لا",
@@ -217,7 +322,12 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "نعم",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  },
  "D13-021": {
   "warranty": "لا",
@@ -227,6 +337,11 @@
   "penalty": "لا",
   "cap": "لا",
   "exclusion": "لا",
-  "penalty_value": "غير مذكور"
+  "penalty_value": "غير مذكور",
+  "compensation_waiver_on_termination_or_breach": "لا",
+  "waiver_scope_clearly_limited": "لا",
+  "damage_claim_deadline_days": null,
+  "compensation_right_forfeited_on_late_claim": "لا",
+  "expected_risks": ""
  }
 }

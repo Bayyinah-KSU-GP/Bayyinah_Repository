@@ -43,6 +43,19 @@ def _labels(spec) -> dict:
     return {k: q for k, q, t, o in spec.SPEC if "." not in k and t != "قائمة نصوص"}
 
 
+NOT_STATED = "غير مذكور في العقد"
+EXPLICIT_NO = "لا (منصوص عليه صراحة)"
+
+
+def _is_yes_no(spec, key: str) -> bool:
+    """A yes/no question with no «غير مذكور» option: the model can only say «لا» both when the contract denies it
+    and when the contract says nothing, and a quote is what tells the two apart."""
+    for k, _q, _t, options in getattr(spec, "SPEC", []):
+        if k == key:
+            return bool(options) and set(options) <= {"نعم", "لا"}
+    return False
+
+
 def build_fields(fields: dict | None, spec) -> list[dict]:
     warn = getattr(spec, "WARN", {})
     out = []
@@ -53,8 +66,16 @@ def build_fields(fields: dict | None, spec) -> list[dict]:
         raw_value = f["value"]
         display_values = getattr(spec, "DISPLAY_VALUES", {}).get(key, {})
         value = format_value(display_values.get(raw_value, raw_value)) if isinstance(raw_value, str) else format_value(raw_value)
+        is_warn = value in warn.get(key, ())
+        evidence = f.get("evidence") or ""
+        if raw_value == [] and not str(evidence).strip() and any(
+            k == key and t == "اختيار متعدد" for k, _q, t, _o in spec.SPEC
+        ):
+            value = "لم يُذكر في العقد"
+        if raw_value == "لا" and _is_yes_no(spec, key):
+            value = EXPLICIT_NO if str(evidence).strip() else NOT_STATED
         out.append({"key": key, "label": label, "value": value, "clause": f.get("clause") or "",
-                    "evidence": f.get("evidence") or "", "warn": value in warn.get(key, ())})
+                    "evidence": evidence, "warn": is_warn})
     return out
 
 
