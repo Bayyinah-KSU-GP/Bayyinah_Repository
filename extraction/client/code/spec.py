@@ -4,7 +4,7 @@ tests/test_categories.py checks that SYSTEM and SCHEMA are identical to the note
 """
 CATEGORY = 'CLIENT'
 VERSION = 'v3'
-MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL); notebook model: gpt-6.1-sol
+MODEL = None  # None = the application default (BAYYINAH_LLM_MODEL)
 
 SPEC = [
     ('client_information', 'هل يلزم العقد العميل بتقديم معلومات أو بيانات أو مستندات أو مواد لازمة لتنفيذ الخدمة؟', 'اختيار',
@@ -24,7 +24,7 @@ NOTES = {
     'client_delay': 'لا تستنتج تمديد المواعيد من قواعد قانونية خارج النص؛ اعتمد على صياغة العقد فقط.',
 }
 
-ITEMS_NAME = 'items'   # اسم القائمة إذا فيه أسئلة item.
+ITEMS_NAME = 'items'   # name of the list answer when there are item. questions
 
 RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEGORY}» لعقد خدمات سعودي واحد. البنود مرسلة مع بعض، وقبل كل بند رقمه بين قوسين مربعين مثل [X-001].
 القواعد العامة:
@@ -35,7 +35,7 @@ RULES_TXT = f'''أنت تستخرج معلومات من بنود فئة «{CATEG
 5. لا تكتب رقم أي حساب بنكي أو آيبان أو هوية في أي خانة أبدًا.
 '''
 
-# ———— لا تعدّلين تحت هذا الخط ————
+# ---- request and schema built from the questions above ----
 GEN = [s for s in SPEC if not s[0].startswith('item.')]
 ITM = [s for s in SPEC if s[0].startswith('item.')]
 def vtype(t, o):
