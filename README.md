@@ -119,7 +119,7 @@ As stated in the report's Generative AI Use Disclosure, the following code was w
 
 | File | Tool | Use |
 |---|---|---|
-| `app/backend/engine/contract_splitter_v3_8.py` | ChatGPT | Suggested fixes for splitting the preamble and the signature lines (changes from v3.7 to v3.8) |
+| `app/backend/engine/contract_splitter_v3_8.py` | ChatGPT (GPT-6) | Suggested fixes for splitting the preamble and the signature lines (changes from v3.7 to v3.8) |
 | `app/backend/measure_cost.py` | Claude (Claude Opus 5.5) | Script that measures the time and token usage of each analysis |
 | `app/backend/findings.py` (`reconcile_categories`, service obligation rule) | Claude (Claude Opus 5.5) | Rule that adds the scope of work category to clauses of the form «يلتزم الطرف الثاني بـ…» |
 | Classifier files | Claude (Claude Opus 5.5) | Listed in [`classifier/README.md`](classifier/README.md) |
