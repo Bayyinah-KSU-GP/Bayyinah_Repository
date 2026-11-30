@@ -1,0 +1,38 @@
+{
+ "configuration": {
+  "loss": "bce",
+  "learning_rate": 5e-05,
+  "batch_size": 8,
+  "saudi_weight": 3
+ },
+ "epoch": 11,
+ "training_schedule": "train with the MAX_EPOCHS=20 learning-rate schedule and stop after epoch 11, as in cross-validation",
+ "test_threshold": 0.5,
+ "threshold_rule": {
+  "nested_mean_at_fixed": 0.7682867845973931,
+  "nested_mean_at_tuned": 0.7641399008298045,
+  "min_gain": 0.01,
+  "tuned_adopted": false
+ },
+ "development_estimate": {
+  "metric": "micro_f1",
+  "mean_over_9_runs_at_fixed_threshold": 0.7682867845973931,
+  "sd_over_seeds": 0.012197092579854232,
+  "min_run": 0.7377777777777778,
+  "nested_tuned_threshold_mean": 0.7641399008298045,
+  "macro_f1_at_fixed_threshold": 0.7707760279361925
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "model": "nlpaueb/legal-bert-base-uncased",
+ "data_sha256": {
+  "bayyinah_train_v2_split.csv": "655d43532979b6af2dd3234ad2e74f9359ee608a9dab3824d57d24805c694dc0",
+  "saudi_val_text.csv": "d6b97dffb24c4ce46131ce28bdf27525dc24d4b4cb7d6f7c12b3d0d131eb9443",
+  "saudi_val_gold.csv": "a632010147182f7bab10b4f6e0d8e1eace9cc48352ff7503c740d08b4d2ef0f8",
+  "saudi_folds.csv": "829887b5aa69009d8c43010c359b2aca82e6d08fe5c11115453aceb551d65754"
+ },
+ "decided_at": "2026-11-23_01-27-05"
+}

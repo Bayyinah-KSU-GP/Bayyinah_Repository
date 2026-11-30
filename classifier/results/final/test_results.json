@@ -1,0 +1,143 @@
+{
+ "summary": [
+  {
+   "model": "bayyinah",
+   "seeds": 3,
+   "threshold": 0.5,
+   "micro_f1": 0.6802626556421562,
+   "micro_f1_sd": 0.021704471818246373,
+   "micro_f1_min": 0.6598639455782312,
+   "micro_f1_max": 0.7030716723549488,
+   "macro_f1": 0.6274339120241615,
+   "micro_f1_13": 0.683075142341285,
+   "micro_f1_seed1": 0.6598639455782312,
+   "micro_f1_seed2": 0.6778523489932886,
+   "micro_f1_seed3": 0.7030716723549488
+  },
+  {
+   "model": "ledgar_only",
+   "seeds": 3,
+   "threshold": 0.5,
+   "micro_f1": 0.60574652719825,
+   "micro_f1_sd": 0.014965560481113103,
+   "micro_f1_min": 0.5886524822695035,
+   "micro_f1_max": 0.6164874551971327,
+   "macro_f1": 0.5191649937739111,
+   "micro_f1_13": 0.6285232657951377,
+   "micro_f1_seed1": 0.5886524822695035,
+   "micro_f1_seed2": 0.6120996441281139,
+   "micro_f1_seed3": 0.6164874551971327
+  },
+  {
+   "model": "svm",
+   "seeds": 1,
+   "threshold": 0.5,
+   "micro_f1": 0.5144927536231884,
+   "micro_f1_sd": 0.0,
+   "micro_f1_min": 0.5144927536231884,
+   "micro_f1_max": 0.5144927536231884,
+   "macro_f1": 0.502324786517774,
+   "micro_f1_13": 0.551440329218107,
+   "micro_f1_seed1": 0.5144927536231884,
+   "micro_f1_seed2": NaN,
+   "micro_f1_seed3": NaN
+  },
+  {
+   "model": "majority_class",
+   "seeds": 1,
+   "threshold": 0.5,
+   "micro_f1": 0.2265625,
+   "micro_f1_sd": 0.0,
+   "micro_f1_min": 0.2265625,
+   "micro_f1_max": 0.2265625,
+   "macro_f1": 0.03186813186813187,
+   "micro_f1_13": 0.23015873015873015,
+   "micro_f1_seed1": 0.2265625,
+   "micro_f1_seed2": NaN,
+   "micro_f1_seed3": NaN
+  }
+ ],
+ "significance": [
+  {
+   "comparison": "bayyinah vs ledgar_only",
+   "bayyinah_seed": 1,
+   "other_seed": 1,
+   "difference": 0.07121146330872774,
+   "p_value": 0.032396760323967606,
+   "significant": true
+  },
+  {
+   "comparison": "bayyinah vs svm",
+   "bayyinah_seed": 1,
+   "other_seed": 1,
+   "difference": 0.1453711919550429,
+   "p_value": 9.999000099990002e-05,
+   "significant": true
+  },
+  {
+   "comparison": "bayyinah vs ledgar_only",
+   "bayyinah_seed": 2,
+   "other_seed": 2,
+   "difference": 0.0657527048651747,
+   "p_value": 0.047995200479952004,
+   "significant": true
+  },
+  {
+   "comparison": "bayyinah vs svm",
+   "bayyinah_seed": 2,
+   "other_seed": 1,
+   "difference": 0.16335959537010025,
+   "p_value": 9.999000099990002e-05,
+   "significant": true
+  },
+  {
+   "comparison": "bayyinah vs ledgar_only",
+   "bayyinah_seed": 3,
+   "other_seed": 3,
+   "difference": 0.08658421715781617,
+   "p_value": 0.004299570042995701,
+   "significant": true
+  },
+  {
+   "comparison": "bayyinah vs svm",
+   "bayyinah_seed": 3,
+   "other_seed": 1,
+   "difference": 0.18857891873176047,
+   "p_value": 9.999000099990002e-05,
+   "significant": true
+  }
+ ],
+ "verdicts": {
+  "bayyinah vs ledgar_only": "significant (p < alpha for every seed)",
+  "bayyinah vs svm": "significant (p < alpha for every seed)"
+ },
+ "nfr05": {
+  "rule": "met if the mean test micro-F1 of the Bayyinah classifier over its three seeds is higher than the test micro-F1 of TF-IDF + linear SVM",
+  "bayyinah_mean_micro_f1": 0.6802626556421562,
+  "svm_micro_f1": 0.5144927536231884,
+  "met": true
+ },
+ "svm_identical_across_seeds": true,
+ "test_clauses": 101,
+ "test_contracts": 6,
+ "overlap_with_training": {
+  "ledgar": 0,
+  "saudi_development": 0,
+  "shared_contracts": []
+ },
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.1",
+  "sklearn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "NVIDIA A100-SXM4-40GB"
+ },
+ "test_sha256": {
+  "saudi_test_text.csv": "f6fd9c89663e614eec192e5192929e5960e1aa7b0699a436330489484e5c58b8",
+  "saudi_test_gold.csv": "5829e3361c1774f966bebc29001ab15a4681c3b328f93355169407ee13f192ba"
+ },
+ "scored_at": "2026-11-24_01-28-32"
+}

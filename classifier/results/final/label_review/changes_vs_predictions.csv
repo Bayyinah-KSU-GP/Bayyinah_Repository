@@ -1,0 +1,30 @@
+id,before,after,label_errors_change,effect
+T01-002,SCOPE,OTHER,2.0,away from predictions
+T01-009,SCOPE,CLIENT,0.0,no effect
+T01-010,SCOPE,CLIENT,2.0,away from predictions
+T01-011,SCOPE,CLIENT,2.0,away from predictions
+T01-012,SCOPE,CLIENT,2.0,away from predictions
+T01-016,CHG;SCOPE,SCOPE,-1.0,toward predictions
+T01-019,IP,SCOPE,-1.3333333333333333,toward predictions
+T08-006,CHG;PAY,SCOPE,-3.0,toward predictions
+T03-004,CLIENT;PAY,PAY,-1.0,toward predictions
+T01-024,CLIENT;END;PAY,CHG;PAY;CLIENT,-1.3333333333333333,toward predictions
+T01-025,END;PAY,END;PAY;CLIENT,1.0,away from predictions
+T03-020,CLIENT;PAY;TIME;END,END;PAY;CLIENT,-1.0,toward predictions
+T08-008,CHG;END;PAY,END;PAY;CLIENT,0.0,no effect
+T03-021,END;PAY;TIME,END;PAY,-1.0,toward predictions
+T03-029,CONF;IP,IP,-1.0,toward predictions
+T01-023,CLIENT;END;PAY,END;PAY,-1.0,toward predictions
+T03-018,CLIENT;END;PAY,END;PAY,-1.0,toward predictions
+T03-027,CLIENT,PAY,-2.0,toward predictions
+T06-006,LIAB;PAY,PAY,-1.0,toward predictions
+T06-009,DISP;END;PAY,END;PAY,-1.0,toward predictions
+T04-007,END;LIAB,LIAB,-1.0,toward predictions
+T03-028,CLIENT;TIME,CLIENT;SCOPE,-1.3333333333333333,toward predictions
+T06-012,CONF;SCOPE;IP,CONF;IP,-1.0,toward predictions
+T08-007,CHG;PAY,IP,-3.0,toward predictions
+T04-004,SCOPE,SCOPE;CHG,-0.3333333333333333,toward predictions
+T05-003,SCOPE,SCOPE;CHG,0.3333333333333333,away from predictions
+T04-005,CLIENT,CLIENT;CHG,0.3333333333333333,away from predictions
+T05-005,TIME,TIME;CLIENT,1.0,away from predictions
+T08-004,TIME,TIME;CLIENT,1.0,away from predictions

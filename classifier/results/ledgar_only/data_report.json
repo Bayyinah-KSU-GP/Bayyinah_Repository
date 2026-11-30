@@ -1,0 +1,27 @@
+{
+ "ledgar_train_clauses": 1901,
+ "saudi_dev_clauses": 265,
+ "saudi_fold_sizes": {
+  "1": 84,
+  "2": 88,
+  "3": 93
+ },
+ "token_lengths": {
+  "ledgar": {
+   "clauses": 1901,
+   "median": 114,
+   "p95": 369,
+   "max": 880,
+   "over_max_length": 23,
+   "over_max_length_pct": 1.2
+  },
+  "saudi": {
+   "clauses": 265,
+   "median": 41,
+   "p95": 121,
+   "max": 289,
+   "over_max_length": 0,
+   "over_max_length_pct": 0.0
+  }
+ }
+}

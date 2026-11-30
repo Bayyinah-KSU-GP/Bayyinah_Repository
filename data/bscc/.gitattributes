@@ -1,0 +1,2 @@
+# keep data files byte-for-byte (their SHA-256 is recorded in the run files)
+* -text

@@ -1,0 +1,18 @@
+{
+ "metric": "micro_f1",
+ "threshold": 0.5,
+ "configurations": 100,
+ "confirm_top_k": 5,
+ "sent_to_confirmation": [
+  "bce_lr4e-05_bs4_w5_s1",
+  "bce_lr5e-05_bs4_w5_s1",
+  "bce_lr5e-05_bs8_w3_s1",
+  "bce_lr4e-05_bs8_w3_s1",
+  "bce_lr5e-05_bs8_w1_s1"
+ ],
+ "best": 0.7828498073657381,
+ "gap_first_to_last_selected": 0.003597631709856941,
+ "mean_fold_sd_of_selected": 0.019670853670165318,
+ "median": 0.7539802382232499,
+ "worst": 0.6968636189899252
+}

@@ -1,0 +1,9 @@
+{
+ "gain": -0.008,
+ "min_gain": 0.01,
+ "chosen_loss": "bce",
+ "gpu": "NVIDIA L4",
+ "mean_minutes_per_run": 7.9,
+ "peak_gpu_memory_gb": 4.66,
+ "grid_hours_lower_bound": 43.0
+}

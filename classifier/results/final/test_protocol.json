@@ -1,0 +1,75 @@
+{
+ "selections": {
+  "bayyinah": {
+   "configuration": {
+    "loss": "bce",
+    "learning_rate": 5e-05,
+    "batch_size": 8,
+    "saudi_weight": 3
+   },
+   "epoch": 11,
+   "test_threshold": 0.5
+  },
+  "ledgar_only": {
+   "configuration": {
+    "loss": "bce",
+    "learning_rate": 5e-05,
+    "batch_size": 16,
+    "saudi_weight": 0
+   },
+   "epoch": 15,
+   "test_threshold": 0.5
+  }
+ },
+ "svm": {
+  "saudi_weight": 2,
+  "ngram_range": [
+   1,
+   1
+  ],
+  "min_df": 2,
+  "max_features": 20000,
+  "C": 0.1,
+  "loss": "squared_hinge",
+  "class_weight": "balanced",
+  "max_iter": 50000,
+  "threshold": 0.5,
+  "n_stop_words": 198,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "majority_class": "most frequent category among the 265 Saudi development clauses",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "deploy_seed": 1,
+ "metric": "micro-F1 over 13 categories + OTHER (LexGLUE scoring, as in Notebook 1)",
+ "nfr05_rule": "met if the mean test micro-F1 of the Bayyinah classifier over its three seeds is higher than the test micro-F1 of TF-IDF + linear SVM",
+ "significance": {
+  "test": "paired approximate randomisation on micro-F1, clause-level swaps, two-sided",
+  "permutations": 10000,
+  "alpha": 0.05,
+  "random_seed": 0,
+  "comparisons": [
+   "bayyinah vs ledgar_only (same seed)",
+   "bayyinah vs svm (each seed)"
+  ],
+  "rule": "a difference is significant only if p < alpha for all three seeds"
+ },
+ "test_sha256": {
+  "saudi_test_text.csv": "f6fd9c89663e614eec192e5192929e5960e1aa7b0699a436330489484e5c58b8",
+  "saudi_test_gold.csv": "5829e3361c1774f966bebc29001ab15a4681c3b328f93355169407ee13f192ba"
+ },
+ "data_sha256": {
+  "bayyinah_train_v2_split.csv": "655d43532979b6af2dd3234ad2e74f9359ee608a9dab3824d57d24805c694dc0",
+  "saudi_val_text.csv": "d6b97dffb24c4ce46131ce28bdf27525dc24d4b4cb7d6f7c12b3d0d131eb9443",
+  "saudi_val_gold.csv": "a632010147182f7bab10b4f6e0d8e1eace9cc48352ff7503c740d08b4d2ef0f8",
+  "saudi_folds.csv": "829887b5aa69009d8c43010c359b2aca82e6d08fe5c11115453aceb551d65754"
+ },
+ "written_at": "2026-11-24_01-13-11"
+}

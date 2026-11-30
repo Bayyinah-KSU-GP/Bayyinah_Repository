@@ -1,0 +1,112 @@
+{
+ "stage": "confirm",
+ "saved_at": "2026-11-22_22-13-24",
+ "config": {
+  "MODEL_NAME": "nlpaueb/legal-bert-base-uncased",
+  "CATEGORIES": [
+   "SCOPE",
+   "PAY",
+   "TIME",
+   "CHG",
+   "END",
+   "CLIENT",
+   "REL",
+   "CONF",
+   "IP",
+   "LIAB",
+   "DISP",
+   "LAW",
+   "COPY"
+  ],
+  "MAX_LENGTH": 512,
+  "LEDGAR_TRAIN_SPLITS": [
+   "train",
+   "val"
+  ],
+  "N_FOLDS": 3,
+  "MAX_EPOCHS": 20,
+  "WEIGHT_DECAY": 0.01,
+  "WARMUP_RATIO": 0.1,
+  "PRECISION": "bf16",
+  "LOSS": "bce",
+  "GRID_LEARNING_RATES": [
+   1e-05,
+   2e-05,
+   3e-05,
+   4e-05,
+   5e-05
+  ],
+  "GRID_BATCH_SIZES": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "GRID_SAUDI_WEIGHTS": [
+   1,
+   2,
+   3,
+   5,
+   10
+  ],
+  "GRID_SEED": 1,
+  "PILOT_LEARNING_RATE": 3e-05,
+  "PILOT_BATCH_SIZE": 16,
+  "PILOT_SAUDI_WEIGHT": 3,
+  "PILOT_SEEDS": [
+   1,
+   2
+  ],
+  "PILOT_LOSSES": [
+   "bce",
+   "pos_weight"
+  ],
+  "PILOT_MIN_GAIN": 0.01,
+  "CONFIRM_TOP_K": 5,
+  "CONFIRM_SEEDS": [
+   2,
+   3
+  ],
+  "THRESHOLD": 0.5,
+  "SCORE_OTHER_AS_LABEL": true,
+  "SELECTION_METRIC": "micro_f1",
+  "THRESHOLD_GRID": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "EVAL_BATCH_SIZE": 64
+ },
+ "environment": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "transformers": "5.22.1",
+  "sklearn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "data_sha256": {
+   "bayyinah_train_v2_split.csv": "655d43532979b6af2dd3234ad2e74f9359ee608a9dab3824d57d24805c694dc0",
+   "saudi_val_text.csv": "d6b97dffb24c4ce46131ce28bdf27525dc24d4b4cb7d6f7c12b3d0d131eb9443",
+   "saudi_val_gold.csv": "a632010147182f7bab10b4f6e0d8e1eace9cc48352ff7503c740d08b4d2ef0f8",
+   "saudi_folds.csv": "829887b5aa69009d8c43010c359b2aca82e6d08fe5c11115453aceb551d65754"
+  }
+ }
+}
