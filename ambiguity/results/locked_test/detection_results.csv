@@ -1,0 +1,7 @@
+﻿Method,Precision,Recall,F1 (ambiguous),F1 95% CI,F2,Macro-F1,Accuracy,PR-AUC,ROC-AUC
+Majority (all CLEAR),0.0,0.0,0.0,[0.00 – 0.00],0.0,0.457,0.842,,
+Lexicon only,0.571,0.25,0.348,[0.12 – 0.52],0.282,0.632,0.851,,
+Legal-BERT only — corrected translation,0.778,0.438,0.56,[0.41 – 0.74],0.479,0.749,0.891,0.676,0.911
+Hybrid — corrected translation (main result),0.615,0.5,0.552,[0.40 – 0.71],0.519,0.738,0.871,,
+Legal-BERT only — Azure translation,0.778,0.438,0.56,[0.41 – 0.74],0.479,0.749,0.891,0.672,0.91
+Hybrid — Azure translation,0.615,0.5,0.552,[0.40 – 0.71],0.519,0.738,0.871,,
