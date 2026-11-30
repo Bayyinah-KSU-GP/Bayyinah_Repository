@@ -59,3 +59,35 @@ def test_placeholder_or_arabic_key_is_not_configured(monkeypatch):
         assert not translate.configured()
     monkeypatch.setenv("AZURE_TRANSLATOR_KEY", "a1B2c3D4e5F6")
     assert translate.configured()
+
+
+def test_disk_cache_off_ignores_existing_file(monkeypatch, tmp_path):
+    monkeypatch.delenv("BAYYINAH_TRANSLATION_CACHE", raising=False)
+    path = tmp_path / "translations.json"
+    path.write_text('{"old": "old translation"}', encoding="utf-8")
+    before = path.read_bytes()
+    fake = Fake()
+    t = translate.Translator(fake, cache_file=path)
+    assert t.cache == {}
+    t.translate_texts(["test text"])
+    assert path.read_bytes() == before
+    assert len(fake.calls) == 1
+    translate.Translator(fake, cache_file=path).translate_texts(["test text"])
+    assert len(fake.calls) == 2
+
+
+def test_disk_cache_off_does_not_create_file(monkeypatch, tmp_path):
+    monkeypatch.setenv("BAYYINAH_TRANSLATION_CACHE", "off")
+    path = tmp_path / "cache" / "translations.json"
+    translate.Translator(Fake(), cache_file=path).translate_texts(["test text"])
+    assert not path.parent.exists()
+
+
+def test_disk_cache_on_reuses_saved_translation(monkeypatch, tmp_path):
+    monkeypatch.setenv("BAYYINAH_TRANSLATION_CACHE", "on")
+    path = tmp_path / "cache" / "translations.json"
+    fake = Fake()
+    translate.Translator(fake, cache_file=path).translate_texts(["test text"])
+    assert path.exists()
+    translate.Translator(fake, cache_file=path).translate_texts(["test text"])
+    assert len(fake.calls) == 1

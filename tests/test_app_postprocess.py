@@ -55,3 +55,24 @@ def test_filled_text_reports_nothing():
 def test_clean_file_name():
     assert postprocess.clean_file_name("‏عقد خدمات‏.pdf") == "عقد خدمات.pdf"
     assert postprocess.clean_file_name("��عقد�.pdf") == "عقد.pdf"
+
+
+def test_specific_blank_descriptions():
+    import postprocess
+    assert 'مدة التنفيذ' in postprocess.blank_description('بمدة لا تتجاوز (.....) يوما')
+    assert 'رقم الحساب البنكي' in postprocess.blank_description('في بنك / مصرف ......... رقم الحساب (........)')
+    assert 'القيمة الإجمالية' in postprocess.blank_description('(000,000)', source='قيمة الدراسات مجتمعة')
+    assert 'عناوين الدراسات' in postprocess.blank_description('وفقاً للعناوين التالية أ .......')
+
+
+def test_bracket_template_fields():
+    for field in ("المبلغ", "التاريخ", "اسم العميل", "المدة", "الرقم"):
+        assert postprocess.find_placeholders(f"القيمة [{field}] مطلوبة")
+    for text in ("خلال [15] يوماً", "الملحق [أ]", "[المبلغ 5000]", "[الرياض]"):
+        assert not postprocess.find_placeholders(text)
+
+def test_bracket_fields_in_build():
+    clauses = [{"clause_id": "C001", "type": "article", "title": "الدفع", "text": "يدفع العميل [المبلغ] ريال", "subclauses": []}]
+    out = postprocess.build(clauses)
+    assert len(out["units"]) == 1
+    assert out["unfilled"][0]["unit_id"] == "C001"

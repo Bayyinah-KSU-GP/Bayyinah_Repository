@@ -1,0 +1,3 @@
+هذان الاختباران كُتبا لبنية الاستخراج القديمة (spec.FIELDS وspec.RISKS وeval.compare وeval.reference_risks)،
+والاستخراج الجديد لفئات DISP وCOPY وLIAB صار يعمل عبر NotebookCategory وrisks.py، فلم تعد هذه الدوال موجودة.
+نُقلا هنا ولا يشغّلهما pytest. التغطية البديلة: tests/test_rule_categories.py وtests/test_e2e_smoke.py.

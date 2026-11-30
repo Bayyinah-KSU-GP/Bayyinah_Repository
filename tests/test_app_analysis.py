@@ -48,7 +48,7 @@ def test_fields_use_labels_skip_empty_and_mark_warnings():
     assert list(fields) == ["total_status", "total_amount", "currency", "late_effects"]  # LABELS order
     assert fields["total_status"]["label"] == "حالة المبلغ الإجمالي" and fields["total_status"]["warn"]
     assert fields["total_amount"]["value"] == "8,000" and not fields["total_amount"]["warn"]
-    assert fields["late_effects"]["value"] == "لا شيء" and fields["late_effects"]["warn"]
+    assert fields["late_effects"]["value"] == "لم يُذكر في العقد" and fields["late_effects"]["warn"]
 
 
 def test_lists_fall_back_between_keys_and_skip_empty_lists():
@@ -105,3 +105,17 @@ def test_analysis_statuses_and_order(monkeypatch):
     no_pay = {a["category"]: a["status"] for a in findings.build_analysis([{"unit_id": "C002.1", "categories": ["SCOPE"]}], {})}
     assert no_pay["SCOPE"] == "pending"
     assert all(no_pay[c] == "no_clauses" for c in registry.CATEGORIES)   # registered, no clause in the contract
+
+
+def test_empty_multiselect_display_across_registered_categories():
+    for code in registry.CATEGORIES:
+        spec = registry.spec_of(code)
+        for key, _, kind, options in spec.SPEC:
+            if kind != "اختيار متعدد" or key not in display._labels(spec):
+                continue
+            def shown(value, evidence=""):
+                return display.build_fields({key: _f(value, evidence=evidence)}, spec)[0]
+            assert shown([])["value"] == "لم يُذكر في العقد", (code, key)
+            assert shown([], "نص صريح ينفي الشرط")["value"] == "لا شيء"
+            assert shown([options[0]])["value"] == options[0]
+            assert shown([])["warn"] == ("لا شيء" in getattr(spec, "WARN", {}).get(key, ()))
