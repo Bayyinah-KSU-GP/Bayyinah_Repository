@@ -126,4 +126,4 @@ As stated in the report's Generative AI Use Disclosure, the following code was w
 
 ## Authors
 
-See [`AUTHORS`](AUTHORS).
+See [`AUTHORS.md`](AUTHORS.md).
