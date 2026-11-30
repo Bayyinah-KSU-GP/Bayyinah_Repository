@@ -30,6 +30,7 @@ Contract (PDF, TXT or pasted text)
 2. Translation             Arabic → English, for the classifier (Azure AI Translator)
    ▼
 3. Classification          Legal-BERT, multi-label: 13 categories or none
+   │                       ambiguity: Legal-BERT ensemble OR Arabic lexicon, with the ambiguity type
    ▼
 4. Extraction and risks    one generative AI request per category → rule-based risks with evidence;
    │                       contract parties from the full contract text
@@ -45,7 +46,7 @@ Contract (PDF, TXT or pasted text)
 | Server | FastAPI, Uvicorn |
 | PDF text extraction | PyMuPDF, fontTools, wordfreq |
 | OCR and translation | Azure AI Document Intelligence (`prebuilt-read`), Azure AI Translator |
-| Classification | PyTorch, Hugging Face Transformers, Legal-BERT (`nlpaueb/legal-bert-base-uncased`); trained on Kaggle |
+| Classification and ambiguity detection | PyTorch, Hugging Face Transformers, Legal-BERT (`nlpaueb/legal-bert-base-uncased`); classifier trained on Kaggle, ambiguity model on Google Colab |
 | Information extraction | OpenAI API (`gpt-6.1-sol`), structured JSON outputs |
 | Interface | React 19, Vite |
 | Experiments and data | Jupyter notebooks (Google Colab, Kaggle), pandas, openpyxl |
@@ -58,6 +59,7 @@ Contract (PDF, TXT or pasted text)
 | [`app/`](app/) | The application: API server ([`backend/`](app/backend/)) and web interface ([`frontend/`](app/frontend/)) |
 | [`preprocessing/`](preprocessing/) | PDF text extraction and OCR notebooks, and the previous clause splitter version |
 | [`classifier/`](classifier/) | Clause classifier: training notebooks, results, reports and model verification |
+| [`ambiguity/`](ambiguity/) | Ambiguity model: training notebook, results and model verification |
 | [`extraction/`](extraction/) | Information extraction and risk detection: one folder per category, and contract parties |
 | [`data/`](data/) | Validation and training data, and the legal knowledge (taxonomy) files |
 | [`docs/`](docs/) | Decision log and test-set lock log |
