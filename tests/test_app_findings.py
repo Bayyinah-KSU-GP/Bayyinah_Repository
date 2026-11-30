@@ -74,11 +74,15 @@ def test_covered_ids_exist_in_the_modules():
     from extraction.pay.code import risks as pay_risks
     from extraction.law.code import risks as law_risks
     from extraction.disp.code import risks as disp_risks
+    from extraction.ip.code import risks as ip_risks
+    from extraction.time.code import risks as time_risks
+    from extraction.cross_clause import RISKS as cross_risks
     produced = {
         risk[0]
-        for module in (client_risks, pay_risks, law_risks, disp_risks)
+        for module in (client_risks, pay_risks, law_risks, disp_risks, ip_risks, time_risks)
         for risk in module.RISKS.values()
     }
+    produced.update(cross_risks)
     for covered, by in findings.COVERED_BY.items():
         assert covered in produced and set(by) <= produced
 

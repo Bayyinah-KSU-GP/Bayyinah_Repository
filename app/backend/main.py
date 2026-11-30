@@ -430,6 +430,15 @@ def analyze(
         # Step 6: Information extraction and risk analysis.
         contract["extraction"], contract["categories"] = _extract(contract)
 
+        contract["parties"] = parties.result()
+
+        # Retry optional failed requests after category extraction.
+        contract["parties"] = _recover_parties(
+            contract["clauses"],
+            contract["input_type"],
+            contract["parties"],
+        )
+
         contract["analysis"] = _analysis(contract)
         try:
             from explain import risks as risk_explanations
@@ -440,15 +449,6 @@ def analyze(
         findings.link_blanks(
             contract["analysis"],
             contract.get("unfilled"),
-        )
-
-        contract["parties"] = parties.result()
-
-        # Retry optional failed requests after category extraction.
-        contract["parties"] = _recover_parties(
-            contract["clauses"],
-            contract["input_type"],
-            contract["parties"],
         )
 
         if explanations is not None:
@@ -560,6 +560,7 @@ def _analysis(contract: dict):
             contract["units"],
             contract["categories"],
             contract["clauses"],
+            provider=((contract.get("parties") or {}).get("provider_party") or {}).get("value"),
         )
 
     except Exception:
