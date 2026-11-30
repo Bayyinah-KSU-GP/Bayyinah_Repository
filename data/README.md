@@ -3,6 +3,7 @@
 | Folder | Contents |
 |---|---|
 | `bscc/` | **Bayyinah Service Contract Clauses (BSCC)**, the dataset used to train and evaluate the clause classifier |
+| `ambiguity/` | Data of the ambiguity model: Saudi units labelled for ambiguity and the Ambiguity-Detection-CUAD sentences (see `ambiguity/README.md`) |
 | `saudi/` | `saudi_validation.xlsx`, the Saudi clause table used by the extraction experiments in `extraction/` |
 | `archive_sprint1/` | Data files of Sprint 1, kept for the project history; superseded by `bscc/` |
 
